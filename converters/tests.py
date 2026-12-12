@@ -202,7 +202,7 @@ class EditorialQualityTests(TestCase):
         response = self.client.get("/")
         self.assertContains(response, "EDITOR-SELECTED CONVERSIONS")
         self.assertContains(response, "/length/cm-to-inches/")
-        self.assertContains(response, "These links are managed and reviewed in Django admin.")
+        self.assertNotContains(response, "Django admin")
 
     def test_visible_alias_search_and_local_clear_controls(self):
         response = self.client.get("/")
@@ -257,3 +257,22 @@ class EditorialQualityTests(TestCase):
         self.assertContains(response, "Brief calibration in progress.", status_code=503)
         self.assertEqual(response["Retry-After"], "900")
         self.assertEqual(self.client.get("/healthz/").status_code, 200)
+
+    def test_local_catalog_contains_only_active_definitions(self):
+        Unit.objects.filter(slug="foot",category__slug="length").update(is_active=False)
+        response = self.client.get("/")
+        self.assertEqual(response["X-Converter-Shell"], "1")
+        self.assertContains(response, 'id="catalog"')
+        self.assertContains(response, 'id="category-picker"')
+        catalog = response.context["catalog"]
+        self.assertEqual(len(catalog),17)
+        self.assertNotIn("foot", {u["slug"] for u in catalog["length"]})
+        self.assertEqual(sum(map(len,catalog.values())),123)
+
+    def test_offline_worker_and_detail_definitions(self):
+        worker = self.client.get("/converter-worker.js")
+        self.assertEqual(worker["Content-Type"],"application/javascript")
+        self.assertEqual(worker["Cache-Control"],"no-cache")
+        self.assertContains(worker, "/static/js/unit-math.js")
+        for path in ("/length/", "/length/cm-to-inches/"):
+            self.assertContains(self.client.get(path), 'id="unit-data"')

@@ -1,0 +1,16 @@
+const assert = require('node:assert/strict');
+const {validate,fromText,fromSrt,subtitles} = require('../static/js/studio.js');
+const project = fromText('Intro\nEvidence\nConclusion', 12, 5);
+assert.deepEqual(project.shots.map(s=>s.start), [0,4,8]);
+assert.deepEqual(fromSrt(subtitles(project)).captions,project.captions);
+assert.equal(fromText('one\ntwo',0,5).duration,10);
+assert.equal(fromSrt('1\r\n00:00:00,150 --> 00:00:01,700\r\nScene one').captions[0][0],.15);
+assert.throws(()=>fromSrt('invalid'));
+assert.throws(()=>fromText('',0,5));
+assert.throws(()=>validate({...project, duration:2}));
+assert.throws(()=>validate({...project, shots:[{name:'Bad', start:1}]}));
+assert.throws(()=>validate({...project, captions:[[2,1,"Oops"]]}));
+const episode = {...project, actions:[{type:'move', start:0}], music_gain:.7};
+episode.shots[0].from = [1,2,3,4,5,6];
+assert.deepEqual(validate(structuredClone(episode)), episode);
+console.log('Studio timing and episode checks passed.');

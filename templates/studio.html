@@ -3,19 +3,27 @@
 <title>Video Studio | Convertor4U</title>
 <link rel="stylesheet" href="{% static 'css/studio.css' %}">
 </head><body>
-<header><a href="/" class="logo">Convertor<i>4U</i></a><span>Video Studio</span><a href="/#converter">Unit converter ↗</a><button id="save">Save project</button><button id="record" class="accent">Export video ↗</button></header>
+<header><a href="/" class="logo">Convertor<i>4U</i></a><span>Video Studio</span><a href="/#converter">Unit converter ↗</a><button id="browse">Templates</button><button id="save">Save project</button><button id="record" class="accent">Export video ↗</button></header>
 <main>
-<div class="intro"><div><small>CREATOR WORKSPACE</small><h1>Video studio<i>.</i></h1></div><p id="status" role="status">Start with a script, your own footage or an episode JSON.</p></div>
+<section id="library">
+<div class="intro"><div><small>CREATOR WORKSPACE / 01</small><h1>Pick a template<i>.</i></h1></div>
+<input id="filter" type="search" aria-label="Search templates" placeholder="Search podcasts, Shorts, 3D…"></div>
+<p>Start with sample scenes or choose <strong>Look only</strong> to restyle the current cut without changing its timing.</p>
+<div id="groups" aria-label="Categories"></div><p id="found" role="status"></p>
+<div id="cards"></div></section>
+<div id="editor" data-initial="yes">
+<div class="intro"><div><small id="templateName">CREATOR WORKSPACE</small><h1>Video studio<i>.</i></h1></div><p id="status" role="status">Start with a script, your own footage or an episode JSON.</p></div>
 <div class="layout">
 <aside>
 <h2>01 &nbsp; Source</h2>
 <label>Project title<input id="title" maxlength="120" value="After the tide"></label>
 <div class="two"><label>Style<select id="style"><option>Documentary</option><option>Shorts</option><option>Animation</option><option>Product</option><option>Tutorial</option><option>Podcast</option><option>Music</option><option>Clean</option></select></label>
 <label>Frame<select id="ratio"><option>16:9</option><option>9:16</option><option>1:1</option><option>4:5</option></select></label></div>
-<label>Footage or Blender render<input type="file" id="videoFile" accept="video/*"></label>
+<label>Video footage<input type="file" id="videoFile" accept="video/*"></label>
 <label>Voiceover or soundtrack<input type="file" id="audioFile" accept="audio/*"></label>
 <label class="check"><input type="checkbox" id="mute">Mute original video</label>
-<label>Episode JSON, project or SRT<input type="file" id="project" accept=".json,.srt"></label>
+<p id="blenderHelp" hidden>3D Blender · Choose an episode JSON below and attach its matching rendered video above. Rebuild 3D changes in Blender.</p>
+<label>Project JSON or SRT<input type="file" id="project" accept=".json,.srt"></label>
 <details open><summary>Build from a script</summary>
 <label>One shot per line<textarea id="script" rows="4">The coastline is always moving.
 Every wave carries a little sand.
@@ -39,6 +47,6 @@ By morning, the shore has changed.</textarea></label>
 <p>Drop in an exported video or a voice track, then build timed scenes from a script, SRT or Terrarium episode JSON. Select a shot to edit its title, attach a still or change captions. The preview uses your media or animated title cards. Choose Clean to keep the original frame free of design elements. Use the playback slider to choose a split point.</p>
 <p>Save project keeps the timeline and original episode fields. Reattach media files after reopening. A Blender episode still needs its original builder and assets for a new 3D render. Camera moves and character actions are preserved in the JSON, not re-rendered here. If captions are already in a video, turn off Show captions.</p>
 <p>Video export records in real time in a supported desktop browser. Keep this tab visible. Media stays local. Use original or authorised material.</p></details>
-</main>
+</div></main>
 <video id="video" playsinline preload="auto" hidden></video><audio id="audio" hidden></audio>
 <script src="{% static 'js/studio.js' %}"></script></body></html>

@@ -21,3 +21,13 @@ The editor never runs uploaded scripts or sends input to an AI provider.
 Run python manage.py test and node tests/studio.cjs. Check playback and recording
 in a desktop browser before deploying. When using the static converter homepage,
 re-export its HTML and route /studio/ and studio assets to Django.
+
+## Templates
+
+Start from one of 12 editable timelines in the gallery. Use template replaces the
+current edit after confirmation. Look only keeps the current timing, format,
+media and text while applying a new palette and motion background. Imported
+footage replaces the background. Toggle shot titles and captions independently.
+
+The 3D Blender card accepts a matching rendered video and episode JSON. It
+does not execute Blender or include private examples in the Django deployment.

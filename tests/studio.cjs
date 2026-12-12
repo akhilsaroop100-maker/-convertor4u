@@ -14,3 +14,19 @@ const episode = {...project, actions:[{type:'move', start:0}], music_gain:.7};
 episode.shots[0].from = [1,2,3,4,5,6];
 assert.deepEqual(validate(structuredClone(episode)), episode);
 console.log('Studio timing and episode checks passed.');
+
+const {presets,makePreset,artwork}=require('../static/js/studio.js');
+assert.equal(presets.length,12);
+assert.equal(new Set(presets.map(p=>p.name)).size,12);
+assert.equal(presets.filter(p=>p.name.includes('Blender')).length,1);
+for(const p of presets){
+  const edit=validate(makePreset(p));
+  assert.equal(edit.shots.length,p.lines.length);
+  assert.equal(edit.duration,p.lines.length*p.step);
+  assert.equal(edit.studio.ratio,p.ratio);
+  assert.equal(edit.captions.at(-1)[1],edit.duration);
+  assert.deepEqual(fromSrt(subtitles(edit)).captions,edit.captions);
+  const ctx = new Proxy({}, {get:(o,k)=>o[k]||(()=>{})});
+  for(const cover of [true,false])artwork(ctx,p,640,360,1.5,cover);
+}
+console.log('12 template timelines, subtitles and drawing routines passed.');

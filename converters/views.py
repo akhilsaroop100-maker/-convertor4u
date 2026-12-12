@@ -82,8 +82,9 @@ def _seo(request, title, description):
 
 def home(request):
     categories = Category.objects.filter(is_active=True).prefetch_related("units")
-    initial = categories.first()
-    units = list(initial.units.filter(is_active=True)) if initial else []
+    categories = list(categories)
+    initial = categories[0] if categories else None
+    units = [u for u in initial.units.all() if u.is_active] if initial else []
     context = {"categories": categories, "initial": initial, "units": units, "unit_data": _unit_data(units), "converter_category_slug": initial.slug if initial else ""}
     featured = FeaturedConversion.objects.filter(is_editorially_reviewed=True, show_on_homepage=True, category__is_active=True, from_unit__is_active=True, to_unit__is_active=True).select_related("category", "from_unit", "to_unit").order_by("homepage_order", "category__order", "order")
     grouped = {}
@@ -91,9 +92,21 @@ def home(request):
         group = grouped.setdefault(item.category_id, {"category": item.category, "pairs": []})
         if len(group["pairs"]) < 4:
             group["pairs"].append({"source": item.from_unit, "target": item.to_unit, "url": f"/{item.category.slug}/{item.from_unit.slug}-to-{item.to_unit.slug}/", "reviewed": True})
+    context["catalog"] = {
+        cat.slug: _unit_data(u for u in cat.units.all() if u.is_active)
+        for cat in categories
+    }
+    context["unit_count"] = sum(map(len, context["catalog"].values()))
     context["popular_groups"] = list(grouped.values())
     context.update(_seo(request, "Online Unit Converter – 124 Units in 17 Categories | Convertor4U", "Convert 124 units across length, mass, temperature, energy, power, fuel economy, data storage, currency, and more at Convertor4U.com. Instant results with formulas and tables."))
-    return render(request, "converters/home.html", context)
+    response = render(request, "converters/home.html", context)
+    response["X-Converter-Shell"] = "1"
+    return response
+
+def converter_worker(request):
+    response = render(request, "converter-worker.js", content_type="application/javascript")
+    response["Cache-Control"] = "no-cache"
+    return response
 
 def reference_page(request, page_slug):
     page = STATIC_PAGES.get(page_slug)

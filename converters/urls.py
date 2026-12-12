@@ -1,6 +1,7 @@
 from django.urls import path
 from . import views
 urlpatterns = [
+    path("converter-worker.js", views.converter_worker, name="converter_worker"),
     path("", views.home, name="home"), path("robots.txt", views.robots, name="robots"),
     path("ads.txt", views.ads_txt, name="ads_txt"),
     path("unit-systems/", views.reference_page, {"page_slug": "unit-systems"}, name="unit_systems"),

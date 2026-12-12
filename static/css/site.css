@@ -103,3 +103,10 @@ body.dark{--teal:#96dfbd;--orange:#ff8354;color-scheme:dark}
 }
 @media(max-width:395px){.site-header nav a:nth-child(2){display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+#converter .swap{margin:0}
+#converter .category-tabs{flex-wrap:wrap}
+#converter .category-tabs button{flex:0 0 auto}
+#converter .status{grid-template-columns:auto 1fr auto}
+#converter .conversion-grid label{display:block}
+#converter .conversion-grid label:focus-within{border-color:var(--orange)}

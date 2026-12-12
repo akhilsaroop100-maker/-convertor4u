@@ -66,7 +66,7 @@
   };
   const formatNumber = (number, targetSymbol = "", exactText = "") => {
     if (!Number.isFinite(number)) return "—";
-    if (number === 0) return "0";
+
     const digits = Number(precision?.value || 4);
     const mode = formatMode?.value || "auto";
     if (mode === "auto" && exactText) return exactText;
@@ -243,12 +243,13 @@
   document.addEventListener("click", event => {
     const remove = event.target.closest("[data-remove-local]");
     if (remove) {
+      clearTimeout(historyTimer);
       const key = remove.dataset.removeLocal;
       const items = read(key).filter(item => item.url !== remove.dataset.url);
       storage.setItem(key, JSON.stringify(items)); renderLocal();
     }
     const clear = event.target.closest("[data-clear-local]");
-    if (clear) { storage.removeItem(clear.dataset.clearLocal); renderLocal(); }
+    if (clear) { clearTimeout(historyTimer); storage.removeItem(clear.dataset.clearLocal); renderLocal(); }
     const choose = event.target.closest("[data-unit-choice]");
     if (choose) { const select = choose.dataset.unitChoice === "from" ? from : to; select.value = choose.dataset.unitSlug; select.dispatchEvent(new Event("change")); }
   });
@@ -287,6 +288,7 @@
     commandResult.textContent = "Checking units…";
     try {
       const q = commandInput.value;
+      if (!q.trim()) throw Error("Type a conversion such as 100 C to F.");
       const data = UnitMath.parse(q,catalog) || await api("query",{q});
       if (id !== queryNumber) return;
       UnitMath.decimal(data.amount);

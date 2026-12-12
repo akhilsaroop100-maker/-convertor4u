@@ -276,3 +276,19 @@ class EditorialQualityTests(TestCase):
         self.assertContains(worker, "/static/js/unit-math.js")
         for path in ("/length/", "/length/cm-to-inches/"):
             self.assertContains(self.client.get(path), 'id="unit-data"')
+
+    @override_settings(ALLOWED_HOSTS=["convertor4u.com"], SITE_URL="https://convertor4u.com")
+    def test_static_bundle_matches_public_home(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from django.core.management.base import CommandError
+
+        with TemporaryDirectory() as directory:
+            root = Path(directory) / "public"
+            call_command("export_calculator", str(root))
+            self.assertIn(b'id="catalog"', (root / "index.html").read_bytes())
+            for name in ("converter-worker.js", "static/js/unit-math.js",
+                         "static/js/converter.js", "static/css/site.css"):
+                self.assertTrue((root / name).stat().st_size)
+            with self.assertRaises(CommandError):
+                call_command("export_calculator", str(root))

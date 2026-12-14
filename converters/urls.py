@@ -1,6 +1,8 @@
 from django.urls import path
+from django.views.generic import TemplateView
 from . import views
 urlpatterns = [
+    path("studio/", TemplateView.as_view(template_name="studio.html"), name="studio"),
     path("converter-worker.js", views.converter_worker, name="converter_worker"),
     path("", views.home, name="home"), path("robots.txt", views.robots, name="robots"),
     path("ads.txt", views.ads_txt, name="ads_txt"),

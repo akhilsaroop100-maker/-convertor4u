@@ -1,0 +1,18 @@
+name: Verify Connect Studio deployment
+on:
+  push:
+    branches: [release/connect-studio]
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check public app and homepage link
+        run: |
+          set -eu
+          curl --proto '=https' --proto-redir '=https' -fsSL --max-time 60 https://convertor4u.com/connect/ -o studio.html
+          grep -Fq 'Prepare production drafts' studio.html
+          grep -Fq 'function renderMovie(' studio.html
+          curl --proto '=https' --proto-redir '=https' -fsSL --max-time 45 https://convertor4u.com/ -o home.html
+          grep -Fq 'href="/connect/"' home.html

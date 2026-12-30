@@ -8,6 +8,9 @@ from .connect import workspace
 
 urlpatterns = [
     path(settings.INDEXNOW_PATH[1:], studio.indexnow),
+    path("favicon.png", studio.brand_asset, {"filename": "favicon.png"}),
+    path("images/convertor4u-logo.png", studio.brand_asset, {"filename": "convertor4u-logo.png"}),
+    path("images/connect-studio.jpg", studio.brand_asset, {"filename": "connect-studio.jpg"}),
     path("favicon.svg", studio.icon, name="icon"),
     path("", studio.page, name="home"),
     path("connect/", workspace, name="ai_connect"),

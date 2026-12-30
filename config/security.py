@@ -16,7 +16,7 @@ class PublicPolicy:
             return HttpResponsePermanentRedirect("https://convertor4u.com" + request.get_full_path())
         response = self.get_response(request)
         response["Permissions-Policy"] = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
-        response["Cross-Origin-Resource-Policy"] = "same-origin"
+        response.setdefault("Cross-Origin-Resource-Policy", "same-origin")
         if request.path.startswith("/admin/") or request.path in ("/healthz/", settings.INDEXNOW_PATH):
             response["X-Robots-Tag"] = "noindex, nofollow"
         if response.get("Content-Type", "").startswith("text/html") and not request.path.startswith("/admin/"):

@@ -1,8 +1,7 @@
 """Server-rendered public pages for Connect Studio."""
 from django.conf import settings
-from django.http import HttpResponse
+from django.http import FileResponse, HttpResponse
 from django.shortcuts import redirect, render
-from django.utils.html import format_html_join
 from django.views.decorators.http import require_safe, require_http_methods
 from converters.forms import CorrectionReportForm
 from converters.sitemaps import StudioSitemap
@@ -10,9 +9,9 @@ from converters.views import _rate_limited
 
 ORIGIN = "https://convertor4u.com"
 PAGES = {
-    "home": ("Connect Studio", "Plan a YouTube Short, draft a script, add narration and export captioned vertical video in your browser. Use AI only when you choose."),
+    "home": ("Connect Studio", "Create captioned videos with Connect Studio by Convertor4U. Write a script, add your own voiceover and export a vertical video right in your browser."),
     "guide": ("How to Make a Captioned Short", "Turn a short script into a vertical WebM with narration and SRT subtitles. Follow the Connect Studio workflow from brief to export."),
-    "about": ("About Connect Studio", "Explore project planning, creative tools and optional AI support from Convertor4U."),
+    "about": ("About Connect Studio", "Learn how Connect Studio by Convertor4U helps creators plan projects, draft scripts, add subtitles and export videos with optional AI assistance."),
     "terms": ("Connect Studio Terms of Use", "Review your responsibilities when using Connect Studio, publishing video projects, sharing content and connecting third-party AI providers."),
     "privacy": ("Connect Studio Privacy", "See how Connect Studio stores local drafts, handles narration and video files, and shares approved prompts with optional AI providers."),
     "contact": ("Contact Connect Studio", "Get help with a project, report a playback or export issue, or send feedback to the Convertor4U team about Connect Studio."),
@@ -23,6 +22,16 @@ PAGES = {
 @require_safe
 def indexnow(request):
     return HttpResponse(settings.INDEXNOW_PATH[1:-4], content_type="text/plain; charset=utf-8")
+
+
+@require_safe
+def brand_asset(request, filename):
+    # Only the fixed paths in config.urls can select a file.
+    path = settings.BASE_DIR / "public_media" / filename
+    response = FileResponse(path.open("rb"), content_type="image/png" if filename.endswith(".png") else "image/jpeg")
+    response["Cache-Control"] = "public, max-age=86400"
+    response["Cross-Origin-Resource-Policy"] = "cross-origin"
+    return response
 
 
 @require_safe
@@ -63,11 +72,17 @@ def robots(request):
 @require_safe
 def sitemap_xml(request):
     pages = StudioSitemap()
-    urls = format_html_join("", "<url><loc>{}</loc></url>",
-                            ((ORIGIN + pages.location(item),) for item in pages.items()))
+    entries = []
+    for name in pages.items():
+        url = ORIGIN + pages.location(name)
+        image = ""
+        if name in {"home", "ai_connect", "guide", "about"}:
+            image = f"<image:image><image:loc>{ORIGIN}/images/connect-studio.jpg</image:loc></image:image>"
+        entries.append(f"<url><loc>{url}</loc>{image}</url>")
     return HttpResponse('<?xml version="1.0" encoding="UTF-8"?>'
-                        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-                        + str(urls) + '</urlset>', content_type="application/xml")
+                        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+                        'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'
+                        + "".join(entries) + '</urlset>', content_type="application/xml")
 
 
 def notice(request, status, title, description):

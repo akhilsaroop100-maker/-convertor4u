@@ -1,15 +1,26 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{ title }}{% if section == 'home' %} – AI Planner &amp; Video Editor{% endif %} | Convertor4U</title>
+<title>{% if section == 'home' %}Convertor4U Connect Studio | AI Video &amp; Script Editor{% else %}{{ title }} | Convertor4U{% endif %}</title>
 <meta name="description" content="{{ description }}">
 {% if canonical %}<link rel="canonical" href="{{ canonical }}"><meta property="og:url" content="{{ canonical }}">{% endif %}
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/images/convertor4u-logo.png">
 {% if canonical %}<meta name="robots" content="index,follow,max-image-preview:large">{% endif %}
 <meta property="og:title" content="{{ title }} | Convertor4U"><meta property="og:description" content="{{ description }}">
-<meta property="og:type" content="website"><meta name="twitter:card" content="summary">
+<meta property="og:type" content="website"><meta property="og:image" content="https://convertor4u.com/images/connect-studio.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1734">
+<meta property="og:image:height" content="907">
+<meta property="og:image:alt" content="Connect Studio illustration with a moonlit video preview, editing timeline and audio waveform">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://convertor4u.com/images/connect-studio.jpg">
+<meta name="twitter:image:alt" content="A moonlit video preview and timeline for Connect Studio">
+<meta name="twitter:title" content="{{ title }} | Convertor4U">
+<meta name="twitter:description" content="{{ description }}">
+<meta property="og:site_name" content="Convertor4U">
 {% if google_site_verification %}<meta name="google-site-verification" content="{{ google_site_verification }}">{% endif %}
-{% if section == 'home' %}<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Convertor4U","url":"https://convertor4u.com/"},{"@type":"WebApplication","name":"Connect Studio","url":"https://convertor4u.com/connect/","operatingSystem":"Web browser","applicationCategory":"MultimediaApplication","isAccessibleForFree":true,"featureList":["Project planning","Script editing","SRT subtitle export","Vertical video rendering"]}]}</script>{% elif canonical %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"{% if section == 'guide' %}TechArticle{% elif section == 'contact' %}ContactPage{% elif section == 'about' %}AboutPage{% else %}WebPage{% endif %}","name":"{{ title|escapejs }}","headline":"{{ title|escapejs }}","description":"{{ description|escapejs }}","url":"{{ canonical|escapejs }}","isPartOf":{"@type":"WebSite","name":"Convertor4U","url":"https://convertor4u.com/"}}</script>{% endif %}
+{% if section == 'home' %}<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://convertor4u.com/#organization","name":"Convertor4U","url":"https://convertor4u.com/","logo":{"@type":"ImageObject","url":"https://convertor4u.com/images/convertor4u-logo.png","width":512,"height":512}},{"@type":"WebSite","@id":"https://convertor4u.com/#website","name":"Convertor4U","alternateName":"Convertor4U Connect Studio","url":"https://convertor4u.com/","publisher":{"@id":"https://convertor4u.com/#organization"}},{"@type":"ImageObject","@id":"https://convertor4u.com/#preview","contentUrl":"https://convertor4u.com/images/connect-studio.jpg","url":"https://convertor4u.com/images/connect-studio.jpg","width":1734,"height":907},{"@type":"WebPage","url":"https://convertor4u.com/","name":"Convertor4U Connect Studio","description":"{{ description|escapejs }}","isPartOf":{"@id":"https://convertor4u.com/#website"},"primaryImageOfPage":{"@id":"https://convertor4u.com/#preview"},"mainEntity":{"@id":"https://convertor4u.com/connect/#app"}},{"@type":"WebApplication","@id":"https://convertor4u.com/connect/#app","name":"Connect Studio","url":"https://convertor4u.com/connect/","publisher":{"@id":"https://convertor4u.com/#organization"},"image":"https://convertor4u.com/images/connect-studio.jpg","operatingSystem":"Web browser","applicationCategory":"MultimediaApplication","isAccessibleForFree":true,"featureList":["Project planning","Script editing","SRT subtitle export","Vertical video rendering"]}]}</script>{% elif canonical %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"{% if section == 'guide' %}TechArticle{% elif section == 'contact' %}ContactPage{% elif section == 'about' %}AboutPage{% else %}WebPage{% endif %}","name":"{{ title|escapejs }}","headline":"{{ title|escapejs }}","description":"{{ description|escapejs }}","url":"{{ canonical|escapejs }}","image":"https://convertor4u.com/images/connect-studio.jpg","isPartOf":{"@type":"WebSite","name":"Convertor4U","url":"https://convertor4u.com/"}}</script>{% endif %}
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0b0b10;color:#faf9ff;font:16px/1.6 "Segoe UI",system-ui,sans-serif;color-scheme:dark}
 header,main,footer{width:min(1160px,90%);margin:auto}a{color:inherit;text-decoration:none}a:hover{color:#c4b4ff}
@@ -18,35 +29,26 @@ header,footer{justify-content:space-between;padding:23px 0;color:#bcbacb;font-si
 header{border-bottom:1px solid #292833}.brand{gap:10px;font-weight:700;font-size:19px;letter-spacing:-.7px;color:white}
 .brand svg{width:34px}.launch,.cta,button{border-radius:12px;background:#825bed;color:white;font:600 15px "Segoe UI",sans-serif;padding:15px 22px;border:none;cursor:pointer}
 .launch{padding:10px 16px;background:#22212e;border:1px solid #3b394d;font-size:14px}.cta{width:fit-content;max-width:100%}.cta:hover,button:hover,.launch:hover{background:#9674ff;color:white}
-.hero{display:grid;grid-template-columns:1.08fr 1fr;gap:5%;align-items:center;padding:70px 0 80px}
+.hero{display:grid;grid-template-columns:1fr 1.12fr;gap:3%;align-items:center;padding:70px 0 80px}
 .tag,b{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#bcabff}
 h1{font-size:clamp(44px,5.7vw,82px);line-height:1.04;letter-spacing:-.062em;margin:20px 0 24px;font-weight:650}
 em{font-style:normal;color:#bdabff}p{color:#bdbacc}.intro{font-size:19px;max-width:490px;margin-bottom:30px}
 small{color:#b0adbF;display:block;margin-top:14px}
-.art{position:relative;min-height:460px;display:grid;place-items:center;background:radial-gradient(ellipse,#6545b84d,transparent 72%)}
-.film{width:244px;max-width:60%;border:1px solid #9287ba;border-radius:25px;box-shadow:0 20px 70px #04030e99;overflow:hidden;transform:rotate(6deg);margin-left:21%}
-.overlay{position:absolute;left:0;bottom:9%;width:215px;padding:16px 18px;background:#191921f5;box-shadow:0 15px 40px #05041780;border:1px solid #454254;border-radius:16px}
-.row{font-size:14px;gap:12px;margin-top:12px}.row span{display:grid;place-items:center;border-radius:50%;width:24px;height:24px;background:#173938;color:#85ffda}.row:last-child span{background:#6948c8;color:white}
+.art{display:block;min-width:0}.art img{display:block;width:100%;height:auto;object-fit:cover;aspect-ratio:1.4;mask-image:radial-gradient(ellipse 65% 68%,black 62%,transparent 100%)}.art:hover{filter:brightness(1.12)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;border-top:1px solid #302e3a;padding:40px 0 58px}
 h2{letter-spacing:-.04em;font-size:24px;margin:10px 0 5px}.steps p{margin:0}.page{max-width:720px;margin:74px auto;min-height:44vh}.page h1{font-size:54px}
 .page a{text-decoration:underline;text-underline-offset:4px;color:#c4b4ff}footer{border-top:1px solid #302e3a;padding:30px 0 45px}
 summary{cursor:pointer;font-weight:550;padding:15px 0}details{border-bottom:1px solid #302e3a}input,textarea{width:100%;background:#191921;border:1px solid #49475e;border-radius:9px;padding:12px;color:white;font:inherit}
-@media(max-width:820px){.hero{grid-template-columns:1fr;padding:48px 0 24px}.art{min-height:380px;margin:0 auto 35px;width:min(100%,440px)}.film{width:204px}.steps{grid-template-columns:1fr;gap:28px}.intro{font-size:17px}.overlay{width:152px;padding:11px;bottom:0}.art{min-height:438px}.film{align-self:start}.row{margin-top:7px;font-size:13px}.brand{font-size:16px}header nav a:not(.launch){display:none}header,nav,footer{gap:14px}.launch{padding:9px 11px}.page h1{font-size:40px}.hero{gap:12px}.page{margin:46px auto}}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding:48px 0 24px}.art{margin:auto;width:min(100%,520px)}.steps{grid-template-columns:1fr;gap:28px}.intro{font-size:17px}.brand{font-size:16px}header nav a:not(.launch){display:none}header,nav,footer{gap:14px}.launch{padding:9px 11px}.page h1{font-size:40px}.hero{gap:12px}.page{margin:46px auto}}
 </style></head><body>
 <header><a class="brand" href="/"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#825bed"/><path d="M11 10v4q0 4 7 4t7-4v-4m-7 8v8" stroke="white" fill="none" stroke-width="2"/><g fill="white"><circle cx="11" cy="10" r="3"/><circle cx="25" cy="10" r="3"/><circle cx="18" cy="26" r="3"/></g></svg>Convertor4U</a>
 <nav><a href="/guide/">Creator guide</a><a href="/about/">About</a><a class="launch" href="/connect/">Open Studio ↗</a></nav></header>
 <main>{% if section == "home" %}
-<section class="hero"><div><div class="tag">Connect Studio</div><h1>From first idea<br>to <em>final cut.</em></h1>
-<p class="intro">Plan a Short, write your script and turn it into a captioned vertical video. Work in your browser with optional AI help at each step.</p>
+<section class="hero"><div><div class="tag">AI video &amp; script editor</div><h1>Connect <em>Studio</em></h1>
+<p class="intro">Convertor4U’s Connect Studio turns a script into a captioned vertical video. Draft a story with optional AI help, add your voiceover and export your Short in the browser.</p>
 <a href="/connect/" class="cta">Launch Connect Studio <span aria-hidden="true">→</span></a>
 <small>Try it without an account. <a href="/guide/" style="text-decoration:underline">Read the guide</a></small></div>
-<div class="art" role="img" aria-label="Example project with a moonlit landscape and a timeline showing the script and captions ready for rendering">
-<svg class="film" viewBox="0 0 270 480"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#11102d"/><stop offset=".52" stop-color="#8972d8"/><stop offset="1" stop-color="#0c1023"/></linearGradient><pattern id="stars" width="93" height="81" patternUnits="userSpaceOnUse"><path d="M9 12h1m20 35h1m12-23h1m40 32h1M19 66h1" stroke="white" stroke-linecap="round" opacity=".7"/></pattern></defs>
-<path fill="url(#sky)" d="M0 0h270v480H0z"/><path fill="url(#stars)" d="M0 0h270v260H0z"/>
-<g transform="translate(139 153)"><circle r="57" fill="#f0e8ff"/><g stroke="#eadaff" opacity=".45" fill="none"><circle r="71"/><circle r="92"/><ellipse rx="122" ry="72" transform="rotate(-36)"/></g><circle cx="92" r="3" fill="white"/></g>
-<path fill="#564990" d="M0 199l57 32 26-15 53 30 68-32 21 8 45-30v288H0z"/><path fill="#322955" d="M0 215l78 42 29-15 49 28 114-49v259H0z"/><path fill="#14152e" d="M0 244l115 59 155-50v227H0z"/><path fill="#090e21" d="M0 293l155 49 115-45v183H0z"/>
-<g font-family="Arial" fill="white" text-anchor="middle" font-size="24" font-weight="bold"><text x="135" y="285">My guardian</text><text x="135" y="312" fill="#e4d5ff">angel quit.</text></g><path stroke="#7664ac" stroke-width="3" d="M22 450h226"/><path stroke="white" stroke-width="3" d="M22 450h144"/></svg>
-<div class="overlay"><b>Production</b><div class="row"><span>✓</span>Script</div><div class="row"><span>✓</span>Captions</div><div class="row"><span>▶</span>Render video</div></div></div></section>
+<a href="/connect/" class="art" aria-label="Launch Connect Studio"><img src="/images/connect-studio.jpg" width="1734" height="907" alt="Connect Studio illustration showing a moonlit video preview and an editing timeline with a voiceover waveform" fetchpriority="high"></a></section>
 <section class="steps" id="workflow"><div><b>01 / Plan</b><h2>Start with a brief</h2><p>Describe the story, tone and audience. Studio lays out a timeline from the opening line to the upload copy.</p></div>
 <div><b>02 / Write</b><h2>Review each draft</h2><p>Write your own lines or choose an available model. Review the exact prompt before sending work to the cloud.</p></div>
 <div><b>03 / Render</b><h2>Save your Short</h2><p>Add your recording to an animated landscape. Export a vertical WebM video and download the subtitles separately.</p></div></section>
@@ -56,7 +58,8 @@ summary{cursor:pointer;font-weight:550;padding:15px 0}details{border-bottom:1px 
 <details><summary>Can I use Studio for something other than video?</summary><p>Choose New project and select Writing, Research or Software to get a timeline suited to your project. You can edit each step and export a document for review.</p></details>
 </section>
 {% else %}<section class="page"><div class="tag">Connect Studio</div><h1>{{ title }}</h1>
-{% if section == "guide" %}{% include "guide.html" %}{% elif section == "about" %}<p>Connect Studio is a browser workspace from Convertor4U. Start with a Short, writing assignment, research question or software idea. Keep notes and approved drafts together as you work.</p><h2>Try the sample</h2><p>Open Production and select Prepare drafts. Review each draft, then render a short video. Upload narration if you want sound. Save your video before leaving the tab.</p><a href="/connect/">Launch Connect Studio →</a>
+{% if section == "guide" or section == "about" %}<img src="/images/connect-studio.jpg" width="1734" height="907" alt="Connect Studio illustration showing a moonlit video preview and an editing timeline with a voiceover waveform" style="width:100%;height:auto;border-radius:16px">{% endif %}
+{% if section == "guide" %}{% include "guide.html" %}{% elif section == "about" %}<p>Convertor4U makes Connect Studio, a browser-based video editor and project planner for creators. Start with a Short, writing assignment, research question or software idea. Keep notes and approved drafts together as you work.</p><h2>Try the sample</h2><p>Open Production and select Prepare drafts. Review each draft, then render a short video. Upload narration if you want sound. Save your video before leaving the tab.</p><a href="/connect/">Launch Connect Studio →</a>
 {% elif section == "privacy" %}<h2>Saved work</h2><p>Production drafts and chat history are stored in your browser. Anyone using that browser profile may see them. Use Projects to delete individual productions. Export your work before clearing site data.</p><h2>Media and AI</h2><p>Video rendering and narration playback run on your device. If you connect OpenRouter, your browser or local companion sends your key to OpenRouter for verification. The browser keeps the key in memory until disconnection or reload. Approved cloud prompts, including any notes and previous work shown, go to OpenRouter and a model provider. External assistants follow their own privacy policies.</p><h2>Site operations</h2><p>Hosting logs can include IP addresses and requested pages. Contact submissions are stored on our server with your email and any details you include so we can respond. Please leave out passwords and API keys.</p><a href="/contact/">Contact us about your data</a>
 {% elif section == "terms" %}<p>Use only material you are allowed to share and publish. Review generated claims, code, captions and media before using them. External AI services have separate terms, availability and limits. Save your own backup of projects and exported media.</p>
 {% elif section == "contact" %}{% if submitted %}<p>Thank you. We received your message.</p>{% else %}<p>Tell us what happened and which browser you used. Leave out passwords and private keys.</p><form method="post">{% csrf_token %}{{ form.as_p }}<button>Send message</button></form>{% endif %}

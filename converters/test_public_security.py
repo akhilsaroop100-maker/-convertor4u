@@ -45,3 +45,15 @@ class ProductionChecks(SimpleTestCase):
         self.assertNotContains(self.client.get("/sitemap.xml", secure=True), settings.INDEXNOW_PATH)
         self.assertEqual(self.client.get("/favicon.svg", secure=True).status_code, 200)
 
+    def test_search_images(self):
+        for path, mime in [("/favicon.png", "image/png"), ("/images/convertor4u-logo.png", "image/png"), ("/images/connect-studio.jpg", "image/jpeg")]:
+            response = self.client.get(path, secure=True)
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response["Content-Type"], mime)
+            self.assertGreater(len(b"".join(response.streaming_content)), 1000)
+        for path in ["/", "/connect/", "/guide/", "/about/"]:
+            response = self.client.get(path, secure=True)
+            html = (b"".join(response.streaming_content) if response.streaming else response.content).decode()
+            self.assertIn('property="og:image" content="https://convertor4u.com/images/connect-studio.jpg"', html)
+            self.assertIn('name="twitter:card" content="summary_large_image"', html)
+        self.assertContains(self.client.get("/sitemap.xml", secure=True), "<image:loc>https://convertor4u.com/images/connect-studio.jpg</image:loc>")

@@ -1,4 +1,5 @@
 """Public routes. Legacy conversion data remains available only to administrators."""
+from django.conf import settings
 from django.contrib import admin
 from django.urls import path, re_path
 from converters.views import ads_txt, health
@@ -6,8 +7,11 @@ from . import studio
 from .connect import workspace
 
 urlpatterns = [
+    path(settings.INDEXNOW_PATH[1:], studio.indexnow),
+    path("favicon.svg", studio.icon, name="icon"),
     path("", studio.page, name="home"),
     path("connect/", workspace, name="ai_connect"),
+    path("guide/", studio.page, name="guide"),
     path("about/", studio.page, name="about"),
     path("contact/", studio.page, name="contact"),
     path("privacy/", studio.page, name="privacy"),

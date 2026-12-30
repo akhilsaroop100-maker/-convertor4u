@@ -38,7 +38,7 @@ class WorkspaceTests(TestCase):
         urls = [item[0].text for item in xml]
         root = "https://convertor4u.com"
         self.assertEqual(set(urls), {root + path for path in
-            ("/", "/connect/", "/about/", "/terms/", "/privacy/", "/contact/", "/site-map/")})
+            ("/", "/guide/", "/connect/", "/about/", "/terms/", "/privacy/", "/contact/", "/site-map/")})
         for url in urls:
             response = self.client.get(url[len(root):])
             self.assertEqual(response.status_code, 200)

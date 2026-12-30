@@ -1,0 +1,47 @@
+import base64
+import hashlib
+import re
+
+from django.conf import settings
+from django.test import Client, SimpleTestCase, override_settings
+
+
+@override_settings(DEBUG=False, SECURE_SSL_REDIRECT=True,
+    ALLOWED_HOSTS=["convertor4u.com", "www.convertor4u.com", "convertor4u.onrender.com"])
+class ProductionChecks(SimpleTestCase):
+    def setUp(self):
+        self.client = Client(enforce_csrf_checks=True, HTTP_HOST="convertor4u.com")
+
+    def test_https_and_host(self):
+        self.assertEqual(self.client.get("/guide/").url, "https://convertor4u.com/guide/")
+        response = self.client.get("/connect/?source=test", secure=True, HTTP_HOST="www.convertor4u.com")
+        self.assertEqual(response.url, "https://convertor4u.com/connect/?source=test")
+        self.assertEqual(self.client.get("/", secure=True, HTTP_HOST="invalid.example").status_code, 400)
+
+    def test_editor_policy(self):
+        response = self.client.get("/connect/", secure=True)
+        policy = response["Content-Security-Policy"]
+        body = b"".join(response.streaming_content)
+        scripts = re.findall(rb"<script>(.*?)</script>", body, re.DOTALL)
+        self.assertEqual(len(scripts), 2)
+        self.assertNotIn("script-src 'unsafe-inline'", policy)
+        for script in scripts:
+            digest = base64.b64encode(hashlib.sha256(script).digest()).decode()
+            self.assertIn("'sha256-" + digest + "'", policy)
+        self.assertIn("frame-ancestors 'none'", policy)
+        self.assertEqual(response["X-Content-Type-Options"], "nosniff")
+
+    def test_contact_form(self):
+        response = self.client.get("/contact/", secure=True)
+        self.assertIn("no-store", response["Cache-Control"])
+        self.assertIn("form-action 'self'", response["Content-Security-Policy"])
+        self.assertEqual(self.client.post("/contact/", {}, secure=True).status_code, 403)
+
+    def test_public_files(self):
+        response = self.client.get(settings.INDEXNOW_PATH, secure=True)
+        self.assertEqual(response.content.decode(), settings.INDEXNOW_PATH[1:-4])
+        self.assertEqual(response["X-Robots-Tag"], "noindex, nofollow")
+        self.assertContains(self.client.get("/", secure=True), 'href="/guide/"')
+        self.assertNotContains(self.client.get("/sitemap.xml", secure=True), settings.INDEXNOW_PATH)
+        self.assertEqual(self.client.get("/favicon.svg", secure=True).status_code, 200)
+

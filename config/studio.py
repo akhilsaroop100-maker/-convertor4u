@@ -1,8 +1,9 @@
 """Server-rendered public pages for Connect Studio."""
+from django.conf import settings
 from django.http import HttpResponse
 from django.shortcuts import redirect, render
 from django.utils.html import format_html_join
-from django.views.decorators.http import require_safe
+from django.views.decorators.http import require_safe, require_http_methods
 from converters.forms import CorrectionReportForm
 from converters.sitemaps import StudioSitemap
 from converters.views import _rate_limited
@@ -10,16 +11,36 @@ from converters.views import _rate_limited
 ORIGIN = "https://convertor4u.com"
 PAGES = {
     "home": ("Connect Studio", "Plan a YouTube Short, draft a script, add narration and export captioned vertical video in your browser. Use AI only when you choose."),
+    "guide": ("How to Make a Captioned Short", "Turn a short script into a vertical WebM with narration and SRT subtitles. Follow the Connect Studio workflow from brief to export."),
     "about": ("About Connect Studio", "Explore project planning, creative tools and optional AI support from Convertor4U."),
-    "terms": ("Terms of use", "Read the usage terms for Connect Studio and optional external AI providers."),
-    "privacy": ("Privacy", "Learn where your drafts, recordings and optional AI requests go."),
-    "contact": ("Contact", "Report an issue or send feedback about Connect Studio."),
-    "site_map": ("Site map", "Find Connect Studio, help and site information."),
+    "terms": ("Connect Studio Terms of Use", "Review your responsibilities when using Connect Studio, publishing video projects, sharing content and connecting third-party AI providers."),
+    "privacy": ("Connect Studio Privacy", "See how Connect Studio stores local drafts, handles narration and video files, and shares approved prompts with optional AI providers."),
+    "contact": ("Contact Connect Studio", "Get help with a project, report a playback or export issue, or send feedback to the Convertor4U team about Connect Studio."),
+    "site_map": ("Connect Studio Site Map", "Find the project workspace, creator guides, support and privacy information for Connect Studio by Convertor4U."),
 }
 
 
+@require_safe
+def indexnow(request):
+    return HttpResponse(settings.INDEXNOW_PATH[1:-4], content_type="text/plain; charset=utf-8")
+
+
+@require_safe
+def icon(request):
+    response = HttpResponse('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">'
+        '<rect width="48" height="48" rx="13" fill="#8057ed"/>'
+        '<path d="M14 13v6q0 5 10 5t10-5v-6M24 24v12" stroke="white" stroke-width="3" fill="none"/>'
+        '<g fill="white"><circle cx="14" cy="13" r="4"/><circle cx="34" cy="13" r="4"/>'
+        '<circle cx="24" cy="36" r="4"/></g></svg>', content_type="image/svg+xml")
+    response["Cache-Control"] = "public, max-age=86400"
+    return response
+
+
+@require_http_methods(["GET", "HEAD", "POST"])
 def page(request):
     name = request.resolver_match.url_name
+    if request.method == "POST" and name != "contact":
+        return HttpResponse(status=405, headers={"Allow": "GET, HEAD"})
     title, description = PAGES[name]
     context = dict(section=name, title=title, description=description, canonical=ORIGIN + request.path)
     if name == "contact":

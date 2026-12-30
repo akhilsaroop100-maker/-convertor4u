@@ -6,7 +6,7 @@ class StudioSitemap(Sitemap):
     protocol = "https"
 
     def items(self):
-        return ["home", "ai_connect", "about", "privacy", "terms", "contact", "site_map"]
+        return ["home", "ai_connect", "guide", "about", "privacy", "terms", "contact", "site_map"]
 
     def location(self, item):
         return reverse(item)

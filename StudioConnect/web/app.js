@@ -30,7 +30,7 @@ function page(){
  }
 }
 const modeName=()=>live?(connected?'Local app':'Browser mode'):'Demo mode'
-function render(){ensureEngine();events=live?history:demoEvents;sidebar();document.body.classList.toggle('producing',view==='Studio');$('main').innerHTML=page();ribbon();chart();if(view==='Studio')showPoster();if($('prompt'))$('prompt').disabled=busy}
+function render(){ensureEngine();events=live?history:demoEvents;sidebar();document.body.classList.toggle('producing',view==='Studio');$('main').innerHTML=page();ribbon();chart();if($('prompt'))$('prompt').disabled=busy}
 function go(name){close();view=name;location.hash=name;document.body.classList.remove('expand');$('veil').hidden=true;render();window.scrollTo(0,0)}
 function clock(){return new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
 async function api(endpoint,body={}){

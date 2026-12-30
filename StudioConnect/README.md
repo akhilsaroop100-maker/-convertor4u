@@ -1,16 +1,16 @@
 # Connect Studio
 
-Open index.html in Chrome or Edge for Production. No server is needed. Extract the package first. Start.cmd opens the Windows companion for local Ollama models and cloud chat. OpenRouter.cmd opens the companion's sign-in screen.
+Open index.html in Chrome or Edge for project planning. No server is needed. Extract the package first. Start.cmd opens the Windows companion for local Ollama models and cloud chat. OpenRouter.cmd opens the companion's sign-in screen.
 
-## First production
+## First project
 
-Choose Prepare drafts on the example. With no models connected, the sample uses a built-in script and templates. Approve each step to advance. On Render, add an optional voice recording and keep the tab visible. Save the WebM before changing projects or closing the tab. The landscape animation uses the script with estimated caption timing. It does not interpret storyboard text or edited SRT files. Download edited subtitles from Captions. Save timed SRT on Render uses the current recording length. Video encoding runs in real time and frame rate depends on the device.
+Enter a goal and select Plan project. Economy uses available free models first. Approve each result to include it in later prompts.
 
 New project creates a timeline from your brief. Pick a workflow or allow keyword detection. The four routing modes choose suggestions based on available tools. Maximum quality is a preference for manual specialist review, not a model evaluation. For browser-only production, Connect AI verifies a free-tier OpenRouter API key, kept in tab memory. Reload to clear it. Browser/network restrictions may prevent verification. Use the Windows companion if necessary. No key is needed for manual work. Private mode prevents model requests to cloud providers. Automatic individual retries use local alternatives first and request review before any cloud retry. Batch generation groups tasks on a single route and requires review before sending. Missing or unstructured results require manual review.
 
 Claude and ChatGPT links are manual. Copy the prompt, use your own account, then paste the answer back. Connect cannot see your subscription balance. No automatic paid requests, publishing, source verification or software execution are included.
 
-Production saves separately from chat folders in this browser. Project exports contain plain text, including drafts and notes. Export the editable JSON and downloaded video separately. Use Projects to switch or delete a production. Opening the HTML at a different path or using a different port may create a different browser storage area.
+The planner saves separately from chat folders in this browser. Project exports contain plain text, including drafts and notes. Export the editable JSON for a backup. Use Projects to switch or delete a project. Opening the HTML at a different path or using a different port may create a different browser storage area.
 
 ## Windows companion
 

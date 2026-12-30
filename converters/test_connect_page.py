@@ -9,15 +9,15 @@ class WorkspaceTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn("connect-src https://openrouter.ai", response["Content-Security-Policy"])
         page = b"".join(response.streaming_content)
-        self.assertIn(b"Prepare production drafts", page)
-        self.assertIn("media-src blob:", response["Content-Security-Policy"])
+        self.assertIn(b"Prepare project drafts", page)
+        self.assertIn("media-src 'none'", response["Content-Security-Policy"])
         self.assertNotIn(b"window.C4U_TOKEN=", page)
         self.assertEqual(self.client.post("/connect/").status_code, 405)
 
     def test_navigation(self):
         page = self.client.get("/")
         self.assertContains(page, 'href="/connect/"')
-        self.assertContains(page, "Launch Connect Studio")
+        self.assertContains(page, "Open workspace")
         self.assertNotContains(page, "command-form")
         self.assertNotContains(page, "converter.js")
 

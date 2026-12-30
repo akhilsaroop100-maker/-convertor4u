@@ -9,13 +9,13 @@ from converters.views import _rate_limited
 
 ORIGIN = "https://convertor4u.com"
 PAGES = {
-    "home": ("Connect Studio", "Create captioned videos with Connect Studio by Convertor4U. Write a script, add your own voiceover and export a vertical video right in your browser."),
-    "guide": ("How to Make a Captioned Short", "Turn a short script into a vertical WebM with narration and SRT subtitles. Follow the Connect Studio workflow from brief to export."),
-    "about": ("About Connect Studio", "Learn how Connect Studio by Convertor4U helps creators plan projects, draft scripts, add subtitles and export videos with optional AI assistance."),
-    "terms": ("Connect Studio Terms of Use", "Review your responsibilities when using Connect Studio, publishing video projects, sharing content and connecting third-party AI providers."),
-    "privacy": ("Connect Studio Privacy", "See how Connect Studio stores local drafts, handles narration and video files, and shares approved prompts with optional AI providers."),
-    "contact": ("Contact Connect Studio", "Get help with a project, report a playback or export issue, or send feedback to the Convertor4U team about Connect Studio."),
-    "site_map": ("Connect Studio Site Map", "Find the project workspace, creator guides, support and privacy information for Connect Studio by Convertor4U."),
+    "home": ("Connect Studio", "Plan projects across AI tools. Try free models first, prepare prompts for ChatGPT or Claude and keep your approved answers together in one workspace."),
+    "guide": ("How to use Connect Studio", "Plan a task, choose a free model or your own AI account, and carry approved answers into the next step."),
+    "about": ("About Connect Studio", "Learn how Convertor4U helps you work across AI assistants and make use of memberships you already have."),
+    "privacy": ("Connect Studio Privacy", "Learn where your drafts are stored and what you share with AI providers."),
+    "terms": ("Connect Studio Terms of Use", "Review your responsibilities when using Connect Studio and third-party AI services."),
+    "contact": ("Contact Connect Studio", "Get help with the workspace, report a problem or share feedback."),
+    "site_map": ("Connect Studio Site Map", "Find the AI workspace, project guide, privacy information and support."),
 }
 
 
@@ -77,7 +77,7 @@ def sitemap_xml(request):
         url = ORIGIN + pages.location(name)
         image = ""
         if name in {"home", "ai_connect", "guide", "about"}:
-            image = f"<image:image><image:loc>{ORIGIN}/images/connect-studio.jpg</image:loc></image:image>"
+            image = f"<image:image><image:loc>{ORIGIN}/images/convertor4u-logo.png</image:loc></image:image>"
         entries.append(f"<url><loc>{url}</loc>{image}</url>")
     return HttpResponse('<?xml version="1.0" encoding="UTF-8"?>'
                         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '

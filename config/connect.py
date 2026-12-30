@@ -1,4 +1,4 @@
-"""Serve the self-contained editor with only its bundled scripts enabled."""
+"""Serve the self-contained workspace with only its bundled scripts enabled."""
 import base64
 import hashlib
 import re
@@ -29,6 +29,6 @@ def workspace(request):
     response["Content-Security-Policy"] = (
         f"default-src 'none'; script-src {hashes}; style-src 'unsafe-inline'; "
         "base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'; "
-        "connect-src https://openrouter.ai; media-src blob:; img-src 'self' data: blob:"
+        "connect-src https://openrouter.ai; media-src 'none'; img-src 'self' data: blob:"
     )
     return response

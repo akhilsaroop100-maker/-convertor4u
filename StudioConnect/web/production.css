@@ -11,8 +11,8 @@ body.producing main{max-width:1210px;padding:26px clamp(16px,3vw,42px) 50px}
 .projectHero button,.projectHero select{color:#ebe8ff!important;background:#29253f!important;border-color:#4a4264!important}
 .eyeline{font-size:11px;font-weight:700;letter-spacing:1.6px;color:var(--accent)}
 .projectHero .eyeline{color:#c2acff}
-.preview{flex:none;width:134px;margin:16px 36px 16px 15px;display:grid;place-items:center}
-.preview :is(canvas,video){display:block;width:100%;aspect-ratio:9/16;border-radius:13px;border:1px solid #ffffff45;box-shadow:0 10px 24px #05041860}
+
+
 .pstats{padding:14px 4px;color:var(--muted);font-size:13px}
 .pstats strong{color:var(--ink)}
 .pgrid{display:grid;grid-template-columns:minmax(225px,31%) minmax(0,1fr);gap:18px}
@@ -32,9 +32,9 @@ body.producing main{max-width:1210px;padding:26px clamp(16px,3vw,42px) 50px}
 .prod textarea{display:block;margin:16px 0;min-height:180px;border-radius:13px}
 .prod .warn{color:#e59759}
 .prod footer{font-size:12px;color:var(--muted);padding-top:14px}
-.saveFilm{color:var(--accent);font-weight:600}
+
 #modal pre{max-height:50vh;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap}
 #modal .stack button{overflow-wrap:anywhere;white-space:normal}
-@media(max-width:1000px){.pgrid{grid-template-columns:1fr}.road{display:flex;gap:6px;overflow:auto}.road .step{width:165px;flex:none}.road .pbar,.road progress{display:none}.preview{width:105px;margin:12px}.editor{padding:17px}.brief{padding:18px 0 18px 18px}}
-@media(max-width:610px){.projectHero{gap:0}.projectHero .brief{padding:16px}.projectHero .brief h2{font-size:17px;margin-right:78px;min-height:128px}.preview{position:absolute;top:32px;right:0;width:70px}.preview:has(video){position:static;width:110px}.projectHero:has(video){flex-direction:column}.projectHero:has(video) h2{margin-right:0;min-height:0}.pstats{gap:4px 10px}.prod .group{gap:6px}.prod button,.prod select{font-size:12px;padding:8px}.prod .editor textarea{font-size:16px}.prod h1{font-size:24px}.prod .link{padding:4px}.prod .eyeline{letter-spacing:1px}}
+@media(max-width:1000px){.pgrid{grid-template-columns:1fr}.road{display:flex;gap:6px;overflow:auto}.road .step{width:165px;flex:none}.road .pbar,.road progress{display:none}.editor{padding:17px}.brief{padding:18px 0 18px 18px}}
+@media(max-width:610px){.projectHero{gap:0}.projectHero [aria-hidden=true]{display:none}.projectHero .brief{padding:16px}.projectHero .brief h2{font-size:17px;margin-right:0}.pstats{gap:4px 10px}.prod .group{gap:6px}.prod button,.prod select{font-size:12px;padding:8px}.prod .editor textarea{font-size:16px}.prod h1{font-size:24px}.prod .link{padding:4px}.prod .eyeline{letter-spacing:1px}}
 

@@ -32,12 +32,12 @@ function sidebar(){
  document.body.dataset.accent=prefs.accent
  let chats=ordered().filter(c=>!c.archive)
  $('side').innerHTML='<div class="between"><a href="#Overview" class="wordmark"><span>'+icon('GitFork',21)+'</span>Connect</a>'+ib('fold','PanelLeft','Collapse sidebar')+'</div>'+
- btn('nav:Studio','Production','Layers',view==='Studio'?'active':'')+btn('new','New chat','Plus',view==='Studio'?'':'primary')+btn('find','Search chats','Search')+btn('commands','Quick actions <span class="count">Ctrl K</span>','Command')+
+ btn('nav:Studio','Project planner','Layers',view==='Studio'?'active':'')+btn('new','New chat','Plus',view==='Studio'?'':'primary')+btn('find','Search chats','Search')+btn('commands','Quick actions <span class="count">Ctrl K</span>','Command')+
  '<div class="label">Workspace</div>'+btn('projects','Chat folders','Folder')+btn('setup','Add AI','Boxes')+btn('pick','Models','Cpu')+btn('nav:Providers','Connections & limits','Gauge',view==='Providers'?'active':'')+btn('compare','AI Council','Layers',council.length?'active':'')+
  '<div class="between section"><span class="label">Recent chats</span>'+btn('find','All',null,'link')+'</div>'+chatLinks(chats.slice(0,9))+
  '<div class="sp"></div>'+btn('nav:Developers','Developer tools','SquareTerminal')+
  btn('nav:Settings','<span class="avatar">'+esc(prefs.name.slice(0,1).toUpperCase())+'</span><span class="truncate">'+esc(prefs.name)+'</span><span class="sp"></span>'+icon('Settings2'),null,'profile')
- $('top').innerHTML=ib('fold','PanelLeft','Toggle sidebar')+btn('nav:Overview','<span class="truncate">'+esc(view==='Studio'?'Production':project?projectName(project):'Workspace')+'</span>','','crumb')+'<span class="sp"></span>'+(live&&view!=='Studio'?btn('temp',temp?'Temporary':'Temporary chat','CirclePause',temp?'here':'quiet'):'')+btn('nav:Providers','Free only','ShieldCheck','pill')+(live?'':btn('mode:real','Exit demo',null,'exit'))+ib('nav:Settings','Settings2','Preferences')
+ $('top').innerHTML=ib('fold','PanelLeft','Toggle sidebar')+btn('nav:Overview','<span class="truncate">'+esc(view==='Studio'?'Project planner':project?projectName(project):'Workspace')+'</span>','','crumb')+'<span class="sp"></span>'+(live&&view!=='Studio'?btn('temp',temp?'Temporary':'Temporary chat','CirclePause',temp?'here':'quiet'):'')+btn('nav:Providers','Free only','ShieldCheck','pill')+(live?'':btn('mode:real','Exit demo',null,'exit'))+ib('nav:Settings','Settings2','Preferences')
 }
 function finder(){
  modal('Chat history','<input class="wide" id="query" placeholder="Search titles and messages" aria-label="Search"><div class="between"><label class="row"><input type="checkbox" id="archived"> Archived only</label>'+btn('backup','Export','Download','link')+'</div><div id="matches" class="results"></div>')
@@ -95,7 +95,7 @@ document.addEventListener('click',e=>{
  case 'update':active.title=$('rename').value.trim()||active.title;active.project=project=$('move').value;persist();go('Overview');break
  case 'pin':case 'archive':active[a]=!active[a];persist();go('Overview');break
  case 'delete':if(confirm('Delete this chat?')){store.chats=store.chats.filter(c=>c!==active);persist();openChat(null)}break
- case 'wipe':if(confirm('Delete saved chats and chat folders? Productions are kept separately.')){db.chats=[];db.projects=[];project='';resetThread();persist();render()}break
+ case 'wipe':if(confirm('Delete saved chats and chat folders? Project plans are kept separately.')){db.chats=[];db.projects=[];project='';resetThread();persist();render()}break
  case 'retry':promptText=active.turns[x].q;render();$('prompt').focus();break
  case 'clip':copy(active.turns[x].answers[y].text);break
  case 'backup':file('Connect-workspace.json',JSON.stringify({...store,prefs}), 'application/json');break

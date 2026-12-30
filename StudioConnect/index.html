@@ -1,23 +1,23 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark"><meta name="theme-color" content="#0b0b10">
-<meta name="referrer" content="no-referrer"><title>Connect Studio – AI Workspace &amp; Video Editor | Convertor4U</title>
+<meta name="referrer" content="no-referrer"><title>AI Project Planner | Convertor4U Connect Studio</title>
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%238057ed'/%3E%3Cpath d='M14 12v7q0 5 10 5t10-5v-7M24 24v12' stroke='white' stroke-width='4' fill='none'/%3E%3C/svg%3E">
-<meta name="description" content="Plan a project, edit scripts, create SRT captions and render a 1080 × 1920 WebM video in your browser. Connect free AI models when available.">
+<meta name="description" content="Plan projects across AI tools. Try free models first, prepare prompts for ChatGPT or Claude and keep your approved answers together in one workspace.">
 <link rel="canonical" href="https://convertor4u.com/connect/">
 <meta property="og:title" content="Connect Studio by Convertor4U">
-<meta property="og:description" content="Plan, write and export captioned vertical videos in your browser.">
-<meta property="og:image" content="https://convertor4u.com/images/connect-studio.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1734">
-<meta property="og:image:height" content="907">
-<meta property="og:image:alt" content="Connect Studio illustration with a moonlit video preview, editing timeline and audio waveform">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://convertor4u.com/images/connect-studio.jpg">
-<meta name="twitter:image:alt" content="A moonlit video preview and timeline for Connect Studio">
+<meta property="og:description" content="Plan projects across AI tools. Try free models first, prepare prompts for ChatGPT or Claude and keep your approved answers together in one workspace.">
+<meta property="og:image" content="https://convertor4u.com/images/convertor4u-logo.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Convertor4U Connect Studio logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://convertor4u.com/images/convertor4u-logo.png">
+<meta name="twitter:image:alt" content="Convertor4U Connect Studio logo">
 <meta property="og:type" content="website"><meta property="og:url" content="https://convertor4u.com/connect/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://convertor4u.com/connect/#app","image":"https://convertor4u.com/images/connect-studio.jpg","name":"Connect Studio","url":"https://convertor4u.com/connect/","operatingSystem":"Web browser","applicationCategory":"MultimediaApplication","isAccessibleForFree":true,"description":"A project planner and vertical video editor with optional AI assistance."}</script><style>*{box-sizing:border-box}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://convertor4u.com/connect/#app","image":"https://convertor4u.com/images/convertor4u-logo.png","name":"Connect Studio","url":"https://convertor4u.com/connect/","operatingSystem":"Web browser","applicationCategory":"ProductivityApplication","isAccessibleForFree":true,"description":"An AI project planner with free model selection and manual assistant prompts."}</script><style>*{box-sizing:border-box}
 :root{color-scheme:dark;--bg:#0c0c11;--surface:#141419;--panel:#17171e;--ink:#f6f5fa;--muted:#a6a6b5;--edge:#292931;--accent:#b3a0ff;--mint:#62dfbc;--primary:#7956ee;--side:223px}
 body{background:var(--bg);color:var(--ink);font:14px/1.5 "Segoe UI",Arial,sans-serif;margin:0;-webkit-font-smoothing:antialiased}
 button,input,textarea,select{color:inherit;font:inherit;border:1px solid var(--edge);background:#1d1d26;border-radius:9px;padding:9px 13px;min-width:0}
@@ -113,8 +113,8 @@ body.producing main{max-width:1210px;padding:26px clamp(16px,3vw,42px) 50px}
 .projectHero button,.projectHero select{color:#ebe8ff!important;background:#29253f!important;border-color:#4a4264!important}
 .eyeline{font-size:11px;font-weight:700;letter-spacing:1.6px;color:var(--accent)}
 .projectHero .eyeline{color:#c2acff}
-.preview{flex:none;width:134px;margin:16px 36px 16px 15px;display:grid;place-items:center}
-.preview :is(canvas,video){display:block;width:100%;aspect-ratio:9/16;border-radius:13px;border:1px solid #ffffff45;box-shadow:0 10px 24px #05041860}
+
+
 .pstats{padding:14px 4px;color:var(--muted);font-size:13px}
 .pstats strong{color:var(--ink)}
 .pgrid{display:grid;grid-template-columns:minmax(225px,31%) minmax(0,1fr);gap:18px}
@@ -134,25 +134,19 @@ body.producing main{max-width:1210px;padding:26px clamp(16px,3vw,42px) 50px}
 .prod textarea{display:block;margin:16px 0;min-height:180px;border-radius:13px}
 .prod .warn{color:#e59759}
 .prod footer{font-size:12px;color:var(--muted);padding-top:14px}
-.saveFilm{color:var(--accent);font-weight:600}
+
 #modal pre{max-height:50vh;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap}
 #modal .stack button{overflow-wrap:anywhere;white-space:normal}
-@media(max-width:1000px){.pgrid{grid-template-columns:1fr}.road{display:flex;gap:6px;overflow:auto}.road .step{width:165px;flex:none}.road .pbar,.road progress{display:none}.preview{width:105px;margin:12px}.editor{padding:17px}.brief{padding:18px 0 18px 18px}}
-@media(max-width:610px){.projectHero{gap:0}.projectHero .brief{padding:16px}.projectHero .brief h2{font-size:17px;margin-right:78px;min-height:128px}.preview{position:absolute;top:32px;right:0;width:70px}.preview:has(video){position:static;width:110px}.projectHero:has(video){flex-direction:column}.projectHero:has(video) h2{margin-right:0;min-height:0}.pstats{gap:4px 10px}.prod .group{gap:6px}.prod button,.prod select{font-size:12px;padding:8px}.prod .editor textarea{font-size:16px}.prod h1{font-size:24px}.prod .link{padding:4px}.prod .eyeline{letter-spacing:1px}}
+@media(max-width:1000px){.pgrid{grid-template-columns:1fr}.road{display:flex;gap:6px;overflow:auto}.road .step{width:165px;flex:none}.road .pbar,.road progress{display:none}.editor{padding:17px}.brief{padding:18px 0 18px 18px}}
+@media(max-width:610px){.projectHero{gap:0}.projectHero [aria-hidden=true]{display:none}.projectHero .brief{padding:16px}.projectHero .brief h2{font-size:17px;margin-right:0}.pstats{gap:4px 10px}.prod .group{gap:6px}.prod button,.prod select{font-size:12px;padding:8px}.prod .editor textarea{font-size:16px}.prod h1{font-size:24px}.prod .link{padding:4px}.prod .eyeline{letter-spacing:1px}}
 
 </style></head>
 <body>
 <aside id="side"></aside><button id="veil" hidden aria-label="Close navigation" data-action="menu"></button>
-<div class="shell"><header id="top"></header><main id="main"><h1>Connect Studio</h1><p>Plan projects, write scripts and export captioned vertical videos. Enable JavaScript to use the editor.</p><a href="/">Visit Convertor4U</a></main>
+<div class="shell"><header id="top"></header><main id="main"><h1>Connect Studio</h1><p>Plan your work across AI assistants. Enable JavaScript to use the workspace.</p><a href="/">Visit Convertor4U</a></main>
 <details style="max-width:820px;margin:12px auto 36px;padding:0 20px;color:var(--muted)">
 <summary style="cursor:pointer">Using Connect Studio</summary>
-<h2>Start a production</h2>
-<p>Choose New project, describe your story and select a timeline. For a YouTube Short, include your audience and target duration. You can also plan a writing, software or research project. The sample production includes a built-in script you can try without a model.</p>
-<h2>Review and approve</h2>
-<p>Use Prepare drafts to fill empty steps. Edit each result before approving it. Approved work becomes context for later prompts. You can see the full text before sending a request to a cloud model. Choose Strictly free to exclude manual premium handoffs.</p>
-<h2>Keep a copy</h2>
-<p>For video projects, add a recording on the Render step and keep this tab visible until the video is ready. Save your WebM file separately. Export an editable project backup to continue on another device. Recordings and videos are not included in the backup.</p>
-</details></div>
+<p>Describe a task, choose a free model or copy the prompt into your own ChatGPT or Claude account. Paste the answer back and approve it to continue.</p><a href="/guide/">Project guide</a></details></div>
 <dialog id="modal"></dialog><div id="notice" role="status"></div>
 <script>/* ISC License
 
@@ -451,12 +445,12 @@ function sidebar(){
  document.body.dataset.accent=prefs.accent
  let chats=ordered().filter(c=>!c.archive)
  $('side').innerHTML='<div class="between"><a href="#Overview" class="wordmark"><span>'+icon('GitFork',21)+'</span>Connect</a>'+ib('fold','PanelLeft','Collapse sidebar')+'</div>'+
- btn('nav:Studio','Production','Layers',view==='Studio'?'active':'')+btn('new','New chat','Plus',view==='Studio'?'':'primary')+btn('find','Search chats','Search')+btn('commands','Quick actions <span class="count">Ctrl K</span>','Command')+
+ btn('nav:Studio','Project planner','Layers',view==='Studio'?'active':'')+btn('new','New chat','Plus',view==='Studio'?'':'primary')+btn('find','Search chats','Search')+btn('commands','Quick actions <span class="count">Ctrl K</span>','Command')+
  '<div class="label">Workspace</div>'+btn('projects','Chat folders','Folder')+btn('setup','Add AI','Boxes')+btn('pick','Models','Cpu')+btn('nav:Providers','Connections & limits','Gauge',view==='Providers'?'active':'')+btn('compare','AI Council','Layers',council.length?'active':'')+
  '<div class="between section"><span class="label">Recent chats</span>'+btn('find','All',null,'link')+'</div>'+chatLinks(chats.slice(0,9))+
  '<div class="sp"></div>'+btn('nav:Developers','Developer tools','SquareTerminal')+
  btn('nav:Settings','<span class="avatar">'+esc(prefs.name.slice(0,1).toUpperCase())+'</span><span class="truncate">'+esc(prefs.name)+'</span><span class="sp"></span>'+icon('Settings2'),null,'profile')
- $('top').innerHTML=ib('fold','PanelLeft','Toggle sidebar')+btn('nav:Overview','<span class="truncate">'+esc(view==='Studio'?'Production':project?projectName(project):'Workspace')+'</span>','','crumb')+'<span class="sp"></span>'+(live&&view!=='Studio'?btn('temp',temp?'Temporary':'Temporary chat','CirclePause',temp?'here':'quiet'):'')+btn('nav:Providers','Free only','ShieldCheck','pill')+(live?'':btn('mode:real','Exit demo',null,'exit'))+ib('nav:Settings','Settings2','Preferences')
+ $('top').innerHTML=ib('fold','PanelLeft','Toggle sidebar')+btn('nav:Overview','<span class="truncate">'+esc(view==='Studio'?'Project planner':project?projectName(project):'Workspace')+'</span>','','crumb')+'<span class="sp"></span>'+(live&&view!=='Studio'?btn('temp',temp?'Temporary':'Temporary chat','CirclePause',temp?'here':'quiet'):'')+btn('nav:Providers','Free only','ShieldCheck','pill')+(live?'':btn('mode:real','Exit demo',null,'exit'))+ib('nav:Settings','Settings2','Preferences')
 }
 function finder(){
  modal('Chat history','<input class="wide" id="query" placeholder="Search titles and messages" aria-label="Search"><div class="between"><label class="row"><input type="checkbox" id="archived"> Archived only</label>'+btn('backup','Export','Download','link')+'</div><div id="matches" class="results"></div>')
@@ -514,7 +508,7 @@ document.addEventListener('click',e=>{
  case 'update':active.title=$('rename').value.trim()||active.title;active.project=project=$('move').value;persist();go('Overview');break
  case 'pin':case 'archive':active[a]=!active[a];persist();go('Overview');break
  case 'delete':if(confirm('Delete this chat?')){store.chats=store.chats.filter(c=>c!==active);persist();openChat(null)}break
- case 'wipe':if(confirm('Delete saved chats and chat folders? Productions are kept separately.')){db.chats=[];db.projects=[];project='';resetThread();persist();render()}break
+ case 'wipe':if(confirm('Delete saved chats and chat folders? Project plans are kept separately.')){db.chats=[];db.projects=[];project='';resetThread();persist();render()}break
  case 'retry':promptText=active.turns[x].q;render();$('prompt').focus();break
  case 'clip':copy(active.turns[x].answers[y].text);break
  case 'backup':file('Connect-workspace.json',JSON.stringify({...store,prefs}), 'application/json');break
@@ -790,129 +784,23 @@ function picker(){
 }
 
 
-let filmURL='',movieStop=false,voiceFile=null,voiceSeconds=0
-const guardian="My guardian angel quit this morning. I asked for a sign he was serious. He sent me his résumé. Under work experience, he put twenty-three years of keeping one idiot alive. Under references, he listed every driver who ever slammed on the brakes for me."
-function cuts(script,seconds){
- let lines=[]
- for(const sentence of script.trim().split(/(?<=[.!?,])\s+|\n+/)){
-  let line=''
-  for(const w of sentence.split(/\s+/)){
-   if(line&&(line.length+w.length>32||line.split(' ').length>=6)){lines.push(line);line=''}
-   line+=(line?' ':'')+w
-  }
-  if(line)lines.push(line)
- }
- const weights=lines.map(l=>Math.max(2,l.split(' ').length)+Number(/[.!?]$/.test(l))*.7)
- const total=weights.reduce((a,b)=>a+b,0)
- let t=0
- return lines.map((l,i)=>{let start=t;t+=seconds*weights[i]/total;return {l,start,end:t}})
-}
-function srtFile(frames){
- const stamp=t=>new Date(Math.round(t*1000)).toISOString().slice(11,23).replace('.',',')
- return frames.map(({l,start,end},i)=>`${i+1}\n${stamp(start)} --> ${stamp(end)}\n${l}\n`).join('\n')
-}
-function drawFilm(canvas,frames,t,duration,theme){
- const c=canvas.getContext('2d'),gold=theme==='Ember',ice=theme==='Ocean'
- const light=gold?'#ffc37e':ice?'#8affeb':'#e5d9ff'
- const g=c.createLinearGradient(0,0,0,1920)
- g.addColorStop(0,'#070b20');g.addColorStop(.49,gold?'#b44e48':ice?'#197787':'#6751b5');g.addColorStop(.84,'#0b1022')
- c.save();c.scale(canvas.width/1080,canvas.height/1920);c.fillStyle=g;c.fillRect(0,0,1080,1920)
- const circle=(x,y,r)=>{c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
- c.fillStyle='#fff'
- for(let i=1;i<165;i++){c.globalAlpha=.56+.36*Math.sin(t*2+i);circle((i*717.11+t*4)%1080,i*i*17%940,1+i%3*.5)}
- c.globalAlpha=1
- const x=540+32*Math.sin(t*.16),y=556+40*Math.cos(t*.17)
- c.fillStyle=light;c.shadowColor=light;c.shadowBlur=canvas.width*.07;circle(x,y,212);c.shadowBlur=0
- c.strokeStyle=light+'88';c.lineWidth=2
- for(let i=0;i<3;i++){c.beginPath();c.ellipse(x,y,269+i*74,265+i*32,t*.08+i,0,Math.PI*2);c.stroke()}
- for(let i=0;i<6;i++){
-  c.fillStyle=['#4a396d','#372f5b','#242546','#191a36','#10152d','#090e20'][i]
-  c.beginPath();c.moveTo(0,1920)
-  for(let k=0;k<=1090;k+=8){
-   let z=k+t*(i+1)*4
-   c.lineTo(k,790+i*101+Math.sin(z*.008+i)*83+Math.cos(z*.015+i*4)*38+Math.sin(z*.061+i)*7+144*Math.sin(k/1080*Math.PI))
-  }c.lineTo(1090,1920);c.fill()
- }
- const f=frames.find(v=>v.end>t)||frames.at(-1)
- if(f){
-  const words=f.l.split(' '),lines=['']
-  for(let w of words){
-   if(lines.at(-1)&&lines.at(-1).length+w.length>15)lines.push('')
-   lines[lines.length-1]+=(lines.at(-1)?' ':'')+w
-  }
-  c.textAlign='center';c.font='900 86px Arial';c.shadowColor='#070b22';c.shadowBlur=20
-  lines.forEach((l,i)=>{c.fillStyle=i===lines.length-1?light:'white';c.fillText(l,520,1140+i*102-12*Math.min(1,(t-f.start)*7),865)})
- }
- c.restore()
-}
-function showPoster(){
- const poster=$('poster')
- if(!poster)return
- const script=productionScript()||plan.drafts[0]||(plan.brief===exampleBrief?'My guardian angel quit.':plan.brief)||'Your next story'
- drawFilm(poster,cuts(script,plan.seconds),0,plan.seconds,plan.theme)
-}
-function forgetMedia(){
- if(filmURL)URL.revokeObjectURL(filmURL)
- filmURL='';voiceFile=null;voiceSeconds=0
-}
-async function renderMovie(){
- const script=productionScript()
- if(!script.trim())return notify('Add your narration in the script step first.')
- if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)return notify('Open this file in desktop Chrome or Edge to render.')
- const seconds=voiceSeconds||plan.seconds,frames=cuts(script,seconds)
- if(seconds>180||frames.length>seconds*2.5)return notify('Shorten your script or increase the duration for readable captions.')
- const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1920
- let ctx,src,stream,recorder,parts=[],timer
- busy=true;movieStop=false
- try{
-  if(voiceFile){
-   ctx=new AudioContext();await ctx.resume()
-   const dest=ctx.createMediaStreamDestination()
-   src=ctx.createBufferSource();src.buffer=await ctx.decodeAudioData(await voiceFile.arrayBuffer());src.connect(dest)
-   stream=canvas.captureStream(30);stream.addTrack(dest.stream.getAudioTracks()[0])
-  }else stream=canvas.captureStream(30)
-  recorder=new MediaRecorder(stream,{mimeType:'video/webm',videoBitsPerSecond:8000000})
-  let done=new Promise((resolve,reject)=>{recorder.onstop=resolve;recorder.onerror=reject})
-  recorder.ondataavailable=e=>{if(e.data.size)parts.push(e.data)}
-  drawFilm(canvas,frames,0,seconds,plan.theme)
-  recorder.start(500);src?.start()
-  let start=performance.now()
-  timer=setInterval(()=>{
-   let t=(performance.now()-start)/1000
-   if(movieStop||t>=seconds||document.hidden){if(document.hidden)movieStop=true;clearInterval(timer);if(recorder.state==='recording')recorder.stop();return}
-   drawFilm(canvas,frames,t,seconds,plan.theme)
-   if($('movieState'))$('movieState').textContent='Rendering '+Math.floor(t/seconds*100)+'% · Keep this tab visible'
-  },1000/30)
-  await done
-  if(movieStop)return notify('Render stopped. Keep this tab visible and retry.')
-  let blob=new Blob(parts,{type:'video/webm'})
-  if(!blob.size)throw Error()
-  if(filmURL)URL.revokeObjectURL(filmURL)
-  filmURL=URL.createObjectURL(blob)
-  finishStep(steps().findIndex(s=>s[0]==='Render'),`1080 × 1920 WebM · ${seconds.toFixed(1)} s · ${voiceFile?'Narrated':'Silent'}. Save the video before closing this tab.`,'Browser renderer')
- }catch{notify('Render failed. Try desktop Chrome and a supported audio file.')}
- finally{clearInterval(timer);stream?.getTracks().forEach(t=>t.stop());ctx?.close();busy=false;render()}
-}
-
-const plansKey='c4u.production.v1'
+const plansKey='c4u.projects.v2'
 const pipeline={
- 'YouTube Short':[['Hook','Write one opening line that is clear in the first two seconds.'],['Script','Write only the spoken narration. Use the approved hook, short sentences and a strong ending. No labels or stage directions.','Claude'],['Storyboard','Write one original visual direction per caption group. Include camera movement.'],['Captions','Generate SRT subtitles from the script.'],['Render','Render the script over an animated landscape in this browser.'],['Upload copy','Write three short titles, a description, hashtags and comma-separated tags under 500 characters for a US audience.'],['Final review','Check the script, caption timing and upload copy. List specific issues and fixes. Do not claim to have watched the render.','ChatGPT']],
  'Software':[['Scope','Define users, inputs and testable acceptance criteria.'],['Architecture','Design components, data flow and error handling.','ChatGPT'],['Implementation','Write an implementation with filenames and setup instructions.','Claude'],['Tests','Write executable tests and edge cases. Never claim tests ran.'],['Release review','Review for bugs and produce a launch checklist.','ChatGPT']],
  'Research':[['Questions','Write three precise research questions.'],['Source notes','List sources to check. Mark unverified claims and never invent citations.'],['Analysis','Analyse supplied notes and explain limitations.','Claude'],['Report','Draft a report from the approved evidence.','ChatGPT'],['Fact check','Identify unsupported claims for human verification.']],
  'Writing':[['Angle','Pick an audience and a specific angle.'],['Outline','Build a clear outline.'],['Draft','Write the complete first draft.','Claude'],['Edit','Revise for clarity and consistency.','ChatGPT'],['Delivery','Write a title and short summary.']]
 }
-const modes={'Economy':'Local first. Suggest a manual handoff only if no free route works.','Balanced':'Reserve scriptwriting and review for selected assistants.','Maximum quality':'Recommend a specialist for every creative step.','Strictly free':'Use only local tools, verified free models or your own edits.'}
-const exampleBrief='A 20-second YouTube Short about my guardian angel quitting. Dark humor, one narrator, a quick punchline and a US audience.'
-function freshPlan(brief=exampleBrief,type='YouTube Short',mode='Economy',seconds=20){
- return {id:uid(),brief,type,mode,seconds,theme:'Moonlight',items:[],index:0,memory:'',log:[],route:{},drafts:{}}
+const modes={'Economy':'Try available free models first. If none are ready, copy a prompt into your own AI account.','Balanced':'Use your chosen assistants for specialist tasks and free tools for the rest.','Maximum quality':'Suggest a manual assistant for each step.','Strictly free':'Use only local tools, verified free models or your own edits.'}
+function freshPlan(brief='',type='Writing',mode='Economy'){
+ return {id:uid(),brief,type,mode,items:[],index:0,memory:'',log:[],route:{},drafts:{}}
 }
 let plans=[],plan,sessionKey='',browserModels=[],balance=null,productionAbort,planError='',saveOK=true
-try{plans=JSON.parse(localStorage.getItem(plansKey)||'[]').filter(x=>Object.hasOwn(pipeline,x.type)&&x.items&&x.route&&x.drafts)}catch{}
-plan=plans[0]||freshPlan();if(!plans.length)plans.push(plan)
+try{plans=JSON.parse(localStorage.getItem(plansKey)??localStorage.getItem('c4u.production.v1')??'[]').filter(x=>Object.hasOwn(pipeline,x.type)&&x.items&&x.route&&x.drafts)}catch{}
+plan=plans[0]||freshPlan()
 function savePlan(){
  try{localStorage.setItem(plansKey,JSON.stringify(plans));saveOK=true}catch{saveOK=false;notify('Storage full. Export your project before closing.')}
 }
-const steps=()=>pipeline[plan.type],productionScript=()=>plan.items[1]?.text||plan.drafts[1]||'',isVideo=()=>plan.type==='YouTube Short'
+const steps=()=>pipeline[plan.type]
 const pb=(id,title,ico='',style='')=>btn('pm:'+id,title,ico,style)
 const allowance=()=>connected?status.free:balance
 function engines(i){
@@ -926,27 +814,15 @@ const portable=k=>['Claude','ChatGPT'].includes(k)
 const nameOf=k=>({native:'Browser AI',router:'OpenRouter Free',manual:'Write it yourself',tool:'On this device',starter:'Offline template',auto:'Automatic'}[k]||k.replace(/^(or:|m:)/,''))
 function routingFor(i){
  let [title,_,expert]=steps()[i],free=engines(i),special=!policy.private&&plan.mode!=='Strictly free'
- if(['Render','Captions'].includes(title))return 'tool'
  let r=plan.route[i]
  if(free.includes(r)||r==='manual'||(special&&portable(r)))return r
  if(special&&(plan.mode==='Maximum quality'||(plan.mode==='Balanced'&&expert)))return expert||'ChatGPT'
  if(free.length)return free[0]
- if(isVideo()&&['Storyboard','Upload copy'].includes(title)||plan.brief===exampleBrief&&isVideo()&&['Hook','Script'].includes(title))return 'starter'
  return special&&plan.mode==='Economy'?(expert||'ChatGPT'):'manual'
 }
 function taskPrompt(i){
  const previous=steps().slice(0,i).map(([t],j)=>plan.items[j]?t+'\n'+plan.items[j].text:'').filter(Boolean).join('\n\n')
- return [plan.type+' project',plan.brief,isVideo()?'Duration '+plan.seconds+' seconds. Target '+Math.round(plan.seconds*2.25)+' spoken words.':'',plan.memory?'Shared notes\n'+plan.memory:'',previous?'Approved work for reference\n'+previous:'','Current task\n'+steps()[i][1]].filter(Boolean).join('\n\n')
-}
-function offline(i){
- const frames=cuts(productionScript(),voiceSeconds||plan.seconds)
- switch(steps()[i][0]){
- case 'Hook':return guardian.split('.')[0]+'.'
- case 'Script':return (plan.items[0]?.text||guardian.split('.')[0]+'.')+guardian.slice(guardian.indexOf('.')+1)
- case 'Storyboard':return frames.map((f,j)=>f.start.toFixed(1)+'s  '+['Wide shot of the moon','Move closer through the stars','Reveal the mountain ridge','Hold on the final line'][j===frames.length-1?3:j%3]+' — '+f.l).join('\n')
- case 'Captions':return srtFile(frames)
- case 'Upload copy':return (plan.items[0]?.text||plan.brief).slice(0,90)+'\n\n'+(productionScript()||plan.brief).slice(0,250)+'\n\n#Shorts #Storytelling'
- }
+ return [plan.type+' project',plan.brief,plan.memory?'Shared notes\n'+plan.memory:'',previous?'Approved work for reference\n'+previous:'','Current task\n'+steps()[i][1]].filter(Boolean).join('\n\n')
 }
 function finishStep(i,text,source){
  if(i<0||!text.trim())return
@@ -959,11 +835,10 @@ function finishStep(i,text,source){
 function reviseFrom(i){
  for(let j=i+1;j<steps().length;j++)if(plan.items[j])delete plan.drafts[j]
  plan.items.length=Math.min(plan.items.length,i)
- if(i<=4&&filmURL){URL.revokeObjectURL(filmURL);filmURL=''}
  savePlan()
 }
 function browserSetup(){
- return '<p>Use a free-tier OpenRouter API key for Production. It stays in this tab until you disconnect or reload. Chat and Council require the Windows companion for cloud access.</p>'+
+ return '<p>Use a free-tier OpenRouter API key for projects. It stays in this tab until you disconnect or reload. Chat and Council require the Windows companion for cloud access.</p>'+
  (sessionKey?pb('disconnect','Disconnect','LockKeyhole'):'<label>OpenRouter key<input id="directKey" class="wide" autocomplete="off" type="password" placeholder="sk-or-…"></label><p><a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">Open key settings ↗</a></p>'+pb('key','Verify free allowance','ShieldCheck','primary'))+'<p role="status" id="keyMsg"></p>'
 }
 async function cloudRequest(path,key,body,signal){
@@ -1026,7 +901,7 @@ async function runTask(route,approved=false,skip=[]){
   const result=await generateText(route,text,productionAbort.signal)
   if(!result?.trim()||productionAbort.signal.aborted)throw Error()
   plan.drafts[i]=result.trim();plan.log.unshift('Draft · '+nameOf(route));savePlan()
-  record(cloudKey(route)?'router':route==='native'?'browser':'local','Production draft',true)
+  record(cloudKey(route)?'router':route==='native'?'browser':'local','Project draft',true)
  }catch{
   skip.push(route)
   if(!productionAbort.signal.aborted){
@@ -1041,35 +916,39 @@ async function runTask(route,approved=false,skip=[]){
 
 
 function productionPage(){
- if(!live)return '<h1>Production</h1><p>Exit the chat demo to work on real projects.</p>'+btn('mode:real','Exit demo')
+ if(!live)return '<h1>Project</h1><p>Exit the chat demo to work on real projects.</p>'+btn('mode:real','Exit demo')
+ if(!plan.brief)return `<div class="prod" style="max-width:740px;margin:8vh auto"><div class="eyeline">CONNECT STUDIO</div><h1 style="font-size:clamp(30px,4vw,46px);margin:14px 0">What are you working on?</h1>
+ <p>Describe your goal. Start with free tools and choose when to use your own ChatGPT or Claude account.</p>
+ <div class="box stack"><label>Project brief<textarea style="width:100%;min-height:110px;margin-top:10px" id="pmBrief" maxlength="3000" placeholder="I want to compare three business ideas and choose one to test."></textarea></label>
+ <div class="group"><select id="pmType" aria-label="Project type">${options({Auto:'Auto detect',Writing:'Writing',Research:'Research',Software:'Software'},'Auto')}</select>
+ ${pb('create','Plan project','ArrowRight','primary')}</div></div><p>Planning runs in your browser. Use ChatGPT Plus or Claude by copying prompts into your own account.</p>
+ <div class="group">${btn('new','New chat','MessageSquare')}${pb('connect','Set up free AI','Plus')}${pb('import','Import project','Folder')}<input type="file" id="pmImport" accept=".json" hidden></div></div>`
  const i=plan.index,[title,desc]=steps()[i],route=routingFor(i),draft=plan.drafts[i]||'',done=plan.items.filter(Boolean).length
- const handoff=portable(route),movie=title==='Render',captions=title==='Captions'
+ const handoff=portable(route)
  const routes={auto:'Auto · '+nameOf(automatic(i)),...Object.fromEntries(engines(i).map(k=>[k,nameOf(k)])),...(!policy.private&&plan.mode!=='Strictly free'?{Claude:'Claude · manual',ChatGPT:'ChatGPT · manual'}:{}),manual:'Write it yourself'}
  const count=steps().filter((s,j)=>!plan.items[j]&&portable(routingFor(j))).length
  return `<div class="prod">
- <div class="pbar"><h1>Production</h1><div class="group">${pb('list','Projects','Folder')}${pb('export','Export','Download')}${pb('new','New project','Plus','primary')}</div></div>
+ <div class="pbar"><h1>Project</h1><div class="group">${pb('list','Projects','Folder')}${pb('export','Export','Download')}${pb('new','New project','Plus','primary')}</div></div>
  <div class="projectHero">
- <div class="brief"><div class="eyeline">${esc(plan.type)} ${isVideo()?' · '+plan.seconds+' SEC · 9:16':''}</div>
+ <div class="brief"><div class="eyeline">${esc(plan.type)}</div>
  <h2>${esc(plan.brief.slice(0,180))}${plan.brief.length>180?'…':''}</h2>
- <div class="group">${busy?pb('stop','Stop','CirclePause'):pb('batch','Prepare drafts','Sparkle','primary')}${pb('notes','Brief & memory','SlidersHorizontal')}<select id="pmMode" aria-label="Production mode">${options(Object.fromEntries(Object.keys(modes).map(k=>[k,k])),plan.mode)}</select></div>
+ <div class="group">${busy?pb('stop','Stop','CirclePause'):engines(i).length?pb('batch','Prepare drafts','Sparkle','primary'):pb('connect','Set up free AI','Plus')}${pb('notes','Brief & memory','SlidersHorizontal')}<select id="pmMode" aria-label="Production mode">${options(Object.fromEntries(Object.keys(modes).map(k=>[k,k])),plan.mode)}</select></div>
  <p>${modes[plan.mode]}</p></div>
- <div class="preview">${isVideo()?(filmURL?`<video src="${filmURL}" controls playsinline></video>`:'<canvas width="324" height="576" id="poster"></canvas>'):icon('Layers',72)}</div></div>
+ <div style="padding:24px;color:#c2b2ff" aria-hidden="true">${icon("Layers",48)}</div></div>
  <div class="pstats"><div><strong>${done} / ${steps().length}</strong> finished</div><div><strong>${count}</strong> manual AI handoff${count===1?"":"s"} left</div><div>${policy.private?'Device only':allowance()?esc(allowance().remaining)+' free requests left':engines(i).length+' available model'+(engines(i).length===1?'':'s')} ${pb('connect',connected?'Add AI':sessionKey?'Manage':'Connect AI','Plus','link')}</div></div>
- <div class="pgrid"><section class="road"><div class="pbar"><h3>Timeline</h3>${pb('log','Activity','','link')}</div>
+ <div class="pgrid"><section class="road"><div class="pbar"><h3>Project steps</h3>${pb('log','Activity','','link')}</div>
  <progress value="${done}" max="${steps().length}"></progress>
  ${steps().map(([n],j)=>`<button data-action="pm:step:${j}" class="step ${j===i?'selected':''}"><span class="num ${plan.items[j]?'check':''}">${plan.items[j]?'✓':String(j+1).padStart(2,'0')}</span><span>${n}<small>${esc(plan.items[j]?.source||nameOf(routingFor(j)))}</small></span>${icon('ChevronRight',14)}</button>`).join('')}
  </section><section class="editor">
  <div class="eyeline">STEP ${i+1} / ${steps().length} · ${plan.items[i]?'FINISHED':draft?'DRAFT':'READY'}</div>
  <h2>${title}</h2><p>${esc(desc)}</p>
  ${planError?'<p class="warn">'+esc(planError)+'</p>':''}
- ${movie?movieControls():`
- <div class="group">${captions?'':`<select aria-label="Task route" id="pmRoute">${options(routes,plan.route[i]||'auto')}</select>`}
- ${busy?pb('stop','Stop','CirclePause'):captions||route==='starter'?pb('draft',captions?'Generate SRT':'Use template','Sparkle'):handoff?pb('handoff','Prepare for '+route,'ArrowUpRight'):route==='manual'?'':pb('run','Generate draft','Sparkle','primary')}
+ <div class="group"><select aria-label="Task route" id="pmRoute">${options(routes,plan.route[i]||'auto')}</select>
+ ${busy?pb('stop','Stop','CirclePause'):handoff?pb('handoff','Prepare for '+route,'ArrowUpRight'):route==='manual'?'':pb('run','Generate draft','Sparkle','primary')}
  ${pb('prompt','View prompt','FileText','link')}</div>
- ${handoff?'<p>Copy the prompt and paste the response below. Your subscription stays under your control.</p>':''}
+ ${handoff?'<p>Copy the prompt into your own account, then paste the reply below. You can use your existing membership there.</p>':''}
  <textarea id="pmResult" aria-label="Step result" maxlength="40000" placeholder="Write or paste your result here. Only approved work goes into the next step.">${esc(draft)}</textarea>
- <div class="pbar"><small id="pmWords">${wordInfo(draft)}</small><div class="group">${captions?pb('srt','Save SRT','Download'):pb('copy','Copy','Copy','link')}${pb('finish',i===steps().length-1?'Approve review':'Approve & continue','ArrowRight','primary')}</div></div>`}
- ${filmURL?`<p><a class="saveFilm" download="Connect-Short.webm" href="${filmURL}">Download video · WebM ↓</a></p>`:''}
+ <div class="pbar"><small id="pmWords">${wordInfo(draft)}</small><div class="group">${pb('copy','Copy','Copy','link')}${pb('finish',i===steps().length-1?'Finish project':'Approve & continue','ArrowRight','primary')}</div></div>
  </section></div><footer>${saveOK?'Projects save in this browser. Export a backup before switching devices.':'Storage unavailable. Export a backup now.'} · ${pb('import','Import project','Folder','link')}<input type="file" id="pmImport" accept=".json" hidden></footer></div>`
 }
 function automatic(i){
@@ -1077,29 +956,21 @@ function automatic(i){
 }
 function wordInfo(s){
  const n=s.trim()?s.trim().split(/\s+/).length:0
- return n+' words'+(isVideo()&&plan.index===1?' · ~'+Math.round(n/2.25)+'s spoken':'')
-}
-function movieControls(){
- return `<p>Animated text over a moving landscape. Captions follow the script using estimated timings. Storyboard notes are for external editors.</p>
- <div class="group"><select id="pmTheme" aria-label="Landscape palette">${options({Moonlight:'Moonlight',Ember:'Ember',Ocean:'Ocean'},plan.theme)}</select>${pb('audio','Add narration','Plus')}<input id="voice" type="file" accept="audio/*" hidden></div>
- <p>${voiceFile?esc(voiceFile.name)+' · '+voiceSeconds.toFixed(1)+' s '+pb('mute','Remove','','link'):'Silent until you add a voice recording.'}</p>
- <p id="movieState" role="status">1080 × 1920 · WebM · 30 fps target</p>
- ${busy?pb('stop','Cancel render','CirclePause'):pb('movie','Render video','ArrowRight','primary')} ${pb('srt','Save timed SRT','Download','link')}`
+ return n+' words'
 }
 function activatePlan(p){
- forgetMedia();plan=p;planError='';plans=[p,...plans.filter(a=>a!==p)];savePlan();close();render()
+ plan=p;planError='';plans=[p,...plans.filter(a=>a!==p)].filter(a=>a.brief);savePlan();close();render()
 }
 function planForm(edit){
  modal(edit?'Brief & memory':'New project',`<div class="stack">
  <label>What are we making?<textarea id="pmBrief" maxlength="3000" placeholder="Describe the result, audience and tone.">${edit?esc(plan.brief):''}</textarea></label>
  <select id="pmType" aria-label="Project type" ${edit?'disabled':''}>${options({Auto:'Detect project type',...Object.fromEntries(Object.keys(pipeline).map(k=>[k,k]))},edit?plan.type:'Auto')}</select>
- <label>Video duration in seconds <input type="number" id="pmSeconds" min="3" max="180" value="${edit?plan.seconds:20}"></label>
  <label>Shared notes<textarea id="pmNotes" maxlength="4000" placeholder="Style guide, source notes, preferences…">${edit?esc(plan.memory):''}</textarea></label>
  <small>Shared notes are included in every task prompt. Changing the brief keeps existing work for review.</small>
- ${pb(edit?'update':'create',edit?'Save changes':'Build timeline','ArrowRight','primary')}</div>`)
+ ${pb(edit?'update':'create',edit?'Save changes':'Plan project','ArrowRight','primary')}</div>`)
 }
 function detect(b){
- return /shorts?|youtube|video|reel|tiktok/i.test(b)?'YouTube Short':/\b(app|website|code|software|python|api)\b/i.test(b)?'Software':/research|study|investigate/i.test(b)?'Research':'Writing'
+ return /\b(app|website|code|software|python|api)\b/i.test(b)?'Software':/research|study|investigate/i.test(b)?'Research':'Writing'
 }
 function bundle(){
  return steps().map(([n],j)=>'## '+n+'\n\n'+(plan.items[j]?.text||('Draft\n'+(plan.drafts[j]||'Pending')))).join('\n\n')
@@ -1115,31 +986,28 @@ function saveOutput(i,body,source){
 document.addEventListener('click',async e=>{
  let [scope,a,arg]=e.target.closest('[data-action]')?.dataset.action?.split(':')||[]
  if(scope!=='pm')return
- if(a==='stop'){productionAbort?.abort();movieStop=true;return}
+ if(a==='stop'){productionAbort?.abort();return}
  if(busy)return
  const i=plan.index,route=routingFor(i),text=plan.drafts[i]||'',prompt=taskPrompt(i)
  switch(a){
  case 'batch':return planBatch()
  case 'batchGo':return doBatch()
- case 'remove':if(confirm('Delete this production and its saved drafts?')){plans=plans.filter(p=>p!==plan);activatePlan(plans[0]||freshPlan())}return
+ case 'remove':if(confirm('Delete this project and its saved drafts?')){plans=plans.filter(p=>p!==plan);activatePlan(plans[0]||freshPlan())}return
  case 'new':return planForm(false)
  case 'notes':return planForm(true)
  case 'create':case 'update':{
- const b=$('pmBrief').value.trim(),type=$('pmType').value,seconds=Number($('pmSeconds').value)
- if(!b||!Number.isFinite(seconds)||seconds<3||seconds>180)return notify('Add a brief and choose 3–180 seconds.')
- const p=a==='update'?plan:freshPlan(b,type==='Auto'?detect(b):type,plan.mode,seconds)
- const match=b.match(/\b(\d{1,3})[ -]?(?:s|sec|seconds?)\b/i)
- p.brief=b;p.memory=$('pmNotes').value;p.seconds=a==='create'&&seconds===20&&match?Math.max(3,Math.min(180,+match[1])):seconds
+ const b=$('pmBrief').value.trim(),type=$('pmType').value
+ if(!b)return notify('Describe your project first.')
+ const p=a==='update'?plan:freshPlan(b,type==='Auto'?detect(b):type,plan.mode)
+ p.brief=b;p.memory=$('pmNotes')?.value||''
  if(a==='update'){close();savePlan();render();return}
  return activatePlan(p)}
- case 'list':return modal('Productions','<div class="stack">'+plans.map((p,j)=>pb('open:'+j,esc(p.brief.slice(0,65)),'Folder')).join('')+pb('new','New project','Plus')+pb('remove','Delete current production','Trash2','link')+'</div>')
+ case 'list':return modal('Projects','<div class="stack">'+plans.map((p,j)=>pb('open:'+j,esc(p.brief.slice(0,65)),'Folder')).join('')+pb('new','New project','Plus')+pb('remove','Delete current project','Trash2','link')+'</div>')
  case 'open':return activatePlan(plans[+arg])
- case 'connect':return connected?setup():cloudSetup()
+ case 'connect':return connected?setup():modal('OpenRouter Free',browserSetup())
  case 'key':return linkBrowser()
  case 'disconnect':sessionKey='';balance=null;browserModels=[];close();break
  case 'step':plan.index=+arg;planError='';break
- case 'draft':if(text&&!confirm('Replace the current draft?'))return
- plan.drafts[i]=offline(i)||'';if(!plan.drafts[i])notify('Add a script first.');break
  case 'copy':return copy(text)
  case 'finish':return saveOutput(i,text,plan.items[i]?.text===text?plan.items[i].source:'Approved edit')
  case 'run':if(text&&!confirm('Replace this draft after generation?'))return
@@ -1150,50 +1018,38 @@ document.addEventListener('click',async e=>{
  return notify('The project changed. Review the prompt again.')}
  case 'prompt':case 'handoff':return modal('Task prompt',`<pre>${esc(prompt)}</pre><div class="group">${pb('copyPrompt','Copy prompt','Copy','primary')}${a==='handoff'&&portable(route)&&!policy.private?`<a href="${route==='Claude'?'https://claude.ai/new':'https://chatgpt.com/'}" target="_blank" rel="noopener noreferrer">Open ${route} ↗</a>`:''}</div>`)
  case 'copyPrompt':return copy(prompt)
- case 'movie':return renderMovie()
- case 'audio':return $('voice').click()
- case 'mute':voiceFile=null;voiceSeconds=0;break
- case 'srt':{
- const s=i===3&&text?text:srtFile(cuts(productionScript(),voiceSeconds||plan.seconds))
- return s?file('Captions.srt',s,'text/plain'):notify('Add a script first.')}
- case 'log':return modal('Production activity','<pre>'+esc(plan.log.join('\n')||'No activity yet.')+'</pre>')
- case 'export':return modal('Export production','<p>Save the brief, shared notes, drafts and approved results. Download your video separately. Audio files and keys stay out of project backups.</p><div class="stack">'+pb('md','Production document','FileText')+pb('json','Editable project','Download')+(isVideo()?pb('srt','Script captions','Download'):'')+'</div>')
- case 'md':return file('Production.md','# '+plan.type+'\n\n'+plan.brief+'\n\n'+plan.memory+'\n\n'+bundle(),'text/markdown')
- case 'json':return file('Production.json',JSON.stringify(plan,null,2),'application/json')
+ case 'log':return modal('Project activity','<pre>'+esc(plan.log.join('\n')||'No activity yet.')+'</pre>')
+ case 'export':return modal('Export project','<p>Save your brief, notes, drafts and approved results.</p><div class="stack">'+pb('md','Project document','FileText')+pb('json','Editable project','Download')+'</div>')
+ case 'md':return file('Project.md','# '+plan.type+'\n\n'+plan.brief+'\n\n'+plan.memory+'\n\n'+bundle(),'text/markdown')
+ case 'json':return file('Project.json',JSON.stringify(plan,null,2),'application/json')
  case 'import':return $('pmImport').click()
  default:return
  }
  savePlan();render()
 })
 document.addEventListener('input',e=>{
- if(e.target.id==='pmResult'){plan.drafts[plan.index]=e.target.value;$('pmWords').textContent=wordInfo(e.target.value);savePlan();showPoster()}
+ if(e.target.id==='pmResult'){plan.drafts[plan.index]=e.target.value;$('pmWords').textContent=wordInfo(e.target.value);savePlan();}
 })
 document.addEventListener('change',async e=>{
  let t=e.target,v=t.value
- if(!t.id.startsWith('pm')&&t.id!=='voice')return
+ if(!t.id.startsWith('pm'))return
  if(busy){render();return}
  if(t.id==='pmMode'){plan.mode=v;plan.route={}}
  else if(t.id==='pmRoute')plan.route[plan.index]=v
- else if(t.id==='pmTheme')plan.theme=v
- else if(t.id==='voice'&&t.files.length){
- const f=t.files[0],p=plan,url=URL.createObjectURL(f),audio=new Audio(url)
- audio.onloadedmetadata=()=>{URL.revokeObjectURL(url);if(plan!==p)return;if(!Number.isFinite(audio.duration)||audio.duration<1||audio.duration>180)return notify('Choose a recording between 1 and 180 seconds.');voiceFile=f;voiceSeconds=audio.duration;render()}
- audio.onerror=()=>{URL.revokeObjectURL(url);notify('Unsupported audio. Try MP3 or WAV.')};return
- }else if(t.id==='pmImport'&&t.files.length){
+ else if(t.id==='pmImport'&&t.files.length){
  try{
  if(t.files[0].size>2000000)throw Error()
  const src=JSON.parse(await t.files[0].text())
  if(!Object.hasOwn(pipeline,src.type)||!Object.hasOwn(modes,src.mode)||typeof src.brief!=='string')throw Error()
- const p=freshPlan(src.brief.slice(0,3000),src.type,src.mode,Math.min(180,Math.max(3,+src.seconds||20)))
+ const p=freshPlan(src.brief.slice(0,3000),src.type,src.mode)
  p.memory=String(src.memory||'').slice(0,4000)
- if(['Moonlight','Ocean','Ember'].includes(src.theme))p.theme=src.theme
  pipeline[p.type].forEach((_,j)=>{
  if(typeof src.drafts?.[j]==='string')p.drafts[j]=src.drafts[j].slice(0,40000)
  if(typeof src.items?.[j]?.text==='string')p.items[j]={text:src.items[j].text.slice(0,40000),source:'Imported'}
  })
  p.index=pipeline[p.type].findIndex((_,j)=>!p.items[j]);if(p.index<0)p.index=0
  return activatePlan(p)
- }catch{return notify('Choose a valid Connect production JSON file.')}
+ }catch{return notify('Choose a valid Connect project JSON file.')}
  }else return
  savePlan();render()
 })
@@ -1201,25 +1057,25 @@ document.addEventListener('change',async e=>{
 
 let draftPack=null
 function planBatch(){
- const ids=steps().map((s,i)=>i).filter(i=>!plan.items[i]&&!plan.drafts[i]&&!portable(routingFor(i))&&steps()[i][0]!=='Render')
- const tasks=ids.filter(i=>!['Captions'].includes(steps()[i][0])&&routingFor(i)!=='manual')
+ const ids=steps().map((s,i)=>i).filter(i=>!plan.items[i]&&!plan.drafts[i]&&!portable(routingFor(i)))
+ const tasks=ids.filter(i=>routingFor(i)!=='manual')
  const k=tasks.length?routingFor(tasks[0]):null
  const targets=tasks.filter(i=>routingFor(i)===k)
  if(!targets.length)return notify('No empty automatic steps. Choose a model or complete the next handoff.')
- const message=[plan.type,plan.brief,plan.memory,isVideo()?'Length '+plan.seconds+' seconds. Use about '+Math.round(plan.seconds*2.25)+' spoken words.':'',bundle(),'Produce a coherent draft for these steps. Return only a JSON object whose keys are exactly the titles below and whose values are plain strings. No Markdown fences.',...targets.map(i=>steps()[i][0]+' — '+steps()[i][1])].filter(Boolean).join('\n\n')
- if(k!=='starter'&&message.length>24000)return notify('Shorten project context or generate one step at a time.')
+ const message=[plan.type,plan.brief,plan.memory,bundle(),'Produce a coherent draft for these steps. Return only a JSON object whose keys are exactly the titles below and whose values are plain strings. No Markdown fences.',...targets.map(i=>steps()[i][0]+' — '+steps()[i][1])].filter(Boolean).join('\n\n')
+ if(message.length>24000)return notify('Shorten project context or generate one step at a time.')
  draftPack={id:plan.id,k,message,targets}
- modal('Prepare production drafts',`<p>${esc(nameOf(k))} · ${esc(targets.map(i=>steps()[i][0]).join(', '))}</p><p>Existing work is preserved. Review each draft before approving it. Manual handoffs and video rendering stay separate.</p>${k==='starter'?'<p>Uses the built-in example and local templates. No AI request.</p>':`<p>${cloudKey(k)?'One free cloud request. Review all text below.':'Runs on this device.'}</p><pre>${esc(message)}</pre>`}${pb('batchGo',cloudKey(k)?'Send once':'Prepare drafts','Sparkle','primary')}`)
+ modal('Prepare project drafts',`<p>${esc(nameOf(k))} · ${esc(targets.map(i=>steps()[i][0]).join(', '))}</p><p>Existing work is preserved. Review each draft before approving it. You handle manual prompts separately.</p>${`<p>${cloudKey(k)?'One free cloud request. Review all text below.':'Runs on this device.'}</p><pre>${esc(message)}</pre>`}${pb('batchGo',cloudKey(k)?'Send once':'Prepare drafts','Sparkle','primary')}`)
 }
 async function doBatch(){
  const p=draftPack;draftPack=null;close()
  if(!p||p.id!==plan.id||!live||busy)return
  const {k,message,targets}=p
- if(k!=='starter'&&!engines(targets[0]).includes(k))return notify('Route unavailable. Refresh models.')
+ if(!engines(targets[0]).includes(k))return notify('Route unavailable. Refresh models.')
  busy=true;productionAbort=new AbortController();render()
  try{
  let data={}
- if(k!=='starter'){
+ {
  const raw=await generateText(k,message,productionAbort.signal)
  if(productionAbort.signal.aborted)throw Error()
  try{data=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1))}
@@ -1227,11 +1083,10 @@ async function doBatch(){
  }
  let added=0
  for(let i of targets){
- const value=k==='starter'?offline(i):data[steps()[i][0]]
+ const value=data[steps()[i][0]]
  if(typeof value==='string'&&value.trim()&&!plan.drafts[i]&&!plan.items[i]){plan.drafts[i]=value.trim();added++}
  }
  if(!added)throw Error()
- if(isVideo()&&productionScript()&&!plan.drafts[3]&&!plan.items[3])plan.drafts[3]=offline(3)
  plan.index=targets.find(i=>plan.drafts[i])??plan.index
  plan.log.unshift('Draft package · '+nameOf(k));planError='';savePlan()
  }catch{planError='Draft preparation stopped. Your saved work is unchanged. Try a single step.'}
@@ -1271,7 +1126,7 @@ function page(){
  }
 }
 const modeName=()=>live?(connected?'Local app':'Browser mode'):'Demo mode'
-function render(){ensureEngine();events=live?history:demoEvents;sidebar();document.body.classList.toggle('producing',view==='Studio');$('main').innerHTML=page();ribbon();chart();if(view==='Studio')showPoster();if($('prompt'))$('prompt').disabled=busy}
+function render(){ensureEngine();events=live?history:demoEvents;sidebar();document.body.classList.toggle('producing',view==='Studio');$('main').innerHTML=page();ribbon();chart();if($('prompt'))$('prompt').disabled=busy}
 function go(name){close();view=name;location.hash=name;document.body.classList.remove('expand');$('veil').hidden=true;render();window.scrollTo(0,0)}
 function clock(){return new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
 async function api(endpoint,body={}){

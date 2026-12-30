@@ -46,7 +46,8 @@ class ProductionChecks(SimpleTestCase):
         self.assertEqual(self.client.get("/favicon.svg", secure=True).status_code, 200)
 
     def test_search_images(self):
-        for path, mime in [("/favicon.png", "image/png"), ("/images/convertor4u-logo.png", "image/png"), ("/images/connect-studio.jpg", "image/jpeg")]:
+        self.assertEqual(self.client.get("/images/connect-studio.jpg", secure=True).status_code, 410)
+        for path, mime in [("/favicon.png", "image/png"), ("/images/convertor4u-logo.png", "image/png")]:
             response = self.client.get(path, secure=True)
             self.assertEqual(response.status_code, 200)
             self.assertEqual(response["Content-Type"], mime)
@@ -54,6 +55,7 @@ class ProductionChecks(SimpleTestCase):
         for path in ["/", "/connect/", "/guide/", "/about/"]:
             response = self.client.get(path, secure=True)
             html = (b"".join(response.streaming_content) if response.streaming else response.content).decode()
-            self.assertIn('property="og:image" content="https://convertor4u.com/images/connect-studio.jpg"', html)
-            self.assertIn('name="twitter:card" content="summary_large_image"', html)
-        self.assertContains(self.client.get("/sitemap.xml", secure=True), "<image:loc>https://convertor4u.com/images/connect-studio.jpg</image:loc>")
+            self.assertNotRegex(html.lower(), r"youtube short|video editor|webm|moonlit|voiceover")
+            self.assertIn('property="og:image" content="https://convertor4u.com/images/convertor4u-logo.png"', html)
+            self.assertIn('name="twitter:card" content="summary"', html)
+        self.assertContains(self.client.get("/sitemap.xml", secure=True), "<image:loc>https://convertor4u.com/images/convertor4u-logo.png</image:loc>")

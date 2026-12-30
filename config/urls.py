@@ -1,16 +1,27 @@
+"""Public routes. Legacy conversion data remains available only to administrators."""
 from django.contrib import admin
-from django.contrib.sitemaps.views import sitemap
-from django.urls import include, path
+from django.urls import path, re_path
+from converters.views import ads_txt, health
+from . import studio
 from .connect import workspace
-from converters.sitemaps import CategorySitemap, PairSitemap, StaticSitemap
 
-sitemaps = {"static": StaticSitemap, "categories": CategorySitemap, "conversions": PairSitemap}
 urlpatterns = [
+    path("", studio.page, name="home"),
     path("connect/", workspace, name="ai_connect"),
+    path("about/", studio.page, name="about"),
+    path("contact/", studio.page, name="contact"),
+    path("privacy/", studio.page, name="privacy"),
+    path("terms/", studio.page, name="terms"),
+    path("site-map/", studio.page, name="site_map"),
+    path("sitemap.xml", studio.sitemap_xml, name="sitemap"),
+    path("robots.txt", studio.robots, name="robots"),
+    path("ads.txt", ads_txt, name="ads_txt"),
     path("admin/", admin.site.urls),
-    path("sitemap.xml", sitemap, {"sitemaps": sitemaps}, name="django.contrib.sitemaps.views.sitemap"),
-    path("", include("converters.urls")),
+    path("healthz/", health, name="health"),
+    path("maintenance/", studio.maintenance, name="maintenance"),
+    re_path(r"^(?:length|mass|temperature|area|volume|time|speed|pressure|currency|energy|power|force|angle|fuel-economy|data-storage|cooking|frequency|unit-systems|accuracy|converters?|calculators?|api)(?:/.*)?$", studio.gone),
+    path("static/js/converter.js", studio.gone),
 ]
 
-handler404 = "converters.views.page_not_found"
-handler500 = "converters.views.server_error"
+handler404 = "config.studio.missing"
+handler500 = "config.studio.error"

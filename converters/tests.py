@@ -9,6 +9,7 @@ from .models import Category, CorrectionReport, CurrencyRate, FeaturedConversion
 from .sitemaps import PairSitemap
 from . import views
 
+@override_settings(ROOT_URLCONF="config.legacy_test_urls")
 class ConversionTests(TestCase):
     @classmethod
     def setUpTestData(cls):
@@ -33,6 +34,7 @@ class ConversionTests(TestCase):
         for value in (Decimal("-1000000"), Decimal("0"), Decimal("0.0000001"), Decimal("1E20")):
             self.assertEqual(convert(convert(value, self.m, self.cm), self.cm, self.m), value)
 
+@override_settings(ROOT_URLCONF="config.legacy_test_urls")
 class TemperatureTests(TestCase):
     def test_celsius_to_fahrenheit(self):
         cat = Category.objects.create(name="Temperature", slug="temperature", number=2, base_unit_slug="kelvin")
@@ -40,6 +42,7 @@ class TemperatureTests(TestCase):
         f = Unit.objects.create(category=cat, name="Fahrenheit", plural="degrees Fahrenheit", symbol="°F", slug="fahrenheit", scale=Decimal(5)/9, offset=Decimal("255.37222222222222222222"))
         self.assertAlmostEqual(float(convert(100, c, f)), 212.0, places=8)
 
+@override_settings(ROOT_URLCONF="config.legacy_test_urls")
 class CurrencyTests(TestCase):
     @patch("converters.currency.latest_rate", return_value=(Decimal("18.5"), "2026-08-13", False))
     def test_live_currency_conversion(self, mocked_rate):
@@ -50,6 +53,7 @@ class CurrencyTests(TestCase):
         self.assertEqual(date, "2026-08-13")
         self.assertFalse(stale)
 
+@override_settings(ROOT_URLCONF="config.legacy_test_urls")
 class ReciprocalAndQueryTests(TestCase):
     @classmethod
     def setUpTestData(cls):
@@ -77,6 +81,7 @@ class ReciprocalAndQueryTests(TestCase):
     def test_health_check(self):
         self.assertEqual(self.client.get("/healthz/").json()["status"], "ok")
 
+@override_settings(ROOT_URLCONF="config.legacy_test_urls")
 class ReferencePageTests(TestCase):
     def test_public_reference_pages(self):
         for url in ("/unit-systems/", "/accuracy/", "/contact/", "/about/", "/terms/", "/privacy/", "/site-map/"):
@@ -129,6 +134,7 @@ class ReferencePageTests(TestCase):
         response = self.client.get("/length/")
         self.assertContains(response, "/length/meter-to-cm/")
 
+@override_settings(ROOT_URLCONF="config.legacy_test_urls")
 class EditorialQualityTests(TestCase):
     @classmethod
     def setUpTestData(cls):

@@ -8,6 +8,6 @@ class MaintenanceModeMiddleware:
     def __call__(self, request):
         allowed = ("/maintenance/", "/healthz/", "/admin/", settings.STATIC_URL)
         if settings.MAINTENANCE_MODE and not request.path.startswith(allowed):
-            from .views import maintenance
+            from config.studio import maintenance
             return maintenance(request)
         return self.get_response(request)

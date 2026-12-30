@@ -2,6 +2,16 @@ from django.contrib.sitemaps import Sitemap
 from django.urls import reverse
 from .models import Category, FeaturedConversion
 
+class StudioSitemap(Sitemap):
+    protocol = "https"
+
+    def items(self):
+        return ["home", "ai_connect", "about", "privacy", "terms", "contact", "site_map"]
+
+    def location(self, item):
+        return reverse(item)
+
+
 class StaticSitemap(Sitemap):
     priority = 1
     def items(self): return ["home", "unit_systems", "accuracy", "contact", "about", "terms", "privacy", "site_map"]

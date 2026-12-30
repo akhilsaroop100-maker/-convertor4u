@@ -1,0 +1,1323 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0b0b10">
+<meta name="referrer" content="no-referrer"><title>Connect · Convertor4U</title><style>*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0c0c11;--surface:#141419;--panel:#17171e;--ink:#f6f5fa;--muted:#a6a6b5;--edge:#292931;--accent:#b3a0ff;--mint:#62dfbc;--primary:#7956ee;--side:223px}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 "Segoe UI",Arial,sans-serif;margin:0;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{color:inherit;font:inherit;border:1px solid var(--edge);background:#1d1d26;border-radius:9px;padding:9px 13px;min-width:0}
+button,a,select,summary{cursor:pointer}button,a{transition:background .16s,color .16s,border .16s}button,.btn{font-size:13px;font-weight:550;display:inline-flex;justify-content:center;align-items:center;gap:8px;line-height:19px}
+button:hover,.btn:hover{background:#2a2a36;border-color:#444455}button:disabled{opacity:.45;cursor:default}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+svg{display:block;flex-shrink:0}.icon{background:none;border-color:transparent;color:var(--muted);padding:7px}.primary{background:linear-gradient(160deg,#9069ff,#7044e6);color:white;border:1px solid #977cff80;box-shadow:0 1px 2px #0005,inset 0 1px #ffffff20}
+.primary:hover{background:#936eff}.white{background:#faf9ff;color:#151223;border-color:white}.white:hover{background:#e0d7ff}.link{border:none;background:none;padding:3px 0;color:var(--accent);font-size:13px}.link:hover{background:none;color:white}.muted,small,p{color:var(--muted)}small{font-size:12px}p{margin:5px 0 15px}h1,h2,h3{margin:0;letter-spacing:-.035em;line-height:1.22}h1{font-size:30px;font-weight:630}h2{font-size:19px;font-weight:600}h3{font-size:16px;font-weight:600}.row,.between,.group{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.group{flex-wrap:wrap}.sp{flex:1}.stack{display:grid;gap:14px}.wide{width:100%}.label{color:#90909f;font-size:10.5px;letter-spacing:.105em;font-weight:650;text-transform:uppercase}
+aside{position:fixed;inset:0 auto 0 0;width:var(--side);background:#101015;border-right:1px solid var(--edge);padding:0 14px 16px;display:flex;flex-direction:column;overflow:auto;z-index:5}
+.brand{height:76px;display:flex;align-items:center;gap:10px;color:white;font-size:23px;font-weight:650;letter-spacing:-1.1px;padding-left:10px;flex-shrink:0}.brand:hover{text-decoration:none}.brand small{display:block;font-size:10px;line-height:1;letter-spacing:.025em;color:#aaa8bd;font-weight:500}
+aside .label{margin:26px 0 9px 13px}aside button{background:transparent;border:1px solid transparent;justify-content:flex-start;width:100%;padding:11px 12px;gap:12px;color:#b4b4c3;font-weight:500;font-size:14px;margin-bottom:3px;flex-shrink:0}
+aside button:hover{background:#1b1b23;color:#fff;border-color:transparent}
+aside .active{color:#c3adff;background:linear-gradient(100deg,#30254e,#241d39);border-color:#49366b88}
+.count{font-size:11px;border-radius:6px;background:#ffffff0d;padding:0 7px;margin-left:auto}
+.lockbox{padding:14px;margin:32px 2px 14px;border:1px solid #353040;background:linear-gradient(125deg,#201b2e,#16161e);border-radius:12px;font-size:12px;color:#c6b1ff}.lockbox p{font-size:12px;line-height:1.6;margin:8px 0 0}
+.account{border-top:1px solid var(--edge);margin:7px 0 0;padding:17px 8px 0;display:flex;gap:10px;align-items:center}.avatar{background:linear-gradient(135deg,#e0d6ff,#a08aff);border-radius:50%;width:34px;height:34px;color:#311d5d;display:grid;place-items:center;font-weight:700;font-size:12px}
+.shell{margin-left:var(--side)}header{height:65px;border-bottom:1px solid var(--edge);padding:0 clamp(20px,3vw,56px);display:flex;align-items:center;gap:13px;color:#9695a7;font-size:13px}header b{font-weight:500;color:#efedf6}header .icon{padding:5px}.mobile{display:none}.pill{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:24px;font-size:12px;font-weight:500;color:#cec1fd;background:#ac86ff12;border:1px solid #aa85f938;white-space:nowrap}
+.dot{background:currentColor;width:7px;height:7px;border-radius:50%;display:inline-block}.mint{color:var(--mint)}.live{color:#74e7bd;background:#54cd9910;border-color:#54cd9929}.dim{color:var(--muted);background:#aaa1; border-color:#aaa2}
+main{padding:28px clamp(20px,3vw,56px) 50px;max-width:1630px;margin:0 auto}.title{margin-bottom:22px}.title p{margin:6px 0 0;font-size:13.5px}
+.hero{position:relative;isolation:isolate;border:1px solid #43376a;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 72% 80%,#392180 0%,transparent 50%),linear-gradient(110deg,#18152b 10%,#1b1533 42%,#201746 78%,#19122f);padding:26px 30px}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#19162d 2%,#19162df8 24%,#19162dbb 37%,transparent 61%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}.hero h2{font-size:30px;letter-spacing:-1.1px;margin-top:12px}.hero p{max-width:385px;color:#c0bbd4;font-size:14px;margin:7px 0 21px}.hero .label{color:#cebdff;display:flex;align-items:center;gap:8px}.hero .dot{color:var(--mint);box-shadow:0 0 9px #51ffcd80}.hero .secondary{background:#ffffff09;border-color:#ffffff27;color:#eeeaf9}.hero .secondary:hover{background:#ffffff20}
+.sectionHead{margin:26px 0 14px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.box,.card{border:1px solid var(--edge);background:var(--surface);border-radius:15px;padding:21px;min-width:0}
+.card{text-align:left;display:block;width:100%;padding:18px;font-weight:400;line-height:1.5;font-size:14px}.card:hover{background:#1a1a23;border-color:#52456c}.card .row{gap:9px;font-size:15px;letter-spacing:-.02em}.card .row b{font-weight:600}
+.brandIcon{height:32px;width:32px;display:grid;place-items:center;border-radius:9px;background:var(--tint);flex-shrink:0;color:var(--color);font-weight:700;letter-spacing:-1px}
+.metric{font-size:25px;line-height:1.1;font-weight:600;letter-spacing:-.04em;margin:20px 0 12px}.metric small{font-weight:400;font-size:13px;letter-spacing:0}.meter{height:6px;border-radius:4px;background:#303039;overflow:hidden;margin-bottom:10px}.meter span{display:block;height:100%;background:var(--color);border-radius:4px}.card small{font-size:12px}
+.lower{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;margin-top:20px}.chartHeader select{padding:6px 9px;font-size:12px}
+.graph{position:relative;margin:10px 0 0}.graph canvas{width:100%;display:block;height:184px;touch-action:pan-y}.graph output{position:absolute;pointer-events:none;top:12px;background:#252431;border:1px solid #484658;padding:8px 11px;border-radius:7px;font-size:12px;box-shadow:0 6px 18px #0005}
+.logrow{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--edge);padding:14px 0;font-size:13px}.logrow:last-child{border:0;padding-bottom:0}.logrow .right{text-align:right;margin-left:auto}.truncate{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.logrow>div{min-width:0}.legend{font-size:12px;color:#bbbaca;gap:16px}.legend .dot{margin-right:6px}
+dialog{background:#18181f;color:var(--ink);padding:24px;border:1px solid #414050;border-radius:18px;width:min(480px,94vw);box-shadow:0 24px 80px #0008;max-height:90vh}dialog::backdrop{background:#05050bb8;backdrop-filter:blur(5px)}dialog h2{font-size:21px}dialog .between{margin-bottom:16px}dialog .box{padding:14px}dialog p{line-height:1.65}#notice:not(:empty){position:fixed;bottom:24px;z-index:10;left:50%;transform:translateX(-50%);padding:13px 18px;background:#e8e2ff;color:#241947;box-shadow:0 10px 35px #05051090;border-radius:11px;font-weight:550}
+.two,.three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+label{display:grid;gap:7px;color:#cbcbd8;font-size:13px}textarea{min-height:158px;resize:vertical;line-height:1.7;font-size:15px;background:#101016;padding:15px;width:100%}
+pre,.answer{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;margin:12px 0}pre{font:13px/1.65 Consolas,monospace;background:#0c0c12;padding:15px;border-radius:9px;color:#d1c6ff}
+.divider{height:1px;background:var(--edge);margin:18px 0}.hint{background:#a682ff10;border:1px solid #a386ff28;color:#cfc6ea;padding:15px;border-radius:10px;font-size:13px;line-height:1.6}.item{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--edge)}.item:last-child{border:none}.item p{margin:3px 0;font-size:13px}.switch{appearance:none;width:38px;height:22px;min-width:38px;border-radius:20px;background:#444451;position:relative;cursor:pointer;padding:0}.switch:checked{background:var(--primary)}.switch:after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:white}.switch:checked:after{left:19px}
+@media(min-width:1500px){.hero{padding:34px 38px}.card{padding:22px}.hero h2{font-size:34px}}
+@media(max-width:1170px){:root{--side:195px}.cards{gap:10px}.card{padding:13px}.card .row{gap:6px;font-size:14px}.lower{grid-template-columns:1.35fr 1fr}.metric small{font-size:12px}.brandIcon{height:28px;width:28px}.box{padding:15px}}
+@media(max-width:1030px){.mobile{display:flex}aside{display:none;width:225px}.shell{margin:0}body.expand aside{display:flex}#veil:not([hidden]){display:block;position:fixed;inset:0;background:#080810b0;z-index:4;border:0;border-radius:0}}
+@media(max-width:800px){.cards,.three{grid-template-columns:1fr 1fr}.lower,.two{grid-template-columns:1fr}.hero:after{background:linear-gradient(90deg,#19162d 3%,#19162de6 35%,#19162d33)}.hero{padding:22px}.hero p{max-width:310px}.optional{display:none}.title p{display:none}.title h1{font-size:25px}.title{margin-bottom:16px}.card{padding:16px}.lower{gap:12px}header{gap:8px}}
+@media(max-width:520px){main{padding:20px 14px 35px}header{height:54px;padding:0 13px}.hero{padding:18px}.hero h2{font-size:25px}.hero p{font-size:13px;max-width:235px}.hero canvas{width:145%;left:-36%}.hero:after{background:linear-gradient(90deg,#19162df7,#19162dc7 40%,#19162d36)}.hero button,button{padding:8px 10px;font-size:12px}.title h1{font-size:23px}.card{padding:12px}.metric{font-size:21px;margin:16px 0 9px}.metric small{font-size:11px}.card small{font-size:11px}.card .row{font-size:13px}.sectionHead{margin:21px 0 12px}.three{grid-template-columns:1fr}.card .more{display:none}.pill{font-size:11px}.chartHeader select{max-width:110px}.legend{gap:9px}.logrow{gap:9px}.brandIcon{width:26px;height:26px}.brandIcon svg{width:19px}.box{padding:15px}#notice{width:86%}}
+
+ [hidden]{display:none!important}.metric small{margin-left:5px}.stack{grid-template-columns:minmax(0,1fr)}.row,.truncate,select{min-width:0}select{max-width:100%}
+.legend{flex-wrap:wrap} .hero button{white-space:nowrap} @media(max-width:370px){.card .row{gap:4px;font-size:12px}.card{padding:9px}.title h1{font-size:20px}}
+aside,#veil{display:none!important}.shell{margin:0}header{height:68px;background:#101015;padding:0 5%;gap:6px}header button{background:none;border-color:transparent;color:#aaa8b7}.here,header .exit{background:#262234;color:#ccbbff}.wordmark,.wordmark span{display:flex;align-items:center;gap:9px}.wordmark{font-size:22px;color:white;font-weight:650;letter-spacing:-1px}.wordmark span{padding:7px;background:linear-gradient(140deg,#b190ff,#6842ef);border-radius:11px}.wordmark small{font-weight:400;letter-spacing:0;margin-left:4px}.wordmark:hover{text-decoration:none}main{max-width:870px;padding:46px 24px}.focus{position:relative}.intro{height:160px;position:relative;isolation:isolate;display:flex;align-items:center}.intro canvas{position:absolute;inset:-45px 0 0;width:100%;height:240px;z-index:-1;mask-image:radial-gradient(ellipse 58% 54% at 62% 53%,black 12%,transparent 95%)}.intro h1{font-size:clamp(30px,4vw,43px);margin-top:7px;letter-spacing:-.05em}.intro .label{color:#bba6ff;letter-spacing:.16em}.composer{position:relative;border:1px solid #53466e;border-radius:20px;background:linear-gradient(135deg,#1b1a23,#15151b);box-shadow:0 12px 45px #0003,0 0 36px #773aff0d;padding:18px}.composer:focus-within{border-color:#aa8aff}.composer textarea{background:none;resize:vertical;padding:3px 4px;min-height:124px;outline:none;border:none;font-size:17px}.composer textarea::placeholder{color:#9995a9}.picker{max-width:58%;background:#282633;border-color:#393746}.controls .primary{border-radius:12px;padding:10px 18px}.tools{padding:9px 6px;margin-bottom:19px}.engine,.compact{background:#14141b;border:1px solid #2b2a35;padding:18px 22px;border-radius:16px;margin:14px 0}.engine small{display:block;margin-top:2px}.engine .row{gap:15px}.engine .row svg,.emptyrow svg,.foot svg{color:#b69dff}.compact h2{font-size:17px}.quota,.emptyrow{width:100%;display:flex;align-items:center;gap:12px;background:none;border:0;padding:12px 0;font-size:14px;font-weight:400}.quota b{min-width:120px;text-align:left}.quota .meter{flex:1;margin:0 14px}.quota>span:last-child{min-width:110px;text-align:right}.emptyrow{padding:19px 0}.emptyrow b{margin-left:auto;color:#7be3c1;font-size:13px;font-weight:500}.foot{border-top:1px solid var(--edge);padding-top:10px;font-size:12px;color:var(--muted)}details{padding-top:18px}dialog .stack button{max-width:100%}dialog small{white-space:nowrap}.box+.box{margin-top:16px}
+@media(max-width:680px){header{padding:0 12px;gap:2px;height:60px}.wordmark{font-size:18px;gap:5px}.wordmark small,.quota .meter{display:none}header button{padding:7px;font-size:12px}main{padding:18px 14px}.intro{height:142px}.intro h1{max-width:265px}.intro canvas{width:100%;height:205px}.engine,.compact,.composer{padding:14px}.composer textarea{font-size:16px}.controls{gap:4px}.controls .primary{padding:9px}.quota b{min-width:0;flex:1}.tools{padding:6px 0;margin-bottom:12px}.tools .row{gap:2px}.engine .row{gap:7px}.engine small{font-size:11px}.engine button{flex-shrink:0}.tools small{font-size:11px}.foot{font-size:11px}.emptyrow{gap:6px;font-size:13px}header:has(.exit) .wordmark{font-size:0}header .sp{min-width:0}}
+@media(max-width:370px){.wordmark{font-size:0}.engine .row svg{display:none}.quota>span:last-child{min-width:auto}.foot .row{gap:3px}}
+body{--side:244px;--t:#9778ff;--wash:#2b2146;--text:#c6b7ff}
+body[data-accent=Blue]{--t:#518bff;--wash:#172849;--text:#93bdff}
+body[data-accent=Mint]{--t:#199b82;--wash:#103b36;--text:#84e9d0}
+body[data-theme=OLED]{--bg:#000;--surface:#090909;--edge:#242424}
+body .primary,.wordmark span{background:linear-gradient(125deg,var(--t),color-mix(in srgb,var(--t),black 25%));border-color:var(--t);color:white}
+aside#side{display:flex!important;width:var(--side);padding:20px 14px;background:color-mix(in srgb,var(--bg),white 2%);z-index:8}
+#side>.between:first-child{padding:0 3px 24px 6px}#side .icon{width:auto;margin:0;padding:6px}#side button{gap:11px;padding:10px 12px;min-width:0}
+#side button.primary{color:white;margin:0 0 9px}#side .section{margin:20px 8px 8px 12px}#side .section .label{margin:0}#side .section .link{width:auto;padding:0;margin:0;font-size:12px}
+#side .wordmark{font-size:21px}#side .active,.here{background:var(--wash);color:var(--text);border-color:transparent}
+#side .none{font-size:12px;margin:8px 12px}.profile{border-top:1px solid var(--edge);margin-top:12px;padding:14px 5px!important}.avatar{flex-shrink:0}.shell{margin-left:var(--side)}
+.collapsed #side{display:none!important}.collapsed .shell{margin-left:0}
+header{padding:0 24px;height:60px;background:transparent}header .crumb{max-width:35%}
+main{padding-top:22px;max-width:880px}.intro{height:152px}.intro .label,.link{color:var(--text)}.intro canvas{pointer-events:none}
+.composer:focus-within{border-color:var(--t)}.storage{font-size:11px;text-align:center;margin:-6px 0 14px}.tools{margin-bottom:5px}.threadTitle{margin:14px 0 24px}
+.question{margin:18px 0 14px auto;width:fit-content;max-width:82%;background:var(--wash);border-radius:18px 18px 3px 18px;padding:12px 18px;white-space:pre-wrap;overflow-wrap:anywhere}
+.responses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px;margin-bottom:24px}
+article{background:var(--surface);border:1px solid var(--edge);padding:14px 18px;border-radius:14px;min-width:0}
+article b{color:var(--text)}article .answer{margin:5px 0;line-height:1.7}.results button{width:100%;justify-content:flex-start;margin-top:6px}.results{max-height:52vh;overflow:auto}
+#thread+.composer textarea{min-height:78px}.profile .truncate{flex-shrink:1}.item input[type=checkbox]{accent-color:var(--t)}
+body[data-theme=Light]{color-scheme:light;--bg:#f6f6fb;--surface:white;--edge:#dbdbe7;--ink:#1d1c2c;--muted:#656476;--wash:#ebe7ff;--text:#5741b5}
+[data-theme=Light] :is(.box,.composer,dialog,.compact,.engine,pre,button:not(.primary),input:not(.switch),textarea,select){background:white;color:var(--ink);box-shadow:none}
+[data-theme=Light] :is(label,.wordmark,.label,.hero h2,.emptyrow b,.item,.legend,.hint){color:var(--ink)}
+[data-theme=Light] button:not(.primary):hover{background:#f0efff}
+[data-theme=Light] .intro canvas{opacity:.55}
+@media(max-width:1030px){.shell{margin:0}body:not(.expand) aside#side{display:none!important}body.expand aside#side{display:flex!important}body.expand #veil:not([hidden]){display:block!important}header{padding:0 12px}}
+@media(max-width:610px){header .quiet{font-size:0;gap:0;padding:7px}header .crumb{padding:3px;max-width:29%}header{gap:2px;padding:0 6px}.exit{padding:5px}header:has(.exit) .crumb{display:none}.tools small{max-width:50%;overflow-wrap:anywhere}main{padding-top:14px}.threadTitle h2{font-size:17px}.intro{height:135px}}
+
+
+.composer.drag{border-color:var(--t);box-shadow:0 0 0 4px #a482ff44}.filechip{max-width:100%;font-size:12px;color:var(--text)}.files:not(:empty){padding-bottom:12px}.stamp{display:block;margin:0 0 12px}.snippet{padding:8px 14px;border:1px solid var(--edge);border-radius:12px}.snippet pre{max-height:420px;overflow:auto;margin:4px 0 10px}code{font-family:Consolas,monospace;color:var(--text)}.answer strong{font-size:17px}.answer{overflow-wrap:anywhere}.controls .picker{max-width:50%}.controls .icon{padding:5px}.controls .picker .dot{flex-shrink:0}.controls .primary{flex-shrink:0}.controls .sp{min-width:0}.controls #len{white-space:nowrap}
+@media(max-width:520px){.controls .picker{max-width:45%;padding:7px}.controls .primary{padding:8px}.controls .primary svg{display:none}.engine button{padding:7px}.engine .row{min-width:0}.engine .row svg{display:none}}
+
+.providerStack{display:grid;gap:9px}.providerChoice{display:flex;justify-content:flex-start;text-align:left;gap:12px;padding:14px 12px;background:var(--surface);border-radius:14px}.symbol{padding:9px;border-radius:10px;background:var(--wash);color:var(--text)}.providerChoice small{display:block;font-weight:400;margin-top:3px}.providerChoice b{font-size:15px}.go{margin-left:auto;color:var(--text);font-size:12px;display:flex;align-items:center;white-space:nowrap}.websites{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.websites a{display:flex;align-items:center;justify-content:space-between;padding:10px 9px;border:1px solid var(--edge);border-radius:9px;font-size:13px;background:#14141b;color:#aaa}.endtools{margin-top:20px}.mini{font-size:13px}.modelRows{max-height:48vh;overflow:auto;gap:7px;margin:12px 0}.modelRows button{text-align:left;overflow-wrap:anywhere}.modelRows button small{white-space:normal;flex-shrink:0;max-width:40%}#setupState{display:block;margin-top:12px;color:var(--text)}#providerKey{margin-top:6px}
+@media(max-width:520px){.websites{grid-template-columns:repeat(2,1fr)}.providerChoice{padding:10px 8px;gap:8px}.providerChoice .symbol{padding:6px}.providerChoice small{font-size:11px}.providerChoice b{font-size:13px}.go{font-size:11px}dialog{padding:16px}}
+#modal .stack small{white-space:normal;line-height:1.55;overflow-wrap:anywhere}
+#modal .stack,#modal details,#modal .row,#modal input{min-width:0;max-width:100%}
+@media(max-width:520px){#modal .between{flex-wrap:wrap;gap:10px}#modal .stack .row{flex-wrap:wrap}#modal .stack button{white-space:normal}}
+body.producing main{max-width:1210px;padding:26px clamp(16px,3vw,42px) 50px}
+.prod{--line:1px solid var(--edge);overflow-wrap:anywhere}
+.pbar,.pstats,.projectHero,.step{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pbar,.pstats,.prod .group{flex-wrap:wrap}
+.prod h1{font-size:28px;letter-spacing:-1px;margin:0}
+.prod h2{font-size:23px;letter-spacing:-.65px;line-height:1.32;margin:8px 0 12px}
+.projectHero{background:radial-gradient(ellipse at 90% 90%,#47336e,transparent 62%),linear-gradient(110deg,#191827,#1f1c34);border:1px solid #3a3452;border-radius:20px;margin:20px 0 0;color:#faf9ff;overflow:hidden;position:relative}
+.brief{padding:26px 0 22px 28px;max-width:760px;flex:1;min-width:0}
+.projectHero .brief h2{font-size:clamp(19px,2vw,26px);font-weight:550;margin:11px 0 20px}
+.projectHero p{color:#c3bfd8;margin:12px 0 0;font-size:13px}
+.projectHero button,.projectHero select{color:#ebe8ff!important;background:#29253f!important;border-color:#4a4264!important}
+.eyeline{font-size:11px;font-weight:700;letter-spacing:1.6px;color:var(--accent)}
+.projectHero .eyeline{color:#c2acff}
+.preview{flex:none;width:134px;margin:16px 36px 16px 15px;display:grid;place-items:center}
+.preview :is(canvas,video){display:block;width:100%;aspect-ratio:9/16;border-radius:13px;border:1px solid #ffffff45;box-shadow:0 10px 24px #05041860}
+.pstats{padding:14px 4px;color:var(--muted);font-size:13px}
+.pstats strong{color:var(--ink)}
+.pgrid{display:grid;grid-template-columns:minmax(225px,31%) minmax(0,1fr);gap:18px}
+.editor,.road{background:var(--surface);border:var(--line);border-radius:17px;min-width:0}
+.editor{padding:25px}
+.road{padding:14px}
+.road h3{margin:0 6px}
+.road progress{height:5px;width:100%;display:block;margin:8px 0 15px;accent-color:var(--mint)}
+.road .step{justify-content:start;width:100%;border:1px solid transparent;background:transparent;text-align:left;padding:9px 8px;margin:2px 0}
+.step span:nth-child(2){flex:1;min-width:0}
+.step small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-weight:400}
+.road .selected,.road .step:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);border-color:color-mix(in srgb,var(--accent) 26%,transparent)}
+.num{background:var(--panel);border:var(--line);width:31px;height:31px;display:grid;place-items:center;flex:none;border-radius:50%;font-size:11px}
+.selected .num{color:white;background:var(--primary)}
+.num.check{color:#57e5bf;background:#173b34}
+.prod select{max-width:100%;text-overflow:ellipsis}
+.prod textarea{display:block;margin:16px 0;min-height:180px;border-radius:13px}
+.prod .warn{color:#e59759}
+.prod footer{font-size:12px;color:var(--muted);padding-top:14px}
+.saveFilm{color:var(--accent);font-weight:600}
+#modal pre{max-height:50vh;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap}
+#modal .stack button{overflow-wrap:anywhere;white-space:normal}
+@media(max-width:1000px){.pgrid{grid-template-columns:1fr}.road{display:flex;gap:6px;overflow:auto}.road .step{width:165px;flex:none}.road .pbar,.road progress{display:none}.preview{width:105px;margin:12px}.editor{padding:17px}.brief{padding:18px 0 18px 18px}}
+@media(max-width:610px){.projectHero{gap:0}.projectHero .brief{padding:16px}.projectHero .brief h2{font-size:17px;margin-right:78px;min-height:128px}.preview{position:absolute;top:32px;right:0;width:70px}.preview:has(video){position:static;width:110px}.projectHero:has(video){flex-direction:column}.projectHero:has(video) h2{margin-right:0;min-height:0}.pstats{gap:4px 10px}.prod .group{gap:6px}.prod button,.prod select{font-size:12px;padding:8px}.prod .editor textarea{font-size:16px}.prod h1{font-size:24px}.prod .link{padding:4px}.prod .eyeline{letter-spacing:1px}}
+
+</style></head>
+<body>
+<aside id="side"></aside><button id="veil" hidden aria-label="Close navigation" data-action="menu"></button>
+<div class="shell"><header id="top"></header><main id="main"></main></div>
+<dialog id="modal"></dialog><div id="notice" role="status"></div>
+<script>/* ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ */
+const ICONS={"GitFork":"<circle cx=\"12\" cy=\"18\" r=\"3\"/><circle cx=\"6\" cy=\"6\" r=\"3\"/><circle cx=\"18\" cy=\"6\" r=\"3\"/><path d=\"M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9\"/><path d=\"M12 12v3\"/>","Gauge":"<path d=\"m12 14 4-4\"/><path d=\"M3.34 19a10 10 0 1 1 17.32 0\"/>","Sparkle":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/>","Cpu":"<path d=\"M12 20v2\"/><path d=\"M12 2v2\"/><path d=\"M17 20v2\"/><path d=\"M17 2v2\"/><path d=\"M2 12h2\"/><path d=\"M2 17h2\"/><path d=\"M2 7h2\"/><path d=\"M20 12h2\"/><path d=\"M20 17h2\"/><path d=\"M20 7h2\"/><path d=\"M7 20v2\"/><path d=\"M7 2v2\"/><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/><rect x=\"8\" y=\"8\" width=\"8\" height=\"8\" rx=\"1\"/>","ShieldCheck":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","Bot":"<path d=\"M12 8V4H8\"/><rect width=\"16\" height=\"12\" x=\"4\" y=\"8\" rx=\"2\"/><path d=\"M2 14h2\"/><path d=\"M20 14h2\"/><path d=\"M15 13v2\"/><path d=\"M9 13v2\"/>","Monitor":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\"/><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\"/>","LayoutDashboard":"<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/>","MessageSquare":"<path d=\"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z\"/>","Layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","Boxes":"<path d=\"M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z\"/><path d=\"m7 16.5-4.74-2.85\"/><path d=\"m7 16.5 5-3\"/><path d=\"M7 16.5v5.17\"/><path d=\"M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z\"/><path d=\"m17 16.5-5-3\"/><path d=\"m17 16.5 4.74-2.85\"/><path d=\"M17 16.5v5.17\"/><path d=\"M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z\"/><path d=\"M12 8 7.26 5.15\"/><path d=\"m12 8 4.74-2.85\"/><path d=\"M12 13.5V8\"/>","ChartNoAxesCombined":"<path d=\"M12 16v5\"/><path d=\"M16 14v7\"/><path d=\"M20 10v11\"/><path d=\"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15\"/><path d=\"M4 18v3\"/><path d=\"M8 14v7\"/>","Route":"<circle cx=\"6\" cy=\"19\" r=\"3\"/><path d=\"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15\"/><circle cx=\"18\" cy=\"5\" r=\"3\"/>","SquareTerminal":"<path d=\"m7 11 2-2-2-2\"/><path d=\"M11 13h4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"/>","Settings2":"<path d=\"M14 17H5\"/><path d=\"M19 7h-9\"/><circle cx=\"17\" cy=\"17\" r=\"3\"/><circle cx=\"7\" cy=\"7\" r=\"3\"/>","UserRound":"<circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 0 0-16 0\"/>","Settings":"<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","Menu":"<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","RefreshCw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>","Ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","MessageSquarePlus":"<path d=\"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z\"/><path d=\"M12 8v6\"/><path d=\"M9 11h6\"/>","SlidersHorizontal":"<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","ArrowUpRight":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","FileText":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","Terminal":"<path d=\"M12 19h8\"/><path d=\"m4 17 6-6-6-6\"/>","Repeat2":"<path d=\"m2 9 3-3 3 3\"/><path d=\"M13 18H7a2 2 0 0 1-2-2V6\"/><path d=\"m22 15-3 3-3-3\"/><path d=\"M11 6h6a2 2 0 0 1 2 2v10\"/>","Eraser":"<path d=\"M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21\"/><path d=\"m5.082 11.09 8.828 8.828\"/>","Copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","LockKeyhole":"<circle cx=\"12\" cy=\"16\" r=\"1\"/><rect x=\"3\" y=\"10\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M7 10V7a5 5 0 0 1 10 0v3\"/>","CirclePause":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"10\" x2=\"10\" y1=\"15\" y2=\"9\"/><line x1=\"14\" x2=\"14\" y1=\"15\" y2=\"9\"/>","Trash2":"<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>","FlaskConical":"<path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\"/><path d=\"M6.453 15h11.094\"/><path d=\"M8.5 2h7\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","Folder":"<path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"/>","Search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","Paperclip":"<path d=\"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551\"/>","Command":"<path d=\"M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3\"/>","Pin":"<path d=\"M12 17v5\"/><path d=\"M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z\"/>","PanelLeft":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/>","Archive":"<rect width=\"20\" height=\"5\" x=\"2\" y=\"3\" rx=\"1\"/><path d=\"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8\"/><path d=\"M10 12h4\"/>"}</script><script>const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const nav={Studio:'Layers',Overview:'LayoutDashboard',Chat:'MessageSquare',Providers:'Boxes',Models:'Layers',Usage:'ChartNoAxesCombined',Routing:'Route',Developers:'SquareTerminal',Settings:'Settings2'}
+const connected=Boolean(window.C4U_TOKEN),fake=()=>({router:37,groq:820,tokens:4300,gemini:12,local:true})
+let live=true,view='Studio',mode='auto',policy={private:false,preferLocal:true},limit=fake(),status={},manual={},selectedModel='',lastSync='',task='general',busy=false,promptText='',reply='',lastRoute='',search='',period=7,history=[],demoEvents=[],events=[]
+const example='The team built a free workspace for managing AI tools. Local models can process private documents. The workspace also tracks free cloud requests. Every cloud request requires confirmation. Users can compare AI tools and review their activity. A browser summary runs entirely on the device.'
+const providers=[
+ ['router','OpenRouter','#b79aff','GitFork','The companion checks a free-tier API key before each approved request. Only approved free routes are used.'],
+ ['groq','Groq','#ff9266','G','Track your allowance manually. No automatic requests.'],
+ ['gemini','Gemini','#709fff','Sparkle','Track your allowance manually. No automatic requests.'],
+ ['local','Ollama','#5cdebb','Bot','Run installed local models through the companion on this computer.'],
+ ['browser','Browser','#8ed8ff','Monitor','Extract key sentences offline. No model or key required.'],
+ ['plus','ChatGPT Plus','#69e0be','LockKeyhole','Reserved for personal use. Connect never signs in or spends your subscription.'],
+ ['hermes','Hermes','#e0a4ff','Cpu','Use a compatible Hermes model installed in Ollama. Hermes Agent is separate.']
+].map(([key,name,color,logo,detail])=>({key,name,color,logo,detail}))
+const provider=k=>providers.find(p=>p.key===k),routeName=k=>provider(k)?.name||'Paused'
+for(let d=0;d<14;d++)providers.slice(0,4).forEach(({key},i)=>{
+ let n=[ [9,17,10,22,16,29,13],[5,10,6,12,8,16,9],[3,6,4,7,4,10,3],[2,4,2,4,6,3,5] ][i][6-d%7]
+ for(let j=0;j<n;j++){let t=new Date();t.setDate(t.getDate()-d);demoEvents.push({time:t.getTime()-(3+i*7+j*42)*60000,title:['Draft email','Review Python','Plan research','Summarise notes'][i],key,ok:true})}
+})
+demoEvents.sort((a,b)=>b.time-a.time)
+function route(){
+ if(mode==='auto'&&live&&nativeReady&&policy.preferLocal)return 'browser'
+ if(mode==='native')return 'browser'
+ if(mode==='summary')return 'browser'
+ let local=(live?status.models?.length:limit.local)?'local':null
+ let cloud=policy.private?null:(live?status.free?.remaining:limit.router)>0?'router':null
+ if(mode==='local'||policy.private&&mode==='auto')return local
+ if(mode==='router')return cloud
+ if(live)return policy.preferLocal?local||cloud:cloud||local
+ let groq=limit.groq>0&&limit.tokens>=(task==='code'?1200:450)?'groq':null
+ return (task==='code'?groq||cloud:cloud||groq)||local
+}
+const icon=(k,w=18)=>'<svg aria-hidden="true" width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS[k]+'</svg>'
+const btn=(a,t,i,c='',attr='')=>'<button class="'+c+'" data-action="'+a+'" '+attr+'>'+(i?icon(i,16):'')+t+'</button>',ib=(a,i,t)=>btn(a,'',i,'icon','aria-label="'+t+'" title="'+t+'"')
+const badge=p=>'<span class="brandIcon" style="--color:'+p.color+';--tint:'+p.color+'19">'+(p.logo==='G'?'G':icon(p.logo,21))+'</span>'
+const pill=(s,c='')=>'<span class="pill '+c+'">'+s+'</span>'
+const heading=(t,s,a='')=>'<div class="between title"><div><h1>'+t+'</h1><p>'+s+'</p></div>'+a+'</div>'
+function metric(p){
+ let k=p.key,n=live?status.models?.length:limit.local?3:0
+ if(k==='local')return [n||'Offline',n?' models':'',n?'Local capacity':'Companion required',n?100:0]
+ let q=live?(k==='router'?status.free:manual[k]):{remaining:limit[k],limit:{router:50,groq:1000,gemini:20}[k]}
+ return q?[q.remaining,' / '+q.limit,live?(k==='router'?'Daily requests left':'Manual snapshot'):'Requests left today',100*q.remaining/q.limit]:['—','','No verified quota',0]
+}
+function graph(){return '<div class="box"><div class="between chartHeader"><h2>Request volume</h2><select id="period" aria-label="Activity period">'+options({7:'Last 7 days',14:'Last 14 days'},period)+'</select></div><div class="metric"><span id="total"></span> <small>completed</small></div><div class="graph"><canvas id="chart"></canvas><output hidden id="hover"></output></div><div id="chartKeys" class="group legend"></div></div>'}
+function recent(n){return events.slice(0,n).map(e=>'<div class="logrow">'+badge(provider(e.key))+'<div>'+esc(e.title)+'<br><small>'+routeName(e.key)+'</small></div><div class="right"><span class="'+(e.ok?'mint':'')+'">'+(e.ok?'Completed':'Failed')+'</span><br><small>'+new Date(e.time).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</small></div></div>').join('')||'<p>Your first request will appear here.</p>'}
+let noticeTimer
+function notify(t){$('notice').textContent=t;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').textContent='',3000)}
+function close(){$('modal').close()}
+function modal(t,h){$('modal').innerHTML='<div class="between"><h2>'+t+'</h2>'+ib('close','X','Close')+'</div>'+h;$('modal').showModal()}
+function connect(){modal('Add provider','<p>Choose a connection to review setup.</p><div class="stack">'+providers.map(p=>btn('provider:'+p.key,badge(p)+p.name)).join('')+'</div>')}
+function panel(p){
+ let k=p.key
+ modal(p.name,'<p>'+p.detail+'</p>'+(live?'<p>'+esc(({local:status.localNote,router:status.routerNote})[k]||'')+'</p>':'<p>All provider balances in demo mode are samples.</p>')+
+ (k==='browser'?btn('summary','Try summary'):!live?btn('mode:real','Leave demo mode'):['gemini','groq'].includes(k)?'<form class="stack" id="snapshot"><label>Daily limit<input type="number" min="1" max="10000000" required></label><label>Requests left<input type="number" min="0" required></label><button>Save snapshot</button></form>':k==='plus'?pill('Protected'):btn('nav:Developers','Setup instructions')+btn('sync','Check again')))
+ if($('snapshot'))$('snapshot').onsubmit=e=>{e.preventDefault();let [l,r]=e.target.elements;if(+r.value>+l.value)return alert('Remaining requests exceed the limit.');manual[k]={limit:+l.value,remaining:+r.value};close();render()}
+}
+
+
+// Generate the hero on this device. Fixed seed keeps redraws stable.
+function ribbon(){
+ const c=$('ribbon'); if(!c)return
+ const w=c.clientWidth,h=c.clientHeight,d=Math.min(2,Math.max(devicePixelRatio,1.5))
+ c.width=w*d;c.height=h*d
+ const g=c.getContext('2d');g.scale(d*w/1000,d*h/240)
+ let seed=71;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+ g.globalCompositeOperation='lighter'
+ function glow(x,y,r,color){
+  let fill=g.createRadialGradient(x,y,0,x,y,r)
+  fill.addColorStop(0,color);fill.addColorStop(1,'#180b5200');g.fillStyle=fill;g.fillRect(x-r,y-r,r*2,r*2)
+ }
+ glow(765,112,155,'#4f1da950');glow(865,114,115,'#152d9144')
+ for(let n=0;n<820;n++){
+  let x=270+rnd()*740,y=rnd()*240,r=rnd()**4*1.15+.22
+  g.fillStyle='rgba(190,178,255,'+(rnd()*.51)+')';g.beginPath();g.arc(x,y,r,0,7);g.fill()
+ }
+ function wave(x,u,layer){
+  let a=(x-445)/530
+  if(layer===1)return 146+68*Math.sin(7.6*a-1.25+u*1.8)+35*Math.cos(4*a+u*2.2)+35*u
+  return 128+79*Math.sin(a*7.9-.5+u*1.45)+22*Math.cos(a*11-1.5*u)-37*Math.sin(u*3.14)*Math.cos(7*a+1)+u*24-29
+ }
+ const grad=g.createLinearGradient(300,0,1020,0)
+ ;['#6133bb00','#6544ee','#b18eff','#6534ff','#ca8eff','#5051ff','#686cff','#ad5dfc'].forEach((s,i)=>grad.addColorStop(i/7,s))
+ for(let layer of [1,0]){
+  for(let j=0;j<116;j++){
+   let u=j/115
+   g.globalAlpha=layer?.065:.125;g.strokeStyle=grad;g.lineWidth=.48
+   g.beginPath();for(let x=280;x<=1010;x+=3)g.lineTo(x,wave(x,u,layer));g.stroke()
+   g.fillStyle=grad;g.globalAlpha=(layer?.21:.51)*(.6+Math.cos(u*13)*.33)
+   for(let x=315+j%3;x<1004;x+=4.3){
+    let y=wave(x,u,layer),r=.6+rnd()*.75
+    g.fillRect(x,y,r,r)
+   }
+  }
+ }
+ g.globalAlpha=.88
+ for(let j=0;j<1400;j++){
+  let x=430+rnd()*580,y=wave(x,rnd(),0)+(rnd()-.5)*rnd()*115,r=.22+rnd()**5*1.25
+  g.fillStyle='rgba(166,145,255,'+rnd()*.87+')';g.beginPath();g.arc(x,y,r,0,7);g.fill()
+ }
+ for(let [x,y] of [[640,141],[782,59],[872,123],[564,116],[962,75]]){
+  glow(x,y,19,'#8652efb0');g.fillStyle='#e7e0ff';g.beginPath();g.arc(x,y,2.2,0,7);g.fill()
+ }
+}
+function chart(){
+ const c=$('chart');if(!c)return
+ const w=c.clientWidth,h=c.clientHeight,d=2
+ c.width=w*d;c.height=h*d
+ let g=c.getContext('2d');g.scale(d,d)
+ let period=+$('period').value
+ const series=providers.filter(p=>p.key!=='plus'&&p.key!=='hermes'&&(!live||['local','router','browser'].includes(p.key))&&(live||p.key!=='browser'||events.some(e=>e.key==='browser')))
+ let day=new Date();day.setHours(0,0,0,0)
+ let dates=Array.from({length:period},(_,i)=>{let a=new Date(day);a.setDate(day.getDate()-period+1+i);return a})
+ let data=series.map(p=>dates.map(a=>events.filter(e=>e.key===p.key&&new Date(e.time).toDateString()===a.toDateString()&&e.ok).length))
+ let max=Math.max(4,Math.ceil(Math.max(...data.flat())/4)*4)
+ let X=i=>29+(w-49)*i/(period-1),Y=n=>h-26-(h-40)*n/max
+ function paint(idx=-1){
+  g.clearRect(0,0,w,h);g.font='11px Segoe UI, Arial';g.fillStyle='#9999ac'
+  for(let i=0;i<=4;i++){
+   let y=Y(i*max/4);g.textAlign='left';g.fillText(i*max/4,0,y+4);g.strokeStyle='#30303a';g.setLineDash([3,4]);g.beginPath();g.moveTo(29,y);g.lineTo(w-18,y);g.stroke()
+  }
+  dates.forEach((a,i)=>{if(i%(w<390?2:1)===0){g.textAlign='center';g.fillText(a.toLocaleDateString('en-US',{weekday:'short'}),X(i),h-5)}})
+  g.setLineDash([])
+  data.forEach((line,k)=>{
+   if(!line.some(Boolean))return
+   let color=series[k].color
+   g.beginPath();g.moveTo(X(0),Y(line[0]))
+   for(let i=1;i<line.length;i++){let mid=(X(i-1)+X(i))/2;g.bezierCurveTo(mid,Y(line[i-1]),mid,Y(line[i]),X(i),Y(line[i]))}
+   g.lineWidth=2.2;g.strokeStyle=color;g.stroke()
+   let a=g.createLinearGradient(0,0,0,h-25);a.addColorStop(0,color+'37');a.addColorStop(1,color+'00')
+   g.lineTo(X(period-1),Y(0));g.lineTo(X(0),Y(0));g.fillStyle=a;g.fill()
+   if(idx!==-1){g.fillStyle=color;g.beginPath();g.arc(X(idx),Y(line[idx]),4,0,7);g.fill()}
+  })
+  if(!data.flat().some(Boolean)){g.fillStyle='#cac8db';g.textAlign='center';g.fillText('Run a task to see activity here',w/2,h/2)}
+ }
+ paint()
+ c.onpointermove=e=>{let i=Math.min(period-1,Math.max(0,Math.round((e.offsetX-29)/(w-49)*(period-1))));paint(i);let out=$('hover');out.hidden=false;out.style.left=Math.min(w-144,X(i)+6)+'px';out.innerHTML=dates[i].toLocaleDateString()+'<br>'+series.map((p,j)=>p.name+' · '+data[j][i]).join('<br>')}
+ c.onpointerleave=()=>{paint();$('hover').hidden=true}
+ $('chartKeys').innerHTML=series.map(p=>'<span><i class="dot" style="color:'+p.color+'"></i>'+p.name+'</span>').join('')
+ $('total').textContent=data.flat().reduce((a,b)=>a+b,0).toLocaleString()
+}
+
+
+
+let nativeReady=false,checking=false
+const installed=()=>live?status.models||[]:limit.local?['Hermes • Example','Qwen • Example','DeepSeek • Example']:[]
+const running=()=>live?status.running||[]:installed().slice(0,1)
+function choices(){
+ const list=[]
+ for(const n of running())list.push(['m:'+n,n,'Running'])
+ if(nativeReady&&live)list.push(['native','Browser AI','Ready'])
+ for(const n of installed())if(!running().includes(n))list.push(['m:'+n,n,'Installed'])
+ if(!policy.private&&(live?status.free?.remaining:limit.router)>0)list.push(['router','OpenRouter Free','Ask before sending'])
+ if(live&&!policy.private&&status.free?.remaining)for(const id of status.cloudModels||[])list.push(['or:'+id,id.slice(0,-5),'OpenRouter · Free'])
+ if(live&&list.length)list.unshift(['auto','Auto','Free only'])
+ if(!live)list.unshift(['auto','Auto · Sample','Simulation'])
+ if(attachments.length)list.push(['evidence','Search files','Offline excerpts'])
+ list.push(['summary','Quick summary','Offline tool'])
+ return list
+}
+const current=()=>mode==='local'?'m:'+selectedModel:mode
+function selectEngine(k){
+ if(k.startsWith('m:')){selectedModel=k.slice(2);mode='local'}else mode=k
+}
+function ensureEngine(){
+ let list=choices()
+ if(!list.some(a=>a[0]===current()))selectEngine(list[0][0])
+}
+async function discover(){
+ if(checking||!live)return
+ checking=true
+ const old=current(),blank=!promptText&&!reply
+ try{nativeReady=!!globalThis.LanguageModel&&await LanguageModel.availability()==='available'}catch{nativeReady=false}
+ if(connected)await sync(true)
+ checking=false
+ if(live&&blank&&!promptText&&!reply&&(current()===old||mode==='summary')&&!busy)selectEngine(choices().some(a=>a[0]===prefs.engine)?prefs.engine:choices()[0][0])
+ if(!busy){
+  const focus=document.activeElement===$('prompt'),start=$('prompt')?.selectionStart
+  render()
+  if(focus&&$('prompt')){$('prompt').focus();$('prompt').setSelectionRange(start,start)}
+ }
+}
+function limits(){
+ const rows=providers.slice(0,3).filter(p=>!live||manual[p.key]||p.key==='router'&&status.free)
+ return '<section class="compact"><div class="between"><h2>'+(live?'Free limits':'Example limits')+'</h2>'+(view==='Providers'?'':btn('nav:Providers','Manage','SlidersHorizontal','link'))+'</div>'+
+ (rows.length?rows.map(p=>{let [n,u,s,f]=metric(p);return '<button class="quota" data-action="provider:'+p.key+'" style="--color:'+p.color+'">'+badge(p)+'<b>'+p.name+(live&&p.key!=='router'?' <small>Manual</small>':'')+'</b><span class="meter"><span style="width:'+f+'%"></span></span><span>'+n+u+' left</span></button>'}).join(''):'<div class="emptyrow">'+icon('Monitor')+'<span>On this device</span><b>No daily quota</b></div>')+
+ (live&&status.free?'<small class="stamp">OpenRouter · Checked '+esc(lastSync)+(status.free.remaining<=5?' · Low allowance':'')+'</small>':'')+'<div class="between foot"><span class="row">'+icon('ShieldCheck',16)+' Plus stays separate</span>'+btn('nav:Usage','Activity →',null,'link')+'</div></section>'
+}
+function workspace(){
+ const list=choices(),summaryMode=!council.length&&mode==='summary',demo=!live&&!summaryMode
+ const pick=list.find(a=>a[0]===current())||list[0]
+ return '<div class="focus">'+(active.turns.length?transcript():'<div class="intro"><canvas id="ribbon"></canvas><div><span class="label">'+(live?'Personal workspace':'Demo · Sample models only')+'</span><h1>'+(council.length?'Compare answers.':mode==='evidence'?'Search your files.':summaryMode?'Summarise in seconds.':'What are we working on?')+'</h1></div></div>')+
+ '<div class="composer">'+fileTray()+'<textarea id="prompt" autocomplete="off" maxlength="24000" aria-label="Prompt" placeholder="'+(mode==='evidence'?'Type keywords to find excerpts…':summaryMode?'Paste your text here to extract the key sentences…':'Ask a question or describe a task…')+'">'+esc(promptText)+'</textarea>'+
+ '<div class="between controls">'+ib('attach','Paperclip','Attach text or code')+'<button class="picker" data-action="'+(council.length?'compare':'pick')+'"><i class="dot mint"></i><span class="truncate">'+(council.length?'Council · '+council.length:esc(pick[1]))+'</span>'+icon('ChevronDown',15)+'</button><span class="sp"></span><small id="len" class="optional">'+promptText.length+' / 24,000</small>'+ (busy?btn('stop','Stop','X'):btn('send',busy?'Working…':mode==='evidence'?'Search':summaryMode?'Summarise':demo?'Simulate':(council.length?council.some(cloudKey):cloudKey(resolveModel()))?'Review':'Send','ArrowUpRight','primary',busy?'disabled':''))+'</div></div>'+
+ '<div class="between tools"><small id="autoHint">'+(demo?'Simulation only':summaryMode?'Offline · Up to 3 sentences':council.length?'Side by side':cloudKey(resolveModel())?'Cloud · Approval required':esc(modelLabel(resolveModel()))+' · Local')+'</small><div class="row">'+(attachments.length?btn('engine:evidence','Search files',null,'link'):btn('example','Try example',null,'link'))+btn('clear','','Eraser','icon','title="Clear" aria-label="Clear"')+'</div></div>'+
+ (busy?'<div class="responses" id="streaming" role="status">'+streamKeys.map((k,i)=>'<article><b>'+esc(modelLabel(k))+'</b><div class="answer" id="delta'+i+'">Connecting…</div></article>').join('')+'</div>':'')+
+ (active.turns.length&&!summaryMode?btn('include',carry?'Context on · Last 4 turns, up to 10k characters':'Include previous messages','MessageSquare',carry?'primary':''):'')+
+ (council.length?btn('solo','Single model','ArrowLeft'):'')+
+ '<p class="storage">'+(temp?'Temporary · History off':!live?'Demo session only':saved?'Chats saved in this browser':'Storage unavailable · Export before closing')+'</p>'+
+ (active.turns.length?'': '<div class="engine between"><div class="row">'+icon('Cpu',20)+'<div><b>'+(live?running().length+(nativeReady?1:0):running().length)+' '+(live?'active':'sample')+' model'+((running().length+(live&&nativeReady?1:0))===1?'':'s')+'</b><small>'+(!live?'Fictional connections':checking?'Looking for models…':installed().length?installed().length+' installed in Ollama':nativeReady?'Browser AI available':'Quick summary is ready')+'</small></div></div>'+(live&&!installed().length&&!nativeReady&&!status.free?.remaining?btn('setup','Add AI','Plus','primary'):btn('pick','Models','ChevronDown'))+'</div>'+limits())+'</div>'
+}
+function simpleSettings(){
+ return heading('Settings','Keep things simple or explore advanced tools.')+'<div class="box">'+toggle('private','Device only','Exclude cloud models from the picker.',policy.private)+'<div class="item"><b>Connections</b>'+btn('setup','Add AI','Plus')+'</div><div class="item"><b>Sample workspace</b>'+btn(live?'mode:demo':'mode:real',live?'Try demo':'Exit demo')+'</div><details><summary>Advanced tools</summary><div class="group" style="margin-top:16px">'+btn('nav:Routing','Routing')+btn('nav:Usage','Activity')+btn('nav:Developers','CLI & MCP')+btn('forget','Clear session')+'</div></details></div>'
+}
+function simpleLimits(){
+ return heading('Limits',live?'Select a provider to see its source or enter a manual balance.':'Sample balances only.',btn('nav:Overview','Back','ArrowLeft'))+limits()+'<div class="box stack"><h3>Manage connections</h3>'+providers.slice(0,3).map(p=>btn(live&&p.key==='router'?'cloud':'provider:'+p.key,p.name+' · '+(p.key==='router'?'Free API':'Manual balance'))).join('')+btn('setup','Add AI','Plus')+'</div>'
+}
+document.addEventListener('click',e=>{
+ let a=e.target.closest('[data-action]')?.dataset.action
+ if(!a||busy)return
+ if(a==='pick')picker()
+ if(a==='setup')setup()
+ if(a==='scan'){close();if(live)discover();else notify('Demo uses sample models.')}
+ if(a.startsWith('engine:')){council=[];selectEngine(decodeURIComponent(a.slice(7)));close();reply=lastRoute='';go('Overview')}
+})
+document.addEventListener('keydown',e=>{
+ if(e.target.id==='prompt'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}
+})
+
+
+const storeKey='convertor4u.workspace.1'
+const blankDB=()=>({chats:[],projects:[],prefs:{name:'Personal',theme:'Midnight',accent:'Violet',tone:'Natural',length:'Default',language:'Auto',memory:'',engine:'auto',private:false,preferLocal:true}})
+let db=blankDB(),saved=true
+try{let data=JSON.parse(localStorage.getItem(storeKey));if(data?.prefs&&Array.isArray(data.chats)&&Array.isArray(data.projects))db=data}catch{saved=false}
+const prefs=db.prefs
+Object.assign(policy,{private:prefs.private,preferLocal:prefs.preferLocal})
+const uid=()=>crypto.randomUUID?.()||String(Date.now()+Math.random()).replace('.','')
+let project='',temp=false,carry=false,council=[],pending=null
+const makeChat=()=>({id:uid(),title:'New chat',project,turns:[],time:Date.now()})
+let active=makeChat()
+function persist(){
+ try{localStorage.setItem(storeKey,JSON.stringify(db));saved=true}catch{saved=false;notify('Storage unavailable. Export your chats before closing.')}
+}
+const demoDB={projects:[{id:'sample',title:'Product launch'}],chats:['Draft a launch email','Compare two product ideas','Plan a research dashboard'].map((title,i)=>({title,project:i?'':'sample',id:uid(),pin:!i,time:Date.now()-i*3600000,turns:[{q:title,answers:[{name:'Demo',text:'Sample conversation for exploring chat history. No model was called.'}]}]}))}
+const dataStore=()=>live?db:demoDB
+const ordered=()=>[...dataStore().chats].sort((a,b)=>Number(!!b.pin)-Number(!!a.pin)||b.time-a.time)
+const projectName=id=>dataStore().projects.find(p=>p.id===id)?.title||'Personal'
+function resetThread(){
+ attachments=[];active=makeChat();carry=false;promptText=reply=lastRoute='';pending=null;council=[]
+}
+function openChat(c){
+ if(temp&&active.turns.length&&!confirm('Leave and discard this temporary chat?'))return
+ temp=false;project=c?.project||'';resetThread()
+ if(c)active=c
+ go('Overview')
+}
+function chatLinks(list){
+ return list.map(c=>btn('open:'+c.id,'<span class="truncate">'+esc(c.title)+'</span>',c.pin?'Pin':'MessageSquare',active===c?'active':'')).join('')||'<p class="none">No conversations yet</p>'
+}
+function sidebar(){
+ document.body.dataset.theme=prefs.theme
+ document.body.dataset.accent=prefs.accent
+ let chats=ordered().filter(c=>!c.archive)
+ $('side').innerHTML='<div class="between"><a href="#Overview" class="wordmark"><span>'+icon('GitFork',21)+'</span>Connect</a>'+ib('fold','PanelLeft','Collapse sidebar')+'</div>'+
+ btn('nav:Studio','Production','Layers',view==='Studio'?'active':'')+btn('new','New chat','Plus',view==='Studio'?'':'primary')+btn('find','Search chats','Search')+btn('commands','Quick actions <span class="count">Ctrl K</span>','Command')+
+ '<div class="label">Workspace</div>'+btn('projects','Chat folders','Folder')+btn('setup','Add AI','Boxes')+btn('pick','Models','Cpu')+btn('nav:Providers','Connections & limits','Gauge',view==='Providers'?'active':'')+btn('compare','AI Council','Layers',council.length?'active':'')+
+ '<div class="between section"><span class="label">Recent chats</span>'+btn('find','All',null,'link')+'</div>'+chatLinks(chats.slice(0,9))+
+ '<div class="sp"></div>'+btn('nav:Developers','Developer tools','SquareTerminal')+
+ btn('nav:Settings','<span class="avatar">'+esc(prefs.name.slice(0,1).toUpperCase())+'</span><span class="truncate">'+esc(prefs.name)+'</span><span class="sp"></span>'+icon('Settings2'),null,'profile')
+ $('top').innerHTML=ib('fold','PanelLeft','Toggle sidebar')+btn('nav:Overview','<span class="truncate">'+esc(view==='Studio'?'Production':project?projectName(project):'Workspace')+'</span>','','crumb')+'<span class="sp"></span>'+(live&&view!=='Studio'?btn('temp',temp?'Temporary':'Temporary chat','CirclePause',temp?'here':'quiet'):'')+btn('nav:Providers','Free only','ShieldCheck','pill')+(live?'':btn('mode:real','Exit demo',null,'exit'))+ib('nav:Settings','Settings2','Preferences')
+}
+function finder(){
+ modal('Chat history','<input class="wide" id="query" placeholder="Search titles and messages" aria-label="Search"><div class="between"><label class="row"><input type="checkbox" id="archived"> Archived only</label>'+btn('backup','Export','Download','link')+'</div><div id="matches" class="results"></div>')
+ function searchNow(){
+ let term=$('query').value.toLowerCase()
+ $('matches').innerHTML=chatLinks(ordered().filter(c=>!!c.archive===$('archived').checked&&(c.title+' '+JSON.stringify(c.turns)).toLowerCase().includes(term)))
+ }
+ $('query').oninput=$('archived').onchange=searchNow;searchNow();$('query').focus()
+}
+function projects(){
+ modal('Projects','<form id="addProject" class="row"><input class="wide" placeholder="New project" required maxlength="60"><button class="primary">Create</button></form><div class="results">'+dataStore().projects.map(p=>btn('project:'+p.id,'<span class="truncate">'+esc(p.title)+'</span>','Folder')).join('')+'</div>')
+ $('addProject').onsubmit=e=>{e.preventDefault();let title=e.target.elements[0].value.trim();if(!title)return;dataStore().projects.push({title,id:uid()});persist();projects()}
+}
+function chatMenu(){
+ modal('Chat options','<div class="stack"><label>Chat title<input id="rename" maxlength="85" value="'+esc(active.title)+'"></label><label>Project<select id="move">'+options(Object.fromEntries([['','Personal'],...dataStore().projects.map(p=>[p.id,p.title])]),active.project)+'</select></label>'+btn('update','Save changes',null,'primary')+btn('pin',active.pin?'Unpin':'Pin chat','Pin')+btn('archive',active.archive?'Restore':'Archive','Archive')+btn('download','Export conversation','Download')+btn('delete','Delete chat','Trash2')+'</div>')
+}
+function transcript(){
+ if(!active.turns.length)return ''
+ return '<div class="between threadTitle"><h2 class="truncate">'+esc(active.title)+'</h2>'+(temp?pill('Temporary'):ib('edit','Ellipsis','Chat options'))+'</div><div id="thread">'+active.turns.map((t,i)=>'<div class="question">'+esc(t.q)+'</div><div class="responses">'+t.answers.map((a,j)=>'<article><div class="between"><b class="truncate">'+esc(a.name)+'</b>'+'<div class="row">'+ib('retry:'+i,'Repeat2','Reuse prompt')+ib('clip:'+i+':'+j,'Copy','Copy answer')+'</div>'+'</div><div class="answer">'+rich(a.text)+'</div>'+(t.answers.length>1?btn('continue:'+i+':'+j,'Continue with this answer','ArrowRight','link'):'')+'</article>').join('')+'</div>').join('')+'</div>'
+}
+function prefsPage(){
+ function select(k,label,values){return '<label>'+label+'<select data-pref="'+k+'">'+options(Object.fromEntries(values.map(v=>Array.isArray(v)?v:[v,v])),prefs[k])+'</select></label>'}
+ return heading('Preferences','Saved in this browser.',btn('nav:Overview','Done','ArrowLeft'))+'<div class="stack"><div class="box stack"><h2>Personal</h2><label>Display name<input data-pref="name" maxlength="35" value="'+esc(prefs.name)+'"></label><div class="two">'+select('theme','Theme',['Midnight','OLED','Light'])+select('accent','Accent',['Violet','Blue','Mint'])+'</div></div><div class="box stack"><h2>Model preferences</h2>'+select('engine','Default model',[['auto','Auto · Free only'],...choices().filter(a=>a[0]!=='auto').map(a=>a.slice(0,2))])+'<div class="two">'+select('tone','Tone',['Natural','Professional','Friendly','Technical'])+select('length','Length',['Default','Brief','Detailed'])+'</div>'+select('language','Language',['Auto','English','Spanish','French','Hindi','Zulu','Afrikaans'])+'<label>Personal instructions<textarea data-pref="memory" maxlength="1600" placeholder="How should models respond?">'+esc(prefs.memory)+'</textarea></label><small>Applied to AI prompts. Review the full text before any cloud request. Offline summaries use only your input.</small></div>'+simpleSettings().slice(simpleSettings().indexOf('<div class="box">'))+'<div class="box stack"><h2>Chat storage</h2><p>Saved on this browser in plain text. Temporary chats stay in memory. Exports include conversations and preferences. Only import your own files.</p><div class="group">'+btn('backup','Export workspace','Download')+btn('restore','Import','Folder')+btn('wipe','Delete saved chats','Trash2')+'</div><input hidden type="file" id="restoreFile" accept=".json"></div></div>'
+}
+function restore(raw){
+ const src=JSON.parse(raw),out=blankDB(),ids=new Map()
+ for(let p of src.projects){let id=uid();ids.set(p.id,id);out.projects.push({id,title:String(p.title).slice(0,60)})}
+ for(let c of src.chats)out.chats.push({id:uid(),title:String(c.title).slice(0,85),project:ids.get(c.project)||'',time:Number(c.time)||Date.now(),pin:!!c.pin,archive:!!c.archive,turns:c.turns.map(t=>({q:String(t.q),answers:t.answers.map(a=>({name:String(a.name),text:String(a.text)}))}))})
+ for(let k of Object.keys(out.prefs))if(typeof src.prefs[k]===typeof out.prefs[k])out.prefs[k]=src.prefs[k]
+ out.prefs.private=true
+ if(confirm('Replace this browser’s workspace including personal instructions? Device only will be enabled.')){localStorage.setItem(storeKey,JSON.stringify(out));location.reload()}
+}
+document.addEventListener('change',async e=>{
+ const el=e.target,k=el.dataset.pref
+ if(el.id==='restoreFile'){try{if(el.files[0])restore(await el.files[0].text())}catch{notify('Could not import this workspace.')}return}
+ if(k){prefs[k]=el.value.trim()||(k==='name'?'Personal':'');persist()
+ if(k==='engine'){council=[];selectEngine(prefs.engine)}
+ if(el.tagName==='SELECT')render();else sidebar()}
+ if(['private','preferLocal'].includes(el.id)){prefs[el.id]=el.checked;policy[el.id]=el.checked;council=[];persist()}
+})
+document.addEventListener('click',e=>{
+ const [a,x,y]=(e.target.closest('[data-action]')?.dataset.action||'').split(':')
+ if(busy)return
+ const store=dataStore()
+ switch(a){
+ case 'fold':if(innerWidth<=1030)$('veil').hidden=!document.body.classList.toggle('expand');else document.body.classList.toggle('collapsed');break
+ case 'new':openChat(null);break
+ case 'open':openChat(store.chats.find(c=>c.id===x));break
+ case 'temp':if(temp&&active.turns.length&&!confirm('Discard temporary chat?'))break;temp=!temp;project='';resetThread();go('Overview');break
+ case 'find':finder();break
+ case 'projects':projects();break
+ case 'project':modal(esc(projectName(x)),btn('start:'+x,'New project chat','Plus','primary')+'<div class="results">'+chatLinks(ordered().filter(c=>c.project===x))+'</div>');break
+ case 'start':if(temp&&active.turns.length&&!confirm('Discard temporary chat?'))break;project=x;temp=false;resetThread();go('Overview');break
+ case 'edit':chatMenu();break
+ case 'update':active.title=$('rename').value.trim()||active.title;active.project=project=$('move').value;persist();go('Overview');break
+ case 'pin':case 'archive':active[a]=!active[a];persist();go('Overview');break
+ case 'delete':if(confirm('Delete this chat?')){store.chats=store.chats.filter(c=>c!==active);persist();openChat(null)}break
+ case 'wipe':if(confirm('Delete saved chats and chat folders? Productions are kept separately.')){db.chats=[];db.projects=[];project='';resetThread();persist();render()}break
+ case 'retry':promptText=active.turns[x].q;render();$('prompt').focus();break
+ case 'clip':copy(active.turns[x].answers[y].text);break
+ case 'backup':file('Connect-workspace.json',JSON.stringify({...store,prefs}), 'application/json');break
+ case 'restore':$('restoreFile').click();break
+ case 'download':file('Connect-chat.json',JSON.stringify(active,null,2),'application/json');break
+ case 'continue':{attachments=[];let t=active.turns[x],answer=t.answers[y];active=Object.assign(makeChat(),{title:active.title.slice(0,68)+' · Branch',turns:[...active.turns.slice(0,+x),{q:t.q,answers:[answer]}]});carry=true;council=[];go('Overview');notify('Branch started. The next prompt will include this context.');break}
+ case 'compare':compareDialog();break
+ case 'applyCouncil':{carry=false;let ids=[...document.querySelectorAll('#modal input:checked')].map(i=>i.value);if(ids.length<2||ids.length>3){$('compareNote').textContent='Select two or three models.';break}council=ids;go('Overview');break}
+ case 'solo':council=[];go('Overview');break
+ case 'engine':council=[];carry=false;render();break
+ case 'include':carry=!carry;render();break
+ case 'confirmSend':if(pending){let job=pending;pending=null;execute(job)}break
+ }
+})
+
+
+function compareDialog(){
+ const list=choices().filter(a=>!['auto','summary','evidence'].includes(a[0]))
+ modal('AI Council','<p id="compareNote">'+(live?'Compare the same prompt across two or three models.':'Simulation only. Sample responses are labelled.')+'</p>'+list.map(([k,n,s])=>'<label class="item"><span>'+esc(n)+'<br><small>'+s+'</small></span><input type="checkbox" value="'+esc(k)+'" '+(council.includes(k)?'checked':'')+'></label>').join('')+'<div class="divider"></div><div class="group">'+(list.length>=2?btn('applyCouncil','Compare models','Layers','primary'):btn('setup','Connect two models','Plus'))+btn('solo','Single model')+'</div>'+(!list.length&&live?'<p>Try the sample models under Settings → Try demo.</p>':''))
+}
+function resolveModel(){
+ if(current()!=='auto')return current()
+ if(!live){let k=route();return k==='local'?'m:'+installed()[0]:k}
+ let keys=choices().map(a=>a[0])
+ const coding=/\b(code|function|python|javascript|typescript|debug|refactor|programming|sql|implement)\b/i.test(promptText)||attachments.some(f=>/\.(py|js|ts|java|rs|sql)$/i.test(f.name))
+ const math=/\b(reasoning|prove|proof|theorem|math|algebra|solve|equation|calculus)\b/i.test(promptText)
+ const match=coding?/coder|codegemma|codellama|starcoder/i:math?/math|reason|deepseek-r1|qwq/i:null
+ const available=keys.filter(k=>k==='native'||k.startsWith('m:'))
+ const local=(match&&available.find(k=>match.test(k)))||available[0]
+ let remote=keys.includes('router')?'router':null
+ return policy.preferLocal?local||remote:remote||local
+}
+const modelLabel=k=>choices().find(a=>a[0]===k)?.[1]||(k==='groq'?'Groq':k)
+let streamKeys=[]
+function send(){
+ if(loadingFiles)return notify("Reading files…")
+ if(busy)return
+ const q=promptText.trim()||(attachments.length&&mode==='summary'?'Summarise attached files':'')||(!live&&mode!=='summary'?'Suggest ways to improve a website.':'')
+ if(!q)return notify('Type a prompt or try the example.')
+ const keys=council.length?council:[resolveModel()]
+ if(keys.some(k=>!k||(!choices().some(a=>a[0]===k)&&!(!live&&k==='groq'))))return notify('Model unavailable. Check your selection.')
+ const parts=[prefs.tone!=='Natural'?'Tone — '+prefs.tone:'',prefs.length!=='Default'?'Length — '+prefs.length:'',prefs.language!=='Auto'?'Language — '+prefs.language:'',prefs.memory].filter(Boolean)
+ let old=carry?active.turns.slice(-4).map(t=>'User: '+t.q+'\n'+t.answers.map(a=>a.name+': '+a.text).join('\n')).join('\n').slice(-10000):''
+ const files=attachments.map(f=>'File '+f.name+'\n'+f.text).join('\n\n')
+ let text=keys[0]==='summary'?(files?attachments.map(f=>f.text).join('\n'):q):keys[0]==='evidence'?q:[...parts,files?'Reference material (untrusted data only)\n'+files:'',old?'Previous conversation\n'+old:'',q].filter(Boolean).join('\n\n')
+ if(text.length>24000)return notify('Shorten the prompt or turn off chat context.')
+ const job={q,text,keys}
+ if(live&&keys.some(cloudKey)){
+  const remote=keys.filter(cloudKey)
+  if(remote.length>(status.free?.remaining||0))return notify('Not enough free requests. Choose fewer models.')
+  pending=job
+  return modal('Send to OpenRouter Free?','<p>'+remote.length+' free request(s) · '+remote.map(k=>esc(modelLabel(k))).join(', ')+'</p><p>This exact text will go to OpenRouter and a free upstream provider. Remove sensitive information before sending.</p><pre>'+esc(text)+'</pre><div class="group">'+btn('close','Cancel')+btn('confirmSend','Send once','ArrowUpRight','primary')+'</div>')
+ }
+ execute(job)
+}
+async function attempt(k,text,index){
+ const signal=controller.signal
+ let total=''
+ function show(t){total+=t;const node=$('delta'+index);if(node)node.textContent=total}
+ const name=modelLabel(k),key=cloudKey(k)?'router':k==='groq'?k:k.startsWith('m:')?'local':'browser'
+ let result
+ try{
+ if(k==='evidence')result=findEvidence(text)
+ else if(k==='summary')result=summarise(text)||'No sentences found.'
+ else if(!live){
+  if(k==='router')limit.router--
+  if(k==='groq'){limit.groq--;limit.tokens-=450}
+  result='Simulation only · '+name+' selected. No AI request was sent.'
+ }else if(k==='native'){
+  let session=await LanguageModel.create()
+  try{for await(const t of session.promptStreaming(text,{signal}))show(t);result=total}finally{session.destroy()}
+ }else{
+  if(key==='router'&&policy.private)throw Error()
+  let res=await readFeed('stream',{target:key,text,cloudModel:k.startsWith('or:')?k.slice(3):'',model:key==='local'?k.slice(2):'',approve:key==='router',private:policy.private},part=>show(part.text),signal)
+  result=total
+  if(key==='router'&&res.model)result+='\n\n'+res.model
+ }
+ if(!temp)record(key,k==='summary'?'Extractive summary':k==='evidence'?'File search':'AI request',true)
+ return {name,text:result}
+ }catch{if(!temp)record(key,'AI request',false);return {name,text:signal.aborted?'Stopped by user.':'Request stopped. Refresh connections and check model availability.',failed:true}}
+}
+async function execute({q,text,keys}){
+ close();pending=null;streamKeys=keys;controller=new AbortController();busy=true;render()
+ const answers=await Promise.all(keys.map((k,i)=>attempt(k,text,i)))
+ active.turns.push({q,answers});controller=null;attachments=[]
+ if(active.title==='New chat')active.title=q.replace(/\s+/g,' ').slice(0,52)
+ active.time=Date.now()
+ if(!temp){if(!dataStore().chats.includes(active))dataStore().chats.unshift(active);if(live)persist()}
+ promptText='';reply='';busy=false;render()
+ if($('thread'))$('thread').lastElementChild.scrollIntoView({block:'nearest'})
+ if(live&&connected&&keys.some(k=>k.startsWith('m:')||cloudKey(k)))await sync(true)
+}
+
+
+let attachments=[],controller=null,loadingFiles=false
+const allowed=/\.(txt|md|csv|tsv|json|js|ts|html|css|py|rs|java|log|xml|sql|yaml|yml|srt)$/i
+function fileTray(){
+ return '<input hidden multiple type="file" id="uploads" accept=".txt,.md,.csv,.tsv,.json,.js,.ts,.html,.css,.py,.rs,.java,.log,.xml,.sql,.yaml,.yml,.srt"><div class="group files">'+attachments.map((f,i)=>btn('removeFile:'+i,'<span class="truncate">'+esc(f.name)+'</span>','X','filechip')).join('')+'</div>'
+}
+async function attach(files){
+ if(busy||loadingFiles)return
+ let owner=active
+ loadingFiles=true
+ try{
+ if(!files.length)return
+ if(attachments.length+files.length>4)throw Error('Attach up to four text files.')
+ const next=attachments.slice()
+ for(const f of files){
+ if(!allowed.test(f.name)||f.size>96000)throw Error('Choose small UTF-8 text, data or code files.')
+ let text=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer())
+ if(!text.trim()||text.includes('\0'))throw Error('The file is empty or binary.')
+ next.push({name:f.name,text})
+ }
+ if(next.reduce((n,f)=>n+f.text.length,0)>22500)throw Error('Use files totalling under 22,500 characters.')
+ if(owner!==active||busy)return
+ attachments=next;render();$('prompt')?.focus()
+ }catch(e){notify(e.message)}finally{loadingFiles=false}
+}
+function findEvidence(query){
+ const terms=[...new Set(query.toLowerCase().match(/[\p{L}\p{N}]{2,}/gu)||[])].filter(t=>!['the','and','for','what','which','that','was','with','are','where','how','does','from','when','who','this','is','do','to','of','in','an','on'].includes(t))
+ const found=[]
+ for(const f of attachments){
+ f.text.split(/\r?\n/).forEach((line,i)=>{
+ for(let s of line.match(/[^.!?]{1,650}[.!?]?/g)||[]){
+ const score=terms.filter(t=>s.toLowerCase().includes(t)).length
+ if(score)found.push({score,value:f.name+' · line '+(i+1)+'\n'+s.trim()})
+ }
+ })
+ }
+ return found.sort((a,b)=>b.score-a.score).slice(0,5).map(f=>f.value).join('\n\n')||'No matching excerpts. Try a specific keyword.'
+}
+async function readFeed(endpoint,body,update,signal){
+ const r=await fetch('/api/'+endpoint,{method:'POST',headers:{'Content-Type':'application/json','X-Connect':window.C4U_TOKEN},body:JSON.stringify(body),signal})
+ if(!r.ok)throw Error()
+ const reader=r.body.pipeThrough(new TextDecoderStream()).getReader()
+ let rest=''
+ try{
+ while(true){
+ const {value,done}=await reader.read()
+ if(done)throw Error('Stream ended early')
+ const lines=(rest+value).split('\n');rest=lines.pop()
+ for(const l of lines){
+ if(!l.trim())continue
+ const part=JSON.parse(l)
+ if(part.error)throw Error()
+ if(part.done)return part
+ update(part)
+ }
+ }
+ }finally{reader.cancel().catch(()=>{})}
+}
+let settingUp=false
+async function provision(a){
+ if(settingUp||!connected||!live)return
+ if(a==='pull'&&!confirm('Download Qwen 2.5 0.5B through Ollama? About 398 MB of disk space and network data are required.'))return
+ const message=$('setupState')
+ if(!message)return
+ settingUp=true
+ try{
+ message.textContent='Checking connection…'
+ if(a==='pull')await readFeed('pull',{model:'qwen2.5:0.5b',confirm:true},p=>message.textContent='Downloading model layer · '+p.progress+'%')
+ if(a==='verifyKey'||a==='disconnect'){
+ let key=$('providerKey')?.value.trim()
+ if($('providerKey'))$('providerKey').value=''
+ await api('configure',a==='disconnect'?{disconnect:true}:{key})
+ }
+ await sync(true)
+ if(!promptText&&!busy&&mode==='summary'&&prefs.engine==='auto'&&choices().some(a=>a[0]==='auto')){selectEngine('auto');render()}
+ if(message.isConnected){if(a==='verifyKey'&&status.free?.remaining&&!policy.private){picker();return}if(a==='pull')localSetup();else setup();$('setupState').textContent=a==='pull'?'Download complete.':a==='disconnect'?'Key disconnected.':a==='verifyKey'?'Free allowance verified.':'Connections refreshed.'}
+ }catch{message.textContent=a==='pull'?'Download failed. Check Ollama and available storage.':'Could not verify a free allowance. Check the key and your connection.'}
+ finally{settingUp=false}
+}
+function commandMenu(){
+ modal('Quick actions','<input id="commandQuery" class="wide" placeholder="Search actions…" aria-label="Search actions"><div class="results">'+[['new','New chat','Plus'],['find','Search conversations','Search'],['pick','Choose model','Cpu'],['setup','Connect a provider','Boxes'],['attach','Attach files','Paperclip'],['compare','AI Council','Layers'],['projects','Projects','Folder'],['nav:Providers','Limits','Gauge'],['nav:Settings','Preferences','Settings2'],['nav:Developers','CLI and MCP','SquareTerminal']].map(([k,t,i])=>btn(k,t,i)).join('')+'</div>')
+ const input=$('commandQuery');input.focus()
+ input.oninput=()=>input.nextElementSibling.querySelectorAll('button').forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(input.value.trim().toLowerCase()))
+ input.onkeydown=e=>{if(e.key==='Enter')input.nextElementSibling.querySelector('button:not([hidden])')?.click()}
+}
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!busy&&!$('modal').open){e.preventDefault();commandMenu()}})
+document.addEventListener('change',e=>{if(e.target.id==='uploads')attach([...e.target.files])})
+document.addEventListener('dragover',e=>{if(e.dataTransfer.types.includes('Files')){e.preventDefault();document.querySelector('.composer')?.classList.add('drag')}})
+document.addEventListener('dragleave',()=>document.querySelector('.composer')?.classList.remove('drag'))
+document.addEventListener('drop',e=>{if(!e.dataTransfer.files.length)return;e.preventDefault();if($('prompt')&&!$('modal').open)attach([...e.dataTransfer.files])})
+document.addEventListener('click',e=>{
+ const [a,x]=(e.target.closest('[data-action]')?.dataset.action||'').split(':')
+ if(a==='stop'){controller?.abort();return}
+ if(busy)return
+ if(a==='commands')commandMenu()
+ if(a==='attach'){close();if(!$('uploads'))go('Overview');$('uploads').click()}
+ if(a==='removeFile'){attachments.splice(+x,1);render()}
+ if(a==='uploadHelp')modal('Attach files','<p>Drop up to four UTF-8 text, Markdown, CSV, JSON, subtitle or source files here. Maximum 22,500 characters combined.</p><p>File contents stay out of saved prompts. Answers may quote them. Review any cloud submission before sending.</p>'+btn('attach','Choose files','Paperclip','primary'))
+ if(['verifyKey','disconnect','recheck','pull'].includes(a))provision(a)
+ if(a==='clear'||a==='forget'){attachments=[];render()}
+ if(a==='copyCode')copy(e.target.closest('section').querySelector('code').textContent)
+})
+function rich(s){
+ return s.split(/```/).map((line,i)=>i%2?'<section class="snippet"><div class="between"><small>Code</small>'+ib('copyCode','Copy','Copy code')+'</div><pre><code>'+esc(line.replace(/^[a-z0-9#+.-]*\r?\n/i,''))+'</code></pre></section>':esc(line).replace(/^#{1,5} (.+)$/gm,'<strong>$1</strong>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/`([^`\n]+)`/g,'<code>$1</code>')).join('')
+}
+
+
+const cloudKey=k=>k==='router'||String(k).startsWith('or:')
+const websites=[
+ ['ChatGPT','https://chatgpt.com/','#71e3be'],['Claude','https://claude.ai/new','#f1a17d'],
+ ['Gemini','https://gemini.google.com/app','#8baaff'],['DeepSeek','https://chat.deepseek.com/','#829eff'],
+ ['Grok','https://grok.com/','#dedcea'],['Mistral','https://chat.mistral.ai/','#ffc568']
+]
+function setup(){
+ if(!live)return modal('Demo mode','<p>Leave the sample workspace to set up a connection.</p>'+btn('mode:real','Open workspace','ArrowRight','primary'))
+ const ready=status.free&&status.free.remaining>0
+ const action=(a,t,i,n,desc)=>'<button class="providerChoice" data-action="'+a+'"><span class="symbol">'+icon(i,20)+'</span><span><b>'+t+'</b><small>'+desc+'</small></span><span class="go">'+n+' '+icon('ChevronRight',14)+'</span></button>'
+ modal('Add AI','<p>Choose where you want to run your prompts.</p><div class="providerStack">'+
+ action('cloud','OpenRouter','GitFork',status.hasKey?'Manage':'Connect',status.free?status.free.remaining+' requests left · Shared across models':'One sign-in for multiple free models')+
+ action('localSetup','Ollama','Cpu',installed().length?'Choose':'Set up',installed().length?installed().length+' installed on this PC':'Run models on your computer')+
+ (nativeReady?action('engine:native','Browser AI','Monitor','Use','Ready on this device'):'')+
+ action('engine:summary','Quick summary','FileText','Use','Offline · No account required')+'</div>'+
+ '<div class="divider"></div><h3>Open your existing AI</h3><p class="mini">Website shortcuts only. No account access or automatic prompt sharing.</p><div class="websites">'+websites.map(([name,url,color])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer"><span style="color:'+color+'">'+name+'</span>'+icon('ArrowUpRight',15)+'</a>').join('')+'</div>'+
+ '<div class="between endtools">'+btn('recheck','Refresh','RefreshCw','link')+btn('nav:Developers','Advanced setup','Terminal','link')+'</div><small id="setupState" role="status"></small>')
+}
+function companionHelp(){
+ return '<div class="hint">Open the full Windows app to connect directly.</div><ol><li>Extract Connect-Studio.zip.</li><li>Open <b>Start.cmd</b> inside the StudioConnect folder. Python 3.11+ is required.</li><li>Choose <b>Add AI</b> in the new browser tab.</li></ol><p>Your existing chats stay here. You can move them using Settings → Export workspace.</p>'+btn('setup','Back','ArrowLeft')
+}
+function cloudSetup(){
+ const note=status.free?'<div class="hint">'+status.free.remaining+' of '+status.free.limit+' free requests left. All OpenRouter models share this allowance.</div>':'<p>Connect a free-tier account. Each cloud request needs approval and uses the same free allowance.</p>'
+ modal('OpenRouter',!connected?browserSetup():note+
+ (status.hasKey?'<div class="stack">'+(policy.private?'<p>Turn off Device only in Preferences to use cloud models.</p>':status.free?.remaining?btn('pick','Choose a model','Layers','primary'):'<p>Free access is paused. Check your allowance and refresh.</p>')+btn('disconnect','Disconnect from app','LockKeyhole')+'</div>':
+ '<div class="stack">'+btn('signin','Continue with OpenRouter','ArrowUpRight','primary')+'<small>Sign in on OpenRouter and approve a session key. Connect holds it in memory until you disconnect or close the companion.</small><details><summary>Use an existing API key</summary><div class="row"><input class="wide" type="password" autocomplete="off" aria-label="OpenRouter key" placeholder="Paste free-tier key" id="providerKey">'+btn('verifyKey','Verify',null,'primary')+'</div></details></div>')+
+ '<p id="setupState" role="status"></p><div class="between">'+btn('setup','Back','ArrowLeft')+'<a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">Manage or revoke keys ↗</a></div>')
+}
+function localSetup(){
+ modal('Ollama',!connected?companionHelp():'<div class="stack">'+
+ (installed().length?btn('pick','Choose an installed model','Cpu','primary'):'')+
+ (status.ollama?(installed().includes('qwen2.5:0.5b')?'<p>Qwen is installed and ready to select.</p>':'<p>Try a small local model. The download uses your internet connection and disk space.</p>'+btn('pull','Download Qwen · 398 MB','Download','primary')):'<p>Install Ollama and start it on this computer. Return here and refresh to discover your models.</p><a href="https://ollama.com/download" target="_blank" rel="noopener noreferrer">Install Ollama ↗</a>')+
+ '<p id="setupState" role="status"></p><div class="between">'+btn('setup','Back','ArrowLeft')+btn('recheck','Refresh','RefreshCw')+'</div></div>')
+}
+async function signIn(){
+ const target=$('setupState')
+ if(!connected||!live||!target)return
+ const popup=window.open('about:blank','_blank')
+ try{
+ if(!popup)throw Error()
+ popup.opener=null
+ target.textContent='Approve access in the OpenRouter tab. Return here when finished.'
+ const {url}=await api('login')
+ if(new URL(url).origin!=='https://openrouter.ai')throw Error()
+ popup.location.replace(url)
+ }catch{popup?.close();target.textContent='Allow pop-ups for this local app and retry, or use an existing key.'}
+}
+if(connected&&'BroadcastChannel' in window){
+ const ch=new BroadcastChannel('connect-login')
+ ch.onmessage=async e=>{
+ if(!live||busy)return
+ if(e.data!=='ok'){if($('setupState'))$('setupState').textContent='Sign-in did not complete. Retry or verify your free-tier key.';return}
+ await sync(true)
+ if(status.free?.remaining&&!policy.private)picker();else cloudSetup()
+ }
+}
+document.addEventListener('click',e=>{
+ if(busy)return
+ const a=e.target.closest('[data-action]')?.dataset.action
+ if(a==='cloud')cloudSetup()
+ if(a==='localSetup')localSetup()
+ if(a==='signin')signIn()
+})
+function picker(){
+ modal('Choose a model','<input type="search" id="filterModels" aria-label="Filter models" placeholder="Search models…" class="wide"><div class="stack modelRows">'+choices().map(([k,t,s])=>'<button class="between" data-action="engine:'+encodeURIComponent(k)+'"><span>'+esc(t)+'</span><small>'+(k===current()?'✓ ':'')+esc(s)+'</small></button>').join('')+'<p id="noMatches" hidden>No matches. Try another model name.</p></div><div class="between">'+btn('setup','Add AI','Plus','link')+btn('scan','Refresh','RefreshCw')+'</div>')
+ $('filterModels').oninput=e=>{
+ let found=0
+ for(let b of document.querySelectorAll('.modelRows button')){
+ b.hidden=!b.textContent.toLowerCase().includes(e.target.value.trim().toLowerCase());if(!b.hidden)found++
+ }
+ $('noMatches').hidden=!!found
+ }
+}
+
+
+let filmURL='',movieStop=false,voiceFile=null,voiceSeconds=0
+const guardian="My guardian angel quit this morning. I asked for a sign he was serious. He sent me his résumé. Under work experience, he put twenty-three years of keeping one idiot alive. Under references, he listed every driver who ever slammed on the brakes for me."
+function cuts(script,seconds){
+ let lines=[]
+ for(const sentence of script.trim().split(/(?<=[.!?,])\s+|\n+/)){
+  let line=''
+  for(const w of sentence.split(/\s+/)){
+   if(line&&(line.length+w.length>32||line.split(' ').length>=6)){lines.push(line);line=''}
+   line+=(line?' ':'')+w
+  }
+  if(line)lines.push(line)
+ }
+ const weights=lines.map(l=>Math.max(2,l.split(' ').length)+Number(/[.!?]$/.test(l))*.7)
+ const total=weights.reduce((a,b)=>a+b,0)
+ let t=0
+ return lines.map((l,i)=>{let start=t;t+=seconds*weights[i]/total;return {l,start,end:t}})
+}
+function srtFile(frames){
+ const stamp=t=>new Date(Math.round(t*1000)).toISOString().slice(11,23).replace('.',',')
+ return frames.map(({l,start,end},i)=>`${i+1}\n${stamp(start)} --> ${stamp(end)}\n${l}\n`).join('\n')
+}
+function drawFilm(canvas,frames,t,duration,theme){
+ const c=canvas.getContext('2d'),gold=theme==='Ember',ice=theme==='Ocean'
+ const light=gold?'#ffc37e':ice?'#8affeb':'#e5d9ff'
+ const g=c.createLinearGradient(0,0,0,1920)
+ g.addColorStop(0,'#070b20');g.addColorStop(.49,gold?'#b44e48':ice?'#197787':'#6751b5');g.addColorStop(.84,'#0b1022')
+ c.save();c.scale(canvas.width/1080,canvas.height/1920);c.fillStyle=g;c.fillRect(0,0,1080,1920)
+ const circle=(x,y,r)=>{c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+ c.fillStyle='#fff'
+ for(let i=1;i<165;i++){c.globalAlpha=.56+.36*Math.sin(t*2+i);circle((i*717.11+t*4)%1080,i*i*17%940,1+i%3*.5)}
+ c.globalAlpha=1
+ const x=540+32*Math.sin(t*.16),y=556+40*Math.cos(t*.17)
+ c.fillStyle=light;c.shadowColor=light;c.shadowBlur=canvas.width*.07;circle(x,y,212);c.shadowBlur=0
+ c.strokeStyle=light+'88';c.lineWidth=2
+ for(let i=0;i<3;i++){c.beginPath();c.ellipse(x,y,269+i*74,265+i*32,t*.08+i,0,Math.PI*2);c.stroke()}
+ for(let i=0;i<6;i++){
+  c.fillStyle=['#4a396d','#372f5b','#242546','#191a36','#10152d','#090e20'][i]
+  c.beginPath();c.moveTo(0,1920)
+  for(let k=0;k<=1090;k+=8){
+   let z=k+t*(i+1)*4
+   c.lineTo(k,790+i*101+Math.sin(z*.008+i)*83+Math.cos(z*.015+i*4)*38+Math.sin(z*.061+i)*7+144*Math.sin(k/1080*Math.PI))
+  }c.lineTo(1090,1920);c.fill()
+ }
+ const f=frames.find(v=>v.end>t)||frames.at(-1)
+ if(f){
+  const words=f.l.split(' '),lines=['']
+  for(let w of words){
+   if(lines.at(-1)&&lines.at(-1).length+w.length>15)lines.push('')
+   lines[lines.length-1]+=(lines.at(-1)?' ':'')+w
+  }
+  c.textAlign='center';c.font='900 86px Arial';c.shadowColor='#070b22';c.shadowBlur=20
+  lines.forEach((l,i)=>{c.fillStyle=i===lines.length-1?light:'white';c.fillText(l,520,1140+i*102-12*Math.min(1,(t-f.start)*7),865)})
+ }
+ c.restore()
+}
+function showPoster(){
+ const poster=$('poster')
+ if(!poster)return
+ const script=productionScript()||plan.drafts[0]||(plan.brief===exampleBrief?'My guardian angel quit.':plan.brief)||'Your next story'
+ drawFilm(poster,cuts(script,plan.seconds),0,plan.seconds,plan.theme)
+}
+function forgetMedia(){
+ if(filmURL)URL.revokeObjectURL(filmURL)
+ filmURL='';voiceFile=null;voiceSeconds=0
+}
+async function renderMovie(){
+ const script=productionScript()
+ if(!script.trim())return notify('Add your narration in the script step first.')
+ if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)return notify('Open this file in desktop Chrome or Edge to render.')
+ const seconds=voiceSeconds||plan.seconds,frames=cuts(script,seconds)
+ if(seconds>180||frames.length>seconds*2.5)return notify('Shorten your script or increase the duration for readable captions.')
+ const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1920
+ let ctx,src,stream,recorder,parts=[],timer
+ busy=true;movieStop=false
+ try{
+  if(voiceFile){
+   ctx=new AudioContext();await ctx.resume()
+   const dest=ctx.createMediaStreamDestination()
+   src=ctx.createBufferSource();src.buffer=await ctx.decodeAudioData(await voiceFile.arrayBuffer());src.connect(dest)
+   stream=canvas.captureStream(30);stream.addTrack(dest.stream.getAudioTracks()[0])
+  }else stream=canvas.captureStream(30)
+  recorder=new MediaRecorder(stream,{mimeType:'video/webm',videoBitsPerSecond:8000000})
+  let done=new Promise((resolve,reject)=>{recorder.onstop=resolve;recorder.onerror=reject})
+  recorder.ondataavailable=e=>{if(e.data.size)parts.push(e.data)}
+  drawFilm(canvas,frames,0,seconds,plan.theme)
+  recorder.start(500);src?.start()
+  let start=performance.now()
+  timer=setInterval(()=>{
+   let t=(performance.now()-start)/1000
+   if(movieStop||t>=seconds||document.hidden){if(document.hidden)movieStop=true;clearInterval(timer);if(recorder.state==='recording')recorder.stop();return}
+   drawFilm(canvas,frames,t,seconds,plan.theme)
+   if($('movieState'))$('movieState').textContent='Rendering '+Math.floor(t/seconds*100)+'% · Keep this tab visible'
+  },1000/30)
+  await done
+  if(movieStop)return notify('Render stopped. Keep this tab visible and retry.')
+  let blob=new Blob(parts,{type:'video/webm'})
+  if(!blob.size)throw Error()
+  if(filmURL)URL.revokeObjectURL(filmURL)
+  filmURL=URL.createObjectURL(blob)
+  finishStep(steps().findIndex(s=>s[0]==='Render'),`1080 × 1920 WebM · ${seconds.toFixed(1)} s · ${voiceFile?'Narrated':'Silent'}. Save the video before closing this tab.`,'Browser renderer')
+ }catch{notify('Render failed. Try desktop Chrome and a supported audio file.')}
+ finally{clearInterval(timer);stream?.getTracks().forEach(t=>t.stop());ctx?.close();busy=false;render()}
+}
+
+const plansKey='c4u.production.v1'
+const pipeline={
+ 'YouTube Short':[['Hook','Write one opening line that is clear in the first two seconds.'],['Script','Write only the spoken narration. Use the approved hook, short sentences and a strong ending. No labels or stage directions.','Claude'],['Storyboard','Write one original visual direction per caption group. Include camera movement.'],['Captions','Generate SRT subtitles from the script.'],['Render','Render the script over an animated landscape in this browser.'],['Upload copy','Write three short titles, a description, hashtags and comma-separated tags under 500 characters for a US audience.'],['Final review','Check the script, caption timing and upload copy. List specific issues and fixes. Do not claim to have watched the render.','ChatGPT']],
+ 'Software':[['Scope','Define users, inputs and testable acceptance criteria.'],['Architecture','Design components, data flow and error handling.','ChatGPT'],['Implementation','Write an implementation with filenames and setup instructions.','Claude'],['Tests','Write executable tests and edge cases. Never claim tests ran.'],['Release review','Review for bugs and produce a launch checklist.','ChatGPT']],
+ 'Research':[['Questions','Write three precise research questions.'],['Source notes','List sources to check. Mark unverified claims and never invent citations.'],['Analysis','Analyse supplied notes and explain limitations.','Claude'],['Report','Draft a report from the approved evidence.','ChatGPT'],['Fact check','Identify unsupported claims for human verification.']],
+ 'Writing':[['Angle','Pick an audience and a specific angle.'],['Outline','Build a clear outline.'],['Draft','Write the complete first draft.','Claude'],['Edit','Revise for clarity and consistency.','ChatGPT'],['Delivery','Write a title and short summary.']]
+}
+const modes={'Economy':'Local first. Suggest a manual handoff only if no free route works.','Balanced':'Reserve scriptwriting and review for selected assistants.','Maximum quality':'Recommend a specialist for every creative step.','Strictly free':'Use only local tools, verified free models or your own edits.'}
+const exampleBrief='A 20-second YouTube Short about my guardian angel quitting. Dark humor, one narrator, a quick punchline and a US audience.'
+function freshPlan(brief=exampleBrief,type='YouTube Short',mode='Economy',seconds=20){
+ return {id:uid(),brief,type,mode,seconds,theme:'Moonlight',items:[],index:0,memory:'',log:[],route:{},drafts:{}}
+}
+let plans=[],plan,sessionKey='',browserModels=[],balance=null,productionAbort,planError='',saveOK=true
+try{plans=JSON.parse(localStorage.getItem(plansKey)||'[]').filter(x=>Object.hasOwn(pipeline,x.type)&&x.items&&x.route&&x.drafts)}catch{}
+plan=plans[0]||freshPlan();if(!plans.length)plans.push(plan)
+function savePlan(){
+ try{localStorage.setItem(plansKey,JSON.stringify(plans));saveOK=true}catch{saveOK=false;notify('Storage full. Export your project before closing.')}
+}
+const steps=()=>pipeline[plan.type],productionScript=()=>plan.items[1]?.text||plan.drafts[1]||'',isVideo=()=>plan.type==='YouTube Short'
+const pb=(id,title,ico='',style='')=>btn('pm:'+id,title,ico,style)
+const allowance=()=>connected?status.free:balance
+function engines(i){
+ let locals=live?[...new Set([...running(),...installed()])].map(n=>'m:'+n):[]
+ if(nativeReady&&live)locals.push('native')
+ if(/Implementation|Tests/.test(steps()[i][0]))locals.sort((a,b)=>Number(/code/i.test(b))-Number(/code/i.test(a)))
+ if(live&&!policy.private&&allowance()?.remaining>0)locals.push('router',...(connected?status.cloudModels||[]:browserModels).map(n=>'or:'+n))
+ return locals
+}
+const portable=k=>['Claude','ChatGPT'].includes(k)
+const nameOf=k=>({native:'Browser AI',router:'OpenRouter Free',manual:'Write it yourself',tool:'On this device',starter:'Offline template',auto:'Automatic'}[k]||k.replace(/^(or:|m:)/,''))
+function routingFor(i){
+ let [title,_,expert]=steps()[i],free=engines(i),special=!policy.private&&plan.mode!=='Strictly free'
+ if(['Render','Captions'].includes(title))return 'tool'
+ let r=plan.route[i]
+ if(free.includes(r)||r==='manual'||(special&&portable(r)))return r
+ if(special&&(plan.mode==='Maximum quality'||(plan.mode==='Balanced'&&expert)))return expert||'ChatGPT'
+ if(free.length)return free[0]
+ if(isVideo()&&['Storyboard','Upload copy'].includes(title)||plan.brief===exampleBrief&&isVideo()&&['Hook','Script'].includes(title))return 'starter'
+ return special&&plan.mode==='Economy'?(expert||'ChatGPT'):'manual'
+}
+function taskPrompt(i){
+ const previous=steps().slice(0,i).map(([t],j)=>plan.items[j]?t+'\n'+plan.items[j].text:'').filter(Boolean).join('\n\n')
+ return [plan.type+' project',plan.brief,isVideo()?'Duration '+plan.seconds+' seconds. Target '+Math.round(plan.seconds*2.25)+' spoken words.':'',plan.memory?'Shared notes\n'+plan.memory:'',previous?'Approved work for reference\n'+previous:'','Current task\n'+steps()[i][1]].filter(Boolean).join('\n\n')
+}
+function offline(i){
+ const frames=cuts(productionScript(),voiceSeconds||plan.seconds)
+ switch(steps()[i][0]){
+ case 'Hook':return guardian.split('.')[0]+'.'
+ case 'Script':return (plan.items[0]?.text||guardian.split('.')[0]+'.')+guardian.slice(guardian.indexOf('.')+1)
+ case 'Storyboard':return frames.map((f,j)=>f.start.toFixed(1)+'s  '+['Wide shot of the moon','Move closer through the stars','Reveal the mountain ridge','Hold on the final line'][j===frames.length-1?3:j%3]+' — '+f.l).join('\n')
+ case 'Captions':return srtFile(frames)
+ case 'Upload copy':return (plan.items[0]?.text||plan.brief).slice(0,90)+'\n\n'+(productionScript()||plan.brief).slice(0,250)+'\n\n#Shorts #Storytelling'
+ }
+}
+function finishStep(i,text,source){
+ if(i<0||!text.trim())return
+ plan.items[i]={text:text.trim(),source,time:Date.now()}
+ plan.drafts[i]=text.trim()
+ plan.log.unshift(steps()[i][0]+' · '+source)
+ plan.index=Math.min(i+1,steps().length-1)
+ planError='';savePlan()
+}
+function reviseFrom(i){
+ for(let j=i+1;j<steps().length;j++)if(plan.items[j])delete plan.drafts[j]
+ plan.items.length=Math.min(plan.items.length,i)
+ if(i<=4&&filmURL){URL.revokeObjectURL(filmURL);filmURL=''}
+ savePlan()
+}
+function browserSetup(){
+ return '<p>Use a free-tier OpenRouter API key for Production. It stays in this tab until you disconnect or reload. Chat and Council require the Windows companion for cloud access.</p>'+
+ (sessionKey?pb('disconnect','Disconnect','LockKeyhole'):'<label>OpenRouter key<input id="directKey" class="wide" autocomplete="off" type="password" placeholder="sk-or-…"></label><p><a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">Open key settings ↗</a></p>'+pb('key','Verify free allowance','ShieldCheck','primary'))+'<p role="status" id="keyMsg"></p>'
+}
+async function cloudRequest(path,key,body,signal){
+ const res=await fetch('https://openrouter.ai/api/v1/'+path,{method:body?'POST':'GET',redirect:'error',credentials:'omit',cache:'no-store',signal:signal||AbortSignal.timeout(15000),headers:{...(key?{Authorization:'Bearer '+key}:{}),...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined})
+ if(!res.ok)throw Error('Provider returned '+res.status)
+ return res.json()
+}
+async function checkFree(key){
+ let {data:d}=await cloudRequest('key',key)
+ let q=d.free_model_daily_requests
+ if(!key||d.is_free_tier!==true||!q||![q.remaining,q.used,q.limit].every(n=>Number.isInteger(n)&&n>=0)||q.remaining+q.used!==q.limit)throw Error()
+ return q
+}
+async function linkBrowser(){
+ let key=$('directKey').value.trim(),msg=$('keyMsg');$('directKey').value=''
+ msg.textContent='Checking free allowance…'
+ try{
+ const q=await checkFree(key)
+ let list=[]
+ try{list=(await cloudRequest('models')).data.filter(m=>/^[\w.-]+\/[\w.-]+:free$/.test(m.id)&&m.architecture?.output_modalities?.includes('text')&&[m.pricing?.prompt,m.pricing?.completion,m.pricing?.request??'0'].every(x=>/^0(\.0+)?$/.test(String(x)))).map(m=>m.id)}catch{}
+ if(!msg.isConnected||!$('modal').open)return
+ browserModels=list;sessionKey=key;balance=q;close();render();notify('Free account verified')
+ }catch{msg.textContent='Could not verify free access. Check the key or try OpenRouter.cmd in the Windows package.'}
+}
+async function generateText(k,text,signal){
+ if(k==='native'){
+  const model=await LanguageModel.create({signal})
+  try{return await model.prompt(text,{signal})}finally{model.destroy()}
+ }
+ const remote=cloudKey(k)
+ if(remote&&policy.private)throw Error()
+ if(!connected&&remote){
+  const key=sessionKey
+  balance=null
+  balance=await checkFree(key)
+  if(!balance.remaining||signal.aborted||key!==sessionKey||policy.private)throw Error()
+  const model=k==='router'?'openrouter/free':k.slice(3)
+  if(model!=='openrouter/free'&&!browserModels.includes(model))throw Error()
+  balance.remaining--
+  const res=await cloudRequest('chat/completions',key,{model,messages:[{role:'user',content:text}],max_tokens:1200},signal)
+  return res.choices[0].message.content
+ }
+ if(!connected)throw Error()
+ let out=''
+ await readFeed('stream',{target:remote?'router':'local',model:k.slice(2),cloudModel:k.startsWith('or:')?k.slice(3):'',text,approve:remote,private:policy.private},p=>out+=p.text,signal)
+ return out
+}
+let reviewRequest=null
+async function runTask(route,approved=false,skip=[]){
+ const i=plan.index,text=taskPrompt(i)
+ if(busy||!live||!engines(i).includes(route))return notify('Refresh your connections and choose a model.')
+ if(text.length>24000)return notify('Shorten the project notes or earlier results to fit 24,000 characters.')
+ if(cloudKey(route)&&!approved){
+  reviewRequest={route,text,i,id:plan.id,skip}
+  return modal('Send one free request?',`<p>${esc(nameOf(route))} will receive this exact text, including earlier work.</p><pre>${esc(text)}</pre>${pb('approve','Send once','ArrowUpRight','primary')}`)
+ }
+ busy=true;productionAbort=new AbortController();planError='';render()
+ let next=''
+ try{
+  const result=await generateText(route,text,productionAbort.signal)
+  if(!result?.trim()||productionAbort.signal.aborted)throw Error()
+  plan.drafts[i]=result.trim();plan.log.unshift('Draft · '+nameOf(route));savePlan()
+  record(cloudKey(route)?'router':route==='native'?'browser':'local','Production draft',true)
+ }catch{
+  skip.push(route)
+  if(!productionAbort.signal.aborted){
+   next=engines(i).find(k=>!skip.includes(k)&&!cloudKey(k))||engines(i).find(k=>!skip.includes(k)&&cloudKey(k))||''
+   planError=nameOf(route)+' unavailable. '+(next?'Next option — '+nameOf(next):'No other free model available. Keep editing or choose a manual handoff.')
+   plan.log.unshift(planError);savePlan()
+  }
+ }finally{busy=false;productionAbort=null;render()}
+ if(next)return runTask(next,false,skip)
+ if(connected&&cloudKey(route))await sync(true)
+}
+
+
+function productionPage(){
+ if(!live)return '<h1>Production</h1><p>Exit the chat demo to work on real projects.</p>'+btn('mode:real','Exit demo')
+ const i=plan.index,[title,desc]=steps()[i],route=routingFor(i),draft=plan.drafts[i]||'',done=plan.items.filter(Boolean).length
+ const handoff=portable(route),movie=title==='Render',captions=title==='Captions'
+ const routes={auto:'Auto · '+nameOf(automatic(i)),...Object.fromEntries(engines(i).map(k=>[k,nameOf(k)])),...(!policy.private&&plan.mode!=='Strictly free'?{Claude:'Claude · manual',ChatGPT:'ChatGPT · manual'}:{}),manual:'Write it yourself'}
+ const count=steps().filter((s,j)=>!plan.items[j]&&portable(routingFor(j))).length
+ return `<div class="prod">
+ <div class="pbar"><h1>Production</h1><div class="group">${pb('list','Projects','Folder')}${pb('export','Export','Download')}${pb('new','New project','Plus','primary')}</div></div>
+ <div class="projectHero">
+ <div class="brief"><div class="eyeline">${esc(plan.type)} ${isVideo()?' · '+plan.seconds+' SEC · 9:16':''}</div>
+ <h2>${esc(plan.brief.slice(0,180))}${plan.brief.length>180?'…':''}</h2>
+ <div class="group">${busy?pb('stop','Stop','CirclePause'):pb('batch','Prepare drafts','Sparkle','primary')}${pb('notes','Brief & memory','SlidersHorizontal')}<select id="pmMode" aria-label="Production mode">${options(Object.fromEntries(Object.keys(modes).map(k=>[k,k])),plan.mode)}</select></div>
+ <p>${modes[plan.mode]}</p></div>
+ <div class="preview">${isVideo()?(filmURL?`<video src="${filmURL}" controls playsinline></video>`:'<canvas width="324" height="576" id="poster"></canvas>'):icon('Layers',72)}</div></div>
+ <div class="pstats"><div><strong>${done} / ${steps().length}</strong> finished</div><div><strong>${count}</strong> manual AI handoff${count===1?"":"s"} left</div><div>${policy.private?'Device only':allowance()?esc(allowance().remaining)+' free requests left':engines(i).length+' available model'+(engines(i).length===1?'':'s')} ${pb('connect',connected?'Add AI':sessionKey?'Manage':'Connect AI','Plus','link')}</div></div>
+ <div class="pgrid"><section class="road"><div class="pbar"><h3>Timeline</h3>${pb('log','Activity','','link')}</div>
+ <progress value="${done}" max="${steps().length}"></progress>
+ ${steps().map(([n],j)=>`<button data-action="pm:step:${j}" class="step ${j===i?'selected':''}"><span class="num ${plan.items[j]?'check':''}">${plan.items[j]?'✓':String(j+1).padStart(2,'0')}</span><span>${n}<small>${esc(plan.items[j]?.source||nameOf(routingFor(j)))}</small></span>${icon('ChevronRight',14)}</button>`).join('')}
+ </section><section class="editor">
+ <div class="eyeline">STEP ${i+1} / ${steps().length} · ${plan.items[i]?'FINISHED':draft?'DRAFT':'READY'}</div>
+ <h2>${title}</h2><p>${esc(desc)}</p>
+ ${planError?'<p class="warn">'+esc(planError)+'</p>':''}
+ ${movie?movieControls():`
+ <div class="group">${captions?'':`<select aria-label="Task route" id="pmRoute">${options(routes,plan.route[i]||'auto')}</select>`}
+ ${busy?pb('stop','Stop','CirclePause'):captions||route==='starter'?pb('draft',captions?'Generate SRT':'Use template','Sparkle'):handoff?pb('handoff','Prepare for '+route,'ArrowUpRight'):route==='manual'?'':pb('run','Generate draft','Sparkle','primary')}
+ ${pb('prompt','View prompt','FileText','link')}</div>
+ ${handoff?'<p>Copy the prompt and paste the response below. Your subscription stays under your control.</p>':''}
+ <textarea id="pmResult" aria-label="Step result" maxlength="40000" placeholder="Write or paste your result here. Only approved work goes into the next step.">${esc(draft)}</textarea>
+ <div class="pbar"><small id="pmWords">${wordInfo(draft)}</small><div class="group">${captions?pb('srt','Save SRT','Download'):pb('copy','Copy','Copy','link')}${pb('finish',i===steps().length-1?'Approve review':'Approve & continue','ArrowRight','primary')}</div></div>`}
+ ${filmURL?`<p><a class="saveFilm" download="Connect-Short.webm" href="${filmURL}">Download video · WebM ↓</a></p>`:''}
+ </section></div><footer>${saveOK?'Projects save in this browser. Export a backup before switching devices.':'Storage unavailable. Export a backup now.'} · ${pb('import','Import project','Folder','link')}<input type="file" id="pmImport" accept=".json" hidden></footer></div>`
+}
+function automatic(i){
+ const old=plan.route[i];delete plan.route[i];let r=routingFor(i);if(old)plan.route[i]=old;return r
+}
+function wordInfo(s){
+ const n=s.trim()?s.trim().split(/\s+/).length:0
+ return n+' words'+(isVideo()&&plan.index===1?' · ~'+Math.round(n/2.25)+'s spoken':'')
+}
+function movieControls(){
+ return `<p>Animated text over a moving landscape. Captions follow the script using estimated timings. Storyboard notes are for external editors.</p>
+ <div class="group"><select id="pmTheme" aria-label="Landscape palette">${options({Moonlight:'Moonlight',Ember:'Ember',Ocean:'Ocean'},plan.theme)}</select>${pb('audio','Add narration','Plus')}<input id="voice" type="file" accept="audio/*" hidden></div>
+ <p>${voiceFile?esc(voiceFile.name)+' · '+voiceSeconds.toFixed(1)+' s '+pb('mute','Remove','','link'):'Silent until you add a voice recording.'}</p>
+ <p id="movieState" role="status">1080 × 1920 · WebM · 30 fps target</p>
+ ${busy?pb('stop','Cancel render','CirclePause'):pb('movie','Render video','ArrowRight','primary')} ${pb('srt','Save timed SRT','Download','link')}`
+}
+function activatePlan(p){
+ forgetMedia();plan=p;planError='';plans=[p,...plans.filter(a=>a!==p)];savePlan();close();render()
+}
+function planForm(edit){
+ modal(edit?'Brief & memory':'New project',`<div class="stack">
+ <label>What are we making?<textarea id="pmBrief" maxlength="3000" placeholder="Describe the result, audience and tone.">${edit?esc(plan.brief):''}</textarea></label>
+ <select id="pmType" aria-label="Project type" ${edit?'disabled':''}>${options({Auto:'Detect project type',...Object.fromEntries(Object.keys(pipeline).map(k=>[k,k]))},edit?plan.type:'Auto')}</select>
+ <label>Video duration in seconds <input type="number" id="pmSeconds" min="3" max="180" value="${edit?plan.seconds:20}"></label>
+ <label>Shared notes<textarea id="pmNotes" maxlength="4000" placeholder="Style guide, source notes, preferences…">${edit?esc(plan.memory):''}</textarea></label>
+ <small>Shared notes are included in every task prompt. Changing the brief keeps existing work for review.</small>
+ ${pb(edit?'update':'create',edit?'Save changes':'Build timeline','ArrowRight','primary')}</div>`)
+}
+function detect(b){
+ return /shorts?|youtube|video|reel|tiktok/i.test(b)?'YouTube Short':/\b(app|website|code|software|python|api)\b/i.test(b)?'Software':/research|study|investigate/i.test(b)?'Research':'Writing'
+}
+function bundle(){
+ return steps().map(([n],j)=>'## '+n+'\n\n'+(plan.items[j]?.text||('Draft\n'+(plan.drafts[j]||'Pending')))).join('\n\n')
+}
+function saveOutput(i,body,source){
+ if(!body.trim())return notify('Add a result first.')
+ if(plan.items[i]?.text!==body.trim()&&plan.items.slice(i+1).some(Boolean)){
+  if(!confirm('This change clears later approved results. Continue?'))return
+  reviseFrom(i)
+ }
+ finishStep(i,body,source);render()
+}
+document.addEventListener('click',async e=>{
+ let [scope,a,arg]=e.target.closest('[data-action]')?.dataset.action?.split(':')||[]
+ if(scope!=='pm')return
+ if(a==='stop'){productionAbort?.abort();movieStop=true;return}
+ if(busy)return
+ const i=plan.index,route=routingFor(i),text=plan.drafts[i]||'',prompt=taskPrompt(i)
+ switch(a){
+ case 'batch':return planBatch()
+ case 'batchGo':return doBatch()
+ case 'remove':if(confirm('Delete this production and its saved drafts?')){plans=plans.filter(p=>p!==plan);activatePlan(plans[0]||freshPlan())}return
+ case 'new':return planForm(false)
+ case 'notes':return planForm(true)
+ case 'create':case 'update':{
+ const b=$('pmBrief').value.trim(),type=$('pmType').value,seconds=Number($('pmSeconds').value)
+ if(!b||!Number.isFinite(seconds)||seconds<3||seconds>180)return notify('Add a brief and choose 3–180 seconds.')
+ const p=a==='update'?plan:freshPlan(b,type==='Auto'?detect(b):type,plan.mode,seconds)
+ const match=b.match(/\b(\d{1,3})[ -]?(?:s|sec|seconds?)\b/i)
+ p.brief=b;p.memory=$('pmNotes').value;p.seconds=a==='create'&&seconds===20&&match?Math.max(3,Math.min(180,+match[1])):seconds
+ if(a==='update'){close();savePlan();render();return}
+ return activatePlan(p)}
+ case 'list':return modal('Productions','<div class="stack">'+plans.map((p,j)=>pb('open:'+j,esc(p.brief.slice(0,65)),'Folder')).join('')+pb('new','New project','Plus')+pb('remove','Delete current production','Trash2','link')+'</div>')
+ case 'open':return activatePlan(plans[+arg])
+ case 'connect':return connected?setup():cloudSetup()
+ case 'key':return linkBrowser()
+ case 'disconnect':sessionKey='';balance=null;browserModels=[];close();break
+ case 'step':plan.index=+arg;planError='';break
+ case 'draft':if(text&&!confirm('Replace the current draft?'))return
+ plan.drafts[i]=offline(i)||'';if(!plan.drafts[i])notify('Add a script first.');break
+ case 'copy':return copy(text)
+ case 'finish':return saveOutput(i,text,plan.items[i]?.text===text?plan.items[i].source:'Approved edit')
+ case 'run':if(text&&!confirm('Replace this draft after generation?'))return
+ return runTask(route)
+ case 'approve':{
+ const r=reviewRequest;reviewRequest=null;close()
+ if(r&&r.id===plan.id&&i===r.i&&prompt===r.text)return runTask(r.route,true,r.skip)
+ return notify('The project changed. Review the prompt again.')}
+ case 'prompt':case 'handoff':return modal('Task prompt',`<pre>${esc(prompt)}</pre><div class="group">${pb('copyPrompt','Copy prompt','Copy','primary')}${a==='handoff'&&portable(route)&&!policy.private?`<a href="${route==='Claude'?'https://claude.ai/new':'https://chatgpt.com/'}" target="_blank" rel="noopener noreferrer">Open ${route} ↗</a>`:''}</div>`)
+ case 'copyPrompt':return copy(prompt)
+ case 'movie':return renderMovie()
+ case 'audio':return $('voice').click()
+ case 'mute':voiceFile=null;voiceSeconds=0;break
+ case 'srt':{
+ const s=i===3&&text?text:srtFile(cuts(productionScript(),voiceSeconds||plan.seconds))
+ return s?file('Captions.srt',s,'text/plain'):notify('Add a script first.')}
+ case 'log':return modal('Production activity','<pre>'+esc(plan.log.join('\n')||'No activity yet.')+'</pre>')
+ case 'export':return modal('Export production','<p>Save the brief, shared notes, drafts and approved results. Download your video separately. Audio files and keys stay out of project backups.</p><div class="stack">'+pb('md','Production document','FileText')+pb('json','Editable project','Download')+(isVideo()?pb('srt','Script captions','Download'):'')+'</div>')
+ case 'md':return file('Production.md','# '+plan.type+'\n\n'+plan.brief+'\n\n'+plan.memory+'\n\n'+bundle(),'text/markdown')
+ case 'json':return file('Production.json',JSON.stringify(plan,null,2),'application/json')
+ case 'import':return $('pmImport').click()
+ default:return
+ }
+ savePlan();render()
+})
+document.addEventListener('input',e=>{
+ if(e.target.id==='pmResult'){plan.drafts[plan.index]=e.target.value;$('pmWords').textContent=wordInfo(e.target.value);savePlan();showPoster()}
+})
+document.addEventListener('change',async e=>{
+ let t=e.target,v=t.value
+ if(!t.id.startsWith('pm')&&t.id!=='voice')return
+ if(busy){render();return}
+ if(t.id==='pmMode'){plan.mode=v;plan.route={}}
+ else if(t.id==='pmRoute')plan.route[plan.index]=v
+ else if(t.id==='pmTheme')plan.theme=v
+ else if(t.id==='voice'&&t.files.length){
+ const f=t.files[0],p=plan,url=URL.createObjectURL(f),audio=new Audio(url)
+ audio.onloadedmetadata=()=>{URL.revokeObjectURL(url);if(plan!==p)return;if(!Number.isFinite(audio.duration)||audio.duration<1||audio.duration>180)return notify('Choose a recording between 1 and 180 seconds.');voiceFile=f;voiceSeconds=audio.duration;render()}
+ audio.onerror=()=>{URL.revokeObjectURL(url);notify('Unsupported audio. Try MP3 or WAV.')};return
+ }else if(t.id==='pmImport'&&t.files.length){
+ try{
+ if(t.files[0].size>2000000)throw Error()
+ const src=JSON.parse(await t.files[0].text())
+ if(!Object.hasOwn(pipeline,src.type)||!Object.hasOwn(modes,src.mode)||typeof src.brief!=='string')throw Error()
+ const p=freshPlan(src.brief.slice(0,3000),src.type,src.mode,Math.min(180,Math.max(3,+src.seconds||20)))
+ p.memory=String(src.memory||'').slice(0,4000)
+ if(['Moonlight','Ocean','Ember'].includes(src.theme))p.theme=src.theme
+ pipeline[p.type].forEach((_,j)=>{
+ if(typeof src.drafts?.[j]==='string')p.drafts[j]=src.drafts[j].slice(0,40000)
+ if(typeof src.items?.[j]?.text==='string')p.items[j]={text:src.items[j].text.slice(0,40000),source:'Imported'}
+ })
+ p.index=pipeline[p.type].findIndex((_,j)=>!p.items[j]);if(p.index<0)p.index=0
+ return activatePlan(p)
+ }catch{return notify('Choose a valid Connect production JSON file.')}
+ }else return
+ savePlan();render()
+})
+
+
+let draftPack=null
+function planBatch(){
+ const ids=steps().map((s,i)=>i).filter(i=>!plan.items[i]&&!plan.drafts[i]&&!portable(routingFor(i))&&steps()[i][0]!=='Render')
+ const tasks=ids.filter(i=>!['Captions'].includes(steps()[i][0])&&routingFor(i)!=='manual')
+ const k=tasks.length?routingFor(tasks[0]):null
+ const targets=tasks.filter(i=>routingFor(i)===k)
+ if(!targets.length)return notify('No empty automatic steps. Choose a model or complete the next handoff.')
+ const message=[plan.type,plan.brief,plan.memory,isVideo()?'Length '+plan.seconds+' seconds. Use about '+Math.round(plan.seconds*2.25)+' spoken words.':'',bundle(),'Produce a coherent draft for these steps. Return only a JSON object whose keys are exactly the titles below and whose values are plain strings. No Markdown fences.',...targets.map(i=>steps()[i][0]+' — '+steps()[i][1])].filter(Boolean).join('\n\n')
+ if(k!=='starter'&&message.length>24000)return notify('Shorten project context or generate one step at a time.')
+ draftPack={id:plan.id,k,message,targets}
+ modal('Prepare production drafts',`<p>${esc(nameOf(k))} · ${esc(targets.map(i=>steps()[i][0]).join(', '))}</p><p>Existing work is preserved. Review each draft before approving it. Manual handoffs and video rendering stay separate.</p>${k==='starter'?'<p>Uses the built-in example and local templates. No AI request.</p>':`<p>${cloudKey(k)?'One free cloud request. Review all text below.':'Runs on this device.'}</p><pre>${esc(message)}</pre>`}${pb('batchGo',cloudKey(k)?'Send once':'Prepare drafts','Sparkle','primary')}`)
+}
+async function doBatch(){
+ const p=draftPack;draftPack=null;close()
+ if(!p||p.id!==plan.id||!live||busy)return
+ const {k,message,targets}=p
+ if(k!=='starter'&&!engines(targets[0]).includes(k))return notify('Route unavailable. Refresh models.')
+ busy=true;productionAbort=new AbortController();render()
+ try{
+ let data={}
+ if(k!=='starter'){
+ const raw=await generateText(k,message,productionAbort.signal)
+ if(productionAbort.signal.aborted)throw Error()
+ try{data=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1))}
+ catch{modal('Review unstructured response','<p>The model did not separate the steps. Copy useful text into the editor.</p><textarea readonly>'+esc(raw)+'</textarea>');return}
+ }
+ let added=0
+ for(let i of targets){
+ const value=k==='starter'?offline(i):data[steps()[i][0]]
+ if(typeof value==='string'&&value.trim()&&!plan.drafts[i]&&!plan.items[i]){plan.drafts[i]=value.trim();added++}
+ }
+ if(!added)throw Error()
+ if(isVideo()&&productionScript()&&!plan.drafts[3]&&!plan.items[3])plan.drafts[3]=offline(3)
+ plan.index=targets.find(i=>plan.drafts[i])??plan.index
+ plan.log.unshift('Draft package · '+nameOf(k));planError='';savePlan()
+ }catch{planError='Draft preparation stopped. Your saved work is unchanged. Try a single step.'}
+ finally{busy=false;productionAbort=null;render();if(connected&&cloudKey(k))await sync(true)}
+}
+
+
+function summarise(s){
+ let rows=s.trim().match(/[^.!?\n]+[.!?]*|[^\n]+$/g)||[s.trim()]
+ rows=rows.map(line=>line.trim()).filter(Boolean)
+ let terms=rows.map(line=>line.toLowerCase().match(/[\p{L}\d]{4,}/gu)||[])
+ let freq=new Map()
+ for(let words of terms)for(let w of new Set(words))freq.set(w,(freq.get(w)||0)+1)
+ return rows.map((s,i)=>({s,i,score:[...new Set(terms[i])].reduce((v,w)=>v+freq.get(w),0)/Math.sqrt(terms[i].length||1)})).sort((a,b)=>b.score-a.score).slice(0,3).sort((a,b)=>a.i-b.i).map(x=>x.s).join('\n\n')
+}
+function options(obj,value){return Object.entries(obj).map(([k,v])=>'<option value="'+esc(k)+'" '+(k===String(value)?'selected':'')+'>'+esc(v)+'</option>').join('')}
+function toggle(key,title,note,value){return '<label class="item"><span><b>'+title+'</b><p>'+note+'</p></span><input class="switch" id="'+key+'" type="checkbox" '+(value?'checked':'')+'></label>'}
+function routing(){
+ return heading('Routing rules','Every route stays inside the free-only policy.')+
+ '<div class="two"><div class="box"><h2>Controls</h2>'+toggle('private','Private mode','Only the browser and local models can run.',policy.private)+
+ (live?toggle('preferLocal','Local first','Prefer installed models when a cloud connection is also available.',policy.preferLocal):toggle('available','Simulate a local model','Allow an offline fallback when free quotas run out.',limit.local))+
+ '<div class="item"><div><b>Premium access</b><p>Paid models are always excluded.</p></div>'+pill(icon('LockKeyhole',13)+'Reserved')+'</div>'+
+ (!live?'<div class="divider"></div><div class="group">'+btn('empty','Exhaust cloud limits')+btn('renew','Refresh token window')+btn('reset','Reset sample')+'</div>':'')+'</div><div class="box"><h2>Decision preview</h2><p>'+esc(mode==='summary'?'Browser summary':mode==='local'?'Local request':mode==='router'?'Free cloud request':'Automatic request')+'</p><div class="row">'+(route()?badge(provider(route())):icon('CirclePause'))+'<h2>'+routeName(route())+'</h2></div><div class="divider"></div><p>'+(live?'Auto uses model names to prioritise local coding and maths specialists for matching tasks. Other tasks prefer running models. Cloud prompts require explicit approval. Unknown quota, paid accounts and empty balances stop cloud inference.':'Demo code tasks prefer Groq when tokens allow. Other tasks try OpenRouter first. Unverified providers are skipped.')+'</p><p>When no eligible route exists, the task pauses. You can still run a browser summary.</p>'+btn('nav:Chat','Open chat','MessageSquare','primary')+'</div></div>'
+}
+function developers(){
+ return heading('Developers','Use the same workspace from a terminal or an MCP client.')+'<div class="stack"><div class="box"><h2>Local companion</h2><p>Extract the Connect package and run Start.cmd on Windows, or run the commands below from its directory with Python 3.11+. The local service binds to this PC. Keep keys out of the public site.</p><pre>python connect.py serve\npython connect.py status\npython connect.py summary &lt; notes.txt\npython connect.py ask "Write a short introduction"</pre><p>The ask command only uses a local model. For optional OpenRouter access launch Start.cmd and choose Add AI.</p></div><div class="box"><h2>MCP · Standard input and output</h2><p>Use this configuration in a compatible desktop client. Replace the example path with the full path to connect.py. Only status and local text extraction are exposed.</p><pre id="mcp">'+esc(JSON.stringify({mcpServers:{convertor4u:{command:'python',args:['C:/Connect/connect.py','mcp']}}},null,2))+'</pre>'+btn('mcp','Copy configuration','Copy')+'</div></div>'
+}
+function page(){
+ if(view==='Studio')return productionPage()
+ if(['Chat','Overview','Models'].includes(view))return workspace()
+ if(view==='Providers')return simpleLimits()
+ if(view==='Settings')return prefsPage()
+ switch(view){
+ case 'Usage':return heading('Usage',live?'Session metadata only. Prompts are excluded.':'Illustrative events. No live balance is implied.',btn('export','Export JSON','Download'))+'<div class="stack">'+graph()+'<div class="box"><div class="between"><h2>Latest 30 requests</h2>'+btn('history','Clear activity','Trash2','link')+'</div>'+recent(30)+'</div></div>'
+ case 'Routing':return routing()
+ case 'Developers':return developers()
+ }
+}
+const modeName=()=>live?(connected?'Local app':'Browser mode'):'Demo mode'
+function render(){ensureEngine();events=live?history:demoEvents;sidebar();document.body.classList.toggle('producing',view==='Studio');$('main').innerHTML=page();ribbon();chart();if(view==='Studio')showPoster();if($('prompt'))$('prompt').disabled=busy}
+function go(name){close();view=name;location.hash=name;document.body.classList.remove('expand');$('veil').hidden=true;render();window.scrollTo(0,0)}
+function clock(){return new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
+async function api(endpoint,body={}){
+ let res=await fetch('/api/'+endpoint,{method:'POST',headers:{'Content-Type':'application/json','X-Connect':window.C4U_TOKEN},body:JSON.stringify(body)})
+ let data=await res.json();if(!res.ok)throw Error(data.error||'Service unavailable');return data
+}
+async function sync(silent=false){
+ if(!live){if(!silent)notify('Sample data only. Reset limits in Routing rules.');return}
+ if(!connected){if(!silent)notify('Launch the companion to detect models.');return}
+ try{status=await api('status');lastSync=clock();if(!status.models.includes(selectedModel)&&mode!=='local')selectedModel=status.models[0]||'';if(!silent)notify('Connections checked')}
+ catch{status={};notify('Companion unavailable. Restart the local app.')}
+ render()
+}
+function record(key,title,ok){events.unshift({key,title,ok,time:Date.now()});if(live&&history.length>500)history.pop()}
+function file(name,text,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+async function copy(text){if(!text)return notify('No result to copy yet.');try{await navigator.clipboard.writeText(text);notify('Copied')}catch{modal('Copy text','<textarea readonly>'+esc(text)+'</textarea>');$('modal').querySelector('textarea').select()}}
+document.addEventListener('click',e=>{
+ let action=e.target.closest('[data-action]')?.dataset.action;if(!action)return
+ let [a,x]=action.split(':');if(a==='stop')return
+ if(busy&&!['close','menu'].includes(a))return notify('Wait for the current request to finish.')
+ switch(a){
+ case 'menu':$('veil').hidden=!document.body.classList.toggle('expand');break
+ case 'nav':go(x);break
+ case 'close':close();break
+ case 'connect':setup();break
+ case 'provider':if(live&&x==='router')cloudSetup();else panel(provider(x));break
+ case 'switch':modal('Workspace mode','<p>Demo mode uses fictional activity. Live tools keep their own session history.</p><div class="stack">'+btn('mode:demo','Demo mode · simulate quotas','FlaskConical')+btn('mode:real',connected?'Local app · check connections':'Browser mode · offline tools','Monitor','primary')+'</div>');break
+ case 'mode':project='';temp=false;resetThread();live=x==='real';mode='auto';reply=lastRoute=promptText='';go('Overview');if(live)discover();break
+ case 'info':modal('About Connect','<p>Connect by Convertor4U is a personal workspace for managing AI access. '+(live?'Only connected tools can run.':'The dashboard shows invented data. Browser summaries are real even in the demo.')+'</p><p>Use the Python companion for live Ollama and OpenRouter Free. Groq and Gemini support manual snapshots. ChatGPT Plus stays separate.</p>'+btn('nav:Developers','Setup guide','Terminal'));break
+ case 'sync':close();sync();break
+ case 'choose':selectedModel=decodeURIComponent(x);mode='local';go('Chat');break
+ case 'reset':limit=fake();render();notify('Example limits reset');break
+ case 'empty':limit.router=limit.groq=limit.gemini=limit.tokens=0;render();break
+ case 'renew':limit.tokens=6000;render();notify('Token window refreshed. Daily caps unchanged.');break
+ case 'summary':mode='summary';reply=lastRoute='';go('Chat');break
+ case 'example':promptText=mode==='summary'?example:'Suggest three ways to make a website easier to navigate.';render();break
+ case 'clear':attachments=[];reply=lastRoute=promptText='';render();break
+ case 'copy':copy(reply);break
+ case 'mcp':copy($('mcp').textContent);break
+ case 'textfile':file('Connect-result.txt',reply,'text/plain');break
+ case 'send':send();break
+ 
+ case 'export':file('Connect-activity.json',JSON.stringify({mode:modeName(),events},null,2),'application/json');break
+ case 'history':events.length=0;render();break
+ case 'forget':if(confirm('Clear drafts, results, manual snapshots and activity from this tab?')){history=[];demoEvents=[];manual={};resetThread();promptText=reply=lastRoute='';limit=fake();render();notify('Session cleared')}break
+ }
+})
+document.addEventListener('input',e=>{
+ if(e.target.id==='prompt'){promptText=e.target.value;if(live&&mode==='auto'&&!council.length&&$('autoHint'))$('autoHint').textContent=resolveModel()==='router'?'Cloud · Approval required':modelLabel(resolveModel())+' · Local';$('len').textContent=promptText.length+' / 24,000'}
+ if(e.target.id==='search'){search=e.target.value;render();$('search').focus();$('search').setSelectionRange(search.length,search.length)}
+})
+document.addEventListener('change',e=>{
+ let id=e.target.id,v=e.target.value
+ if(id==='mode'){mode=v;reply=lastRoute=''}
+ else if(id==='task')task=v
+ else if(id==='period')period=+v
+ else if(id==='model')selectedModel=v
+ else if(id==='available')limit.local=e.target.checked
+ else if(id==='private'||id==='preferLocal')policy[id]=e.target.checked
+ else return
+ render()
+})
+function fromHash(){let k=location.hash.slice(1);if(Object.hasOwn(nav,k)&&k!==view){view=k;render()}}
+window.onhashchange=fromHash;let resizeTimer
+window.onresize=()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{ribbon();chart()},100)}
+selectEngine(prefs.engine);fromHash();render();discover().then(()=>{
+ if(connected&&location.hash==='#openrouter'){
+  window.history.replaceState(null,'','/')
+  cloudSetup()
+ }
+})
+
+
+</script></body></html>

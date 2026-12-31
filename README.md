@@ -1,33 +1,41 @@
-# Connect Studio · Convertor4U
+# Convertor4U · Connect Studio
 
-[Launch Connect Studio](https://convertor4u.com/connect/) · [Product overview](https://convertor4u.com/) · [Windows companion](StudioConnect/README.md)
+[Open workspace](https://convertor4u.com/connect/) · [Project guide](https://convertor4u.com/guide/) · [Local companion](StudioConnect/README.md)
 
-Connect Studio turns a brief into a sequence of editable drafts. Plan a Short, approve the narration, add a recording, and render a captioned vertical video in the browser. Writing, research and software projects have their own timelines.
+Connect Studio helps you work across AI assistants without rewriting the same brief. Start a writing, research or software project, choose a tool for each task and carry approved answers into the next prompt.
 
-## Try the sample
+## Example workflow
 
-1. Open **Production** and select **Prepare drafts** on the sample project.
-2. Review the hook, script and storyboard. Edit the captions and save them as an SRT file.
-3. Select **Render** and optionally attach narration. Keep the tab visible until recording finishes.
-4. Download the 1080 × 1920 WebM. Export the editable project as JSON to move it between browsers.
+Suppose you’re comparing two database options for a web application.
 
-The renderer pairs animated landscapes with captions timed from the script. Custom SRT edits are exported separately. The sample works without an AI account.
+1. Choose **Research** and enter the requirements, constraints and sources you want to check.
+2. Review the questions in the first step. Write your own response or use an available model.
+3. Approve the result. Open **View prompt** on the next step to see how the approved material fits into the new task.
+4. Export the project as JSON to continue in another browser.
 
-## How it works
+## Model selection and privacy
+
+**Economy** prioritises available local and free models. **Strictly free** also removes manual assistant suggestions. You can edit every step yourself.
+
+- The optional Windows companion supports local inference through Ollama.
+- OpenRouter checks account eligibility and remaining free requests. Review the prompt before sending it.
+- ChatGPT and Claude work through manual copy and paste. Connect Studio cannot access subscriptions or read conversations on those sites.
+
+Drafts and approvals stay in browser storage. Export a backup before clearing site data. Keep credentials out of project notes and source files.
+
+## Architecture
 
 | Component | Responsibility |
 | --- | --- |
-| [StudioConnect/web](StudioConnect/web) | Project timelines, draft review, model selection and browser rendering |
-| [StudioConnect/connect.py](StudioConnect/connect.py) | Optional local companion for Ollama and OpenRouter |
-| [config](config) | Django routes, site settings and public pages |
-| [templates/studio.html](templates/studio.html) | Accessible landing page and support pages |
-| [Public site tests](converters/test_connect_page.py) | Sitemap coverage, search metadata and retired routes |
-
-Projects are saved in browser storage. The optional cloud workflow previews prompts for approval. ChatGPT and Claude handoffs use manual copy and paste. Keep API keys out of source files and exported project notes.
+| [JavaScript workspace](StudioConnect/web) | Task planning, routing, draft review and project backups |
+| [Python companion](StudioConnect/connect.py) | Local model access and optional cloud connections |
+| [Django configuration](config) | Routing, security policies and deployment settings |
+| [Public pages](templates/studio.html) | Product information, support and search metadata |
+| [Regression tests](converters/test_connect_page.py) | Navigation, sitemap coverage and retired routes |
 
 ## Run locally
 
-Open [StudioConnect/index.html](StudioConnect/index.html) in a desktop browser for the standalone editor. To run the full website with Python 3.11 or later, create and activate a virtual environment, then run these commands from the repository root.
+Open [StudioConnect/index.html](StudioConnect/index.html) in a desktop browser for the standalone workspace. To run the full website with Python 3.11 or later, create and activate a virtual environment, then run these commands from the repository root.
 
 ~~~sh
 python -m pip install -r requirements.txt
@@ -35,7 +43,7 @@ python manage.py migrate
 python manage.py runserver
 ~~~
 
-Visit [localhost](http://127.0.0.1:8000/). The public site serves the editor at `/connect/`. The Windows companion runs separately on your computer.
+Visit [localhost](http://127.0.0.1:8000/). The public site serves the workspace at `/connect/`. The Windows companion runs separately on your computer.
 
 ## Checks and deployment
 
